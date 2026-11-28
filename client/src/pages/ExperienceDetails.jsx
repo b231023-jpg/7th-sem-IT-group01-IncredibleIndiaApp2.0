@@ -57,7 +57,7 @@ export default function ExperienceDetails() {
             <h1 className="font-display text-2xl font-semibold">{experience.title}</h1>
             <p className="mt-1 flex items-center gap-1.5 text-sm text-brand-900/60 dark:text-stone-50/60">
               <MapPin size={14} /> {experience.destinationName}
-              <Star size={13} fill="currentColor" className="ml-3 text-saffron-500" /> {experience.rating?.toFixed(1)} ({experience.reviewCount} reviews)
+              <Star size={13} fill="currentColor" className="ms-3 text-saffron-500" /> {experience.rating?.toFixed(1)} ({experience.reviewCount} reviews)
             </p>
           </div>
           <button type="button" onClick={handleSave} className="btn-secondary"><Bookmark size={16} /> Save</button>

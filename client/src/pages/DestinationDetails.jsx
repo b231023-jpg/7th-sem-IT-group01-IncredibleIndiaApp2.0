@@ -101,7 +101,7 @@ export default function DestinationDetails() {
           <h1 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">{destination.name}</h1>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-white/80">
             <MapPin size={14} /> {destination.state}
-            <Star size={13} fill="currentColor" className="ml-3 text-saffron-300" /> {destination.rating?.toFixed(1)} ({destination.reviewCount} reviews)
+            <Star size={13} fill="currentColor" className="ms-3 text-saffron-300" /> {destination.rating?.toFixed(1)} ({destination.reviewCount} reviews)
           </p>
         </div>
       </Scene>

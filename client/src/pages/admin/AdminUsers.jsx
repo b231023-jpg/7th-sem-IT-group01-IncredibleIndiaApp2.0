@@ -30,7 +30,7 @@ export default function AdminUsers() {
         {!error && users && users.length === 0 && <EmptyState icon={Users} title="No users yet" />}
         {!error && users && users.length > 0 && (
           <div className="card overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="w-full text-start text-sm">
               <thead className="border-b border-black/5 text-xs uppercase tracking-wide text-brand-900/40 dark:border-white/10 dark:text-stone-50/40">
                 <tr>
                   <th className="px-4 py-3 font-medium">Name</th>

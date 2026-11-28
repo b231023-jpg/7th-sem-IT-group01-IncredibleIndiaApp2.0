@@ -95,15 +95,15 @@ export default function Navbar() {
           <LanguageSelector />
           <ThemeToggle />
           {!token ? (
-            <Link to="/login" className={`btn-primary ml-2 !py-2 ${overHero ? 'shadow-lg shadow-black/20' : ''}`}>
+            <Link to="/login" className={`btn-primary ms-2 !py-2 ${overHero ? 'shadow-lg shadow-black/20' : ''}`}>
               {t('nav.login')}
             </Link>
           ) : (
-            <div className="relative ml-2">
+            <div className="relative ms-2">
               <button
                 type="button"
                 onClick={() => setProfileOpen((o) => !o)}
-                className={`flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3 transition-colors ${
+                className={`flex items-center gap-2 rounded-full border py-1.5 ps-1.5 pe-3 transition-colors ${
                   overHero
                     ? 'border-white/30 text-white hover:bg-white/10'
                     : 'border-black/10 hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/5'
@@ -121,7 +121,7 @@ export default function Navbar() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.15 }}
-                    className="glass absolute right-0 mt-2 w-52 rounded-card p-1"
+                    className="glass absolute end-0 mt-2 w-52 rounded-card p-1"
                     onMouseLeave={() => setProfileOpen(false)}
                   >
                     <ProfileLink to="/dashboard" icon={LayoutDashboard} label={t('nav.dashboard')} onClick={() => setProfileOpen(false)} />
@@ -137,7 +137,7 @@ export default function Navbar() {
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="flex w-full items-center gap-2 rounded-control px-3 py-2 text-left text-sm text-red-500 hover:bg-red-500/10"
+                      className="flex w-full items-center gap-2 rounded-control px-3 py-2 text-start text-sm text-red-500 hover:bg-red-500/10"
                     >
                       <LogOut size={15} /> {t('nav.logout')}
                     </button>
@@ -200,7 +200,7 @@ export default function Navbar() {
                       setMobileOpen(false);
                       handleLogout();
                     }}
-                    className="rounded-control px-3 py-2.5 text-left text-sm text-red-500 hover:bg-red-500/10"
+                    className="rounded-control px-3 py-2.5 text-start text-sm text-red-500 hover:bg-red-500/10"
                   >
                     {t('nav.logout')}
                   </button>

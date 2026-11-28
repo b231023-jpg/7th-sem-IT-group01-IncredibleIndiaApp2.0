@@ -32,7 +32,7 @@ export default function ForgotPassword() {
           production to complete this flow.
         </p>
         <Link to="/login" className="btn-secondary mt-6 inline-flex">
-          <ArrowLeft size={16} /> Back to login
+          <ArrowLeft size={16} className="rtl:rotate-180" /> Back to login
         </Link>
       </motion.div>
     );
@@ -51,14 +51,14 @@ export default function ForgotPassword() {
             Email
           </label>
           <div className="relative">
-            <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
+            <Mail size={16} className="absolute start-3 top-1/2 -translate-y-1/2 text-white/40" />
             <input
               id="email"
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="input !border-white/15 !bg-white/5 !pl-9 !text-white"
+              className="input !border-white/15 !bg-white/5 !ps-9 !text-white"
               placeholder="you@example.com"
             />
           </div>
@@ -69,7 +69,7 @@ export default function ForgotPassword() {
       </form>
 
       <Link to="/login" className="mt-6 flex items-center justify-center gap-1.5 text-sm text-white/60 hover:text-white">
-        <ArrowLeft size={14} /> Back to login
+        <ArrowLeft size={14} className="rtl:rotate-180" /> Back to login
       </Link>
     </div>
   );

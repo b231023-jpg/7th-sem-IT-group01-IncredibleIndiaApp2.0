@@ -59,13 +59,13 @@ export default function Login() {
               required
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className="input !border-white/15 !bg-white/5 !pr-10 !text-white"
+              className="input !border-white/15 !bg-white/5 !pe-10 !text-white"
               placeholder="••••••••"
             />
             <button
               type="button"
               onClick={() => setShowPassword((s) => !s)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-white/50 hover:text-white"
+              className="absolute end-3 top-1/2 -translate-y-1/2 text-white/50 hover:text-white"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}

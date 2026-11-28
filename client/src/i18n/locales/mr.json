@@ -27,6 +27,9 @@
     "hiddenGem": "लपलेले रत्न",
     "trending": "ट्रेंडिंग"
   },
+  "language": {
+    "selectLanguage": "भाषा निवडा"
+  },
   "nav": {
     "home": "मुख्यपृष्ठ",
     "explore": "एक्सप्लोर करा",

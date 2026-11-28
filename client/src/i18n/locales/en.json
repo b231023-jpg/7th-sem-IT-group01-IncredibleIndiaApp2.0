@@ -27,6 +27,9 @@
     "hiddenGem": "Hidden gem",
     "trending": "Trending"
   },
+  "language": {
+    "selectLanguage": "Language"
+  },
   "nav": {
     "home": "Home",
     "explore": "Explore",

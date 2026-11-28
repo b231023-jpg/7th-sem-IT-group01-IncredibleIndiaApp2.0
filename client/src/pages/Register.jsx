@@ -94,12 +94,12 @@ export default function Register() {
                 minLength={6}
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
-                className="input !border-white/15 !bg-white/5 !pr-9 !text-white"
+                className="input !border-white/15 !bg-white/5 !pe-9 !text-white"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((s) => !s)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/50 hover:text-white"
+                className="absolute end-2.5 top-1/2 -translate-y-1/2 text-white/50 hover:text-white"
                 aria-label="Toggle password visibility"
               >
                 {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}

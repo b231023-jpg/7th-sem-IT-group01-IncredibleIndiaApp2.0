@@ -26,7 +26,7 @@ export default function AuthLayout() {
         <div className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-jade-500/15 blur-3xl animate-aurora-reverse" />
       </div>
 
-      <div className="absolute right-6 top-6 z-10">
+      <div className="absolute end-6 top-6 z-10">
         <ThemeToggle />
       </div>
 
@@ -35,7 +35,7 @@ export default function AuthLayout() {
         initial={{ opacity: 0, x: -16 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
-        className="absolute bottom-10 left-10 z-10 hidden max-w-xs text-white/80 lg:block"
+        className="absolute bottom-10 start-10 z-10 hidden max-w-xs text-white/80 lg:block"
       >
         <Quote size={22} className="text-saffron-400" />
         <p className="mt-2 font-display text-lg leading-snug">{quote.text}</p>

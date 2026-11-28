@@ -17,7 +17,7 @@ export default function ExperienceCard({ experience, index = 0 }) {
     >
       <Link to={`/experience/${experience._id}`} className="block">
         <Scene scene={sceneForExperience(experience)} image={imageForExperience(experience)} className="h-40 w-full">
-          <span className="chip absolute left-3 top-3 !border-white/30 !bg-white/15 !text-white capitalize backdrop-blur-sm">
+          <span className="chip absolute start-3 top-3 !border-white/30 !bg-white/15 !text-white capitalize backdrop-blur-sm">
             {experience.category?.replace('-', ' ')}
           </span>
         </Scene>

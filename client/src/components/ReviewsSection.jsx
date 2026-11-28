@@ -117,7 +117,7 @@ export default function ReviewsSection({ itemType, itemId }) {
         <h2 className="font-display text-xl font-semibold">
           Reviews
           {summary.totalReviews > 0 && (
-            <span className="ml-2 text-sm font-normal text-brand-900/50 dark:text-stone-50/50">
+            <span className="ms-2 text-sm font-normal text-brand-900/50 dark:text-stone-50/50">
               {summary.averageRating} ★ · {summary.totalReviews} review{summary.totalReviews !== 1 ? 's' : ''}
             </span>
           )}
@@ -212,7 +212,7 @@ export default function ReviewsSection({ itemType, itemId }) {
                         className={n <= r.rating ? 'fill-saffron-400 text-saffron-400' : 'fill-transparent text-brand-900/20 dark:text-stone-50/20'}
                       />
                     ))}
-                    <span className="ml-1 text-xs text-brand-900/40 dark:text-stone-50/40">
+                    <span className="ms-1 text-xs text-brand-900/40 dark:text-stone-50/40">
                       {new Date(r.createdAt).toLocaleDateString('en-IN')}
                     </span>
                   </div>

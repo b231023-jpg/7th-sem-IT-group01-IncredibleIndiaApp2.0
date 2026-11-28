@@ -254,7 +254,7 @@ function JourneyRail() {
   }
 
   return (
-    <div className="fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-3 xl:flex">
+    <div className="fixed end-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-3 xl:flex">
       {JOURNEY_STAGES.map((stage) => {
         const isActive = active === stage.id;
         return (
@@ -401,7 +401,7 @@ export default function Home() {
         </div>
 
         {/* hero image position indicator dots */}
-        <div className="absolute bottom-24 right-6 hidden flex-col gap-1.5 sm:flex lg:right-10">
+        <div className="absolute bottom-24 end-6 hidden flex-col gap-1.5 sm:flex lg:end-10">
           {HERO_BACKDROPS.map((_, i) => (
             <span key={i} className="h-1.5 w-1.5 rounded-full bg-white/40" />
           ))}
@@ -433,7 +433,7 @@ export default function Home() {
                   e.preventDefault();
                   navigate(`/explore?search=${encodeURIComponent(search)}`);
                 }}
-                className="flex items-center gap-2 rounded-full bg-white/95 p-1.5 pl-4 shadow-xl dark:bg-white/10"
+                className="flex items-center gap-2 rounded-full bg-white/95 p-1.5 ps-4 shadow-xl dark:bg-white/10"
               >
                 <Search size={18} className="text-brand-900/50 dark:text-white/50" />
                 <input
@@ -465,7 +465,7 @@ export default function Home() {
                         key={s}
                         type="button"
                         onMouseDown={() => navigate(`/explore?search=${encodeURIComponent(s)}`)}
-                        className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-white/85 transition-colors hover:bg-white/10"
+                        className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-start text-sm text-white/85 transition-colors hover:bg-white/10"
                       >
                         <Search size={13} className="text-white/40" /> {s}
                       </button>
@@ -485,7 +485,7 @@ export default function Home() {
                 to="/planner"
                 className="btn-primary !px-7 !py-3.5 !text-base shadow-lg shadow-saffron-500/30 transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
               >
-                {t('home.ctaPlan')} <ArrowRight size={16} />
+                {t('home.ctaPlan')} <ArrowRight size={16} className="rtl:rotate-180" />
               </Link>
               <Link
                 to="/explore"
@@ -588,7 +588,7 @@ export default function Home() {
             <button type="button" onClick={() => scrollBy(1)} className="btn-ghost !p-2.5" aria-label="Scroll right">
               <ChevronRight size={18} />
             </button>
-            <Link to="/explore" className="ml-2 text-sm font-medium text-saffron-600 hover:underline dark:text-saffron-300">
+            <Link to="/explore" className="ms-2 text-sm font-medium text-saffron-600 hover:underline dark:text-saffron-300">
               {t('common.viewAll')}
             </Link>
           </div>

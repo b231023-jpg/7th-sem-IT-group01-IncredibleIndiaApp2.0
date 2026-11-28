@@ -58,8 +58,8 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Fraunces"', 'ui-serif', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Fraunces"', '"Noto Sans Bengali"', '"Noto Sans Devanagari"', '"Noto Sans Gujarati"', '"Noto Sans Gurmukhi"', '"Noto Sans Kannada"', '"Noto Sans Malayalam"', '"Noto Sans Oriya"', '"Noto Sans Tamil"', '"Noto Sans Telugu"', '"Noto Nastaliq Urdu"', 'ui-serif', 'Georgia', 'serif'],
+        sans: ['"Plus Jakarta Sans"', '"Noto Sans Bengali"', '"Noto Sans Devanagari"', '"Noto Sans Gujarati"', '"Noto Sans Gurmukhi"', '"Noto Sans Kannada"', '"Noto Sans Malayalam"', '"Noto Sans Oriya"', '"Noto Sans Tamil"', '"Noto Sans Telugu"', '"Noto Nastaliq Urdu"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         card: '1.25rem',

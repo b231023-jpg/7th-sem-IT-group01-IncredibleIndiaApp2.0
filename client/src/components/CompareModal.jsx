@@ -100,12 +100,12 @@ export default function CompareModal({ items, onClose }) {
 
           {!error && details && (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[500px] text-left text-sm">
+              <table className="w-full min-w-[500px] text-start text-sm">
                 <thead>
                   <tr>
-                    <th className="w-32 pb-3 pr-3 text-xs uppercase tracking-wide text-brand-900/40 dark:text-stone-50/40" />
+                    <th className="w-32 pb-3 pe-3 text-xs uppercase tracking-wide text-brand-900/40 dark:text-stone-50/40" />
                     {details.map((d) => (
-                      <th key={d._id} className="pb-3 pr-3 font-display text-base font-semibold">
+                      <th key={d._id} className="pb-3 pe-3 font-display text-base font-semibold">
                         {d.name || d.title}
                       </th>
                     ))}
@@ -114,9 +114,9 @@ export default function CompareModal({ items, onClose }) {
                 <tbody>
                   {buildAttrs(details[0]).map(([label], rowIdx) => (
                     <tr key={label} className="border-t border-black/5 dark:border-white/10">
-                      <td className="py-3 pr-3 text-xs font-medium text-brand-900/50 dark:text-stone-50/50">{label}</td>
+                      <td className="py-3 pe-3 text-xs font-medium text-brand-900/50 dark:text-stone-50/50">{label}</td>
                       {details.map((d) => (
-                        <td key={d._id} className="py-3 pr-3">
+                        <td key={d._id} className="py-3 pe-3">
                           {buildAttrs(d)[rowIdx][1]}
                         </td>
                       ))}

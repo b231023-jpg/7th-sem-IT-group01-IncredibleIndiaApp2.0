@@ -113,7 +113,7 @@ export default function Explore() {
         {tag && (
           <span className="chip !border-saffron-400 !bg-saffron-500 !text-brand-900 capitalize">
             Mood: {tag}
-            <button type="button" onClick={() => updateParam('tag', '')} className="ml-1 font-bold">
+            <button type="button" onClick={() => updateParam('tag', '')} className="ms-1 font-bold">
               ×
             </button>
           </span>

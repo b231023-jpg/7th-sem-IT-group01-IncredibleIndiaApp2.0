@@ -1,14 +1,16 @@
 import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Globe, Check } from 'lucide-react';
 import { LANGUAGES } from '../../i18n';
 
 export default function LanguageSelector() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
-  const current = LANGUAGES.find((l) => l.code === i18n.language) || LANGUAGES[0];
+  const activeLanguage = i18n.resolvedLanguage || i18n.language;
+  const current = LANGUAGES.find((l) => l.code === activeLanguage) || LANGUAGES[0];
 
   useEffect(() => {
     function onClickOutside(e) {
@@ -25,6 +27,7 @@ export default function LanguageSelector() {
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-label={t('language.selectLanguage')}
         className="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm text-brand-800 dark:text-stone-50 hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
       >
         <Globe size={16} />
@@ -34,11 +37,11 @@ export default function LanguageSelector() {
         {open && (
           <motion.ul
             role="listbox"
-            initial={{ opacity: 0, y: -6, scale: 0.97 }}
+            initial={reduceMotion ? false : { opacity: 0, y: -6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.97 }}
-            transition={{ duration: 0.15 }}
-            className="glass absolute right-0 z-50 mt-2 w-44 overflow-hidden rounded-card p-1"
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.97 }}
+            transition={{ duration: reduceMotion ? 0 : 0.15 }}
+            className="glass absolute end-0 z-50 mt-2 max-h-[70vh] w-52 overflow-y-auto rounded-card p-1"
           >
             {LANGUAGES.map((lang) => (
               <li key={lang.code}>

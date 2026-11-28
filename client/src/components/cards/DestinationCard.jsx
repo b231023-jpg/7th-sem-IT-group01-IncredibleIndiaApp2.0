@@ -53,7 +53,7 @@ export default function DestinationCard({ destination, onSave, saved, index = 0,
               <ArrowUpRight size={15} />
             </span>
           </div>
-          <div className="absolute left-4 top-3 flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm" title="Curated & verified by the Incredible India team">
+          <div className="absolute start-4 top-3 flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm" title="Curated & verified by the Incredible India team">
             <BadgeCheck size={12} /> Verified
           </div>
           <button
@@ -63,7 +63,7 @@ export default function DestinationCard({ destination, onSave, saved, index = 0,
               onSave?.(destination);
             }}
             aria-label={saved ? 'Remove from saved' : 'Save destination'}
-            className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-white/30"
+            className="absolute end-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-white/30"
           >
             <Bookmark size={15} fill={saved ? 'currentColor' : 'none'} />
           </button>

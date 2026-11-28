@@ -27,6 +27,9 @@
     "hiddenGem": "छिपा हुआ रत्न",
     "trending": "ट्रेंडिंग"
   },
+  "language": {
+    "selectLanguage": "भाषा चुनें"
+  },
   "nav": {
     "home": "होम",
     "explore": "एक्सप्लोर करें",

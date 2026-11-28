@@ -24,6 +24,10 @@
     @apply font-sans antialiased;
   }
 
+  html[lang='ur'] body {
+    line-height: 1.8;
+  }
+
   /* Native <select> popups are painted by the OS, not by the select box, so
      options must set their own colours — otherwise they inherit the light
      (dark-theme) page text and become invisible on the white menu. */

@@ -27,6 +27,9 @@
     "hiddenGem": "লুকানো রত্ন",
     "trending": "ট্রেন্ডিং"
   },
+  "language": {
+    "selectLanguage": "ভাষা নির্বাচন করুন"
+  },
   "nav": {
     "home": "হোম",
     "explore": "অন্বেষণ করুন",

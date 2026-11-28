@@ -18,7 +18,7 @@ export default function HotelCard({ hotel, index = 0 }) {
       <Link to={`/hotels/${hotel._id}`} className="block">
         <Scene scene={sceneForHotel(hotel)} image={imageForHotel(hotel)} className="h-40 w-full">
           {hotel.isEcoFriendly && (
-            <span className="chip absolute left-3 top-3 !border-white/30 !bg-white/15 !text-white backdrop-blur-sm">
+            <span className="chip absolute start-3 top-3 !border-white/30 !bg-white/15 !text-white backdrop-blur-sm">
               <Leaf size={11} /> Eco-friendly
             </span>
           )}
