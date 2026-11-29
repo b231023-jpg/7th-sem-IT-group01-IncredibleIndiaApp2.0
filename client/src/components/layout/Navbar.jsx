@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -15,18 +15,30 @@ export default function Navbar() {
   const { user, token, logout } = useAuthStore();
   const navigate = useNavigate();
   const location = useLocation();
+  const headerRef = useRef(null);
 
-  // The homepage opens on a full-bleed dark photo hero; every other page opens
-  // on the normal (light or dark-theme) page background. So only on "/", before
-  // the user scrolls past the hero, do nav links need to be forced light for
-  // contrast — everywhere else the usual theme-aware color already reads fine.
   const overHero = location.pathname === '/' && !scrolled;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
+    const update = () => {
+      if (location.pathname !== '/') {
+        setScrolled(true);
+        return;
+      }
+      const hero = document.getElementById('discover');
+      const nav = headerRef.current?.querySelector('nav');
+      const headerHeight = nav?.offsetHeight || headerRef.current?.offsetHeight || 72;
+      document.documentElement.style.setProperty('--navbar-height', `${headerHeight}px`);
+      setScrolled(!hero || hero.getBoundingClientRect().bottom <= headerHeight);
+    };
+    const frame = requestAnimationFrame(update);
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, [location.pathname]);
 
   const navLinkClass = ({ isActive }) =>
@@ -55,6 +67,7 @@ export default function Navbar() {
 
   return (
     <header
+      ref={headerRef}
       className={`sticky top-0 z-40 transition-all duration-300 ${
         scrolled ? 'glass shadow-sm' : 'bg-transparent'
       }`}
@@ -92,8 +105,8 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <LanguageSelector />
-          <ThemeToggle />
+          <LanguageSelector overHero={overHero} />
+          <ThemeToggle overHero={overHero} />
           {!token ? (
             <Link to="/login" className={`btn-primary ms-2 !py-2 ${overHero ? 'shadow-lg shadow-black/20' : ''}`}>
               {t('nav.login')}
@@ -152,6 +165,8 @@ export default function Navbar() {
           type="button"
           className={`lg:hidden transition-colors ${overHero ? 'text-white' : 'text-brand-900 dark:text-white'}`}
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
           onClick={() => setMobileOpen((o) => !o)}
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -161,6 +176,7 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}

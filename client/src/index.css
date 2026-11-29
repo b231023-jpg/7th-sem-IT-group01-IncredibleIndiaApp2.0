@@ -13,6 +13,12 @@
     --color-slate: #758397;
     --font-editorial: 'Cormorant Garamond', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Nastaliq Urdu', Georgia, serif;
     --font-interface: 'Manrope', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Nastaliq Urdu', system-ui, sans-serif;
+    --navbar-height: 68px;
+  }
+  @media (max-width: 1023px) {
+    :root {
+      --navbar-height: 60px;
+    }
   }
   html.dark {
     color-scheme: dark;
@@ -121,12 +127,52 @@
     @apply inline-flex items-center gap-1.5 rounded-full border border-black/10 px-3 py-1 text-sm text-navy-800/80 dark:border-white/15 dark:text-porcelain/80;
   }
 
+  .media-control {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-sm transition-colors hover:bg-black/55 focus-visible:ring-brass-300;
+  }
+
   .scrollbar-none {
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
   .scrollbar-none::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@media (max-height: 700px) and (max-width: 767px) {
+  .hero-content {
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
+  }
+  .hero-eyebrow {
+    display: none;
+  }
+  .hero-title {
+    margin-top: 0;
+    font-size: 2.25rem;
+    line-height: 1.03;
+  }
+  .hero-subtitle {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .hero-actions {
+    margin-top: 1.25rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .hero-actions > a {
+    min-height: 44px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.8125rem;
+  }
+  .hero-companion {
+    margin-top: 0.85rem;
+    font-size: 0.8125rem;
   }
 }
 

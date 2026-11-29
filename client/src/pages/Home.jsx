@@ -3,12 +3,14 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion, useInView, animate, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import {
-  Search, Sparkles, Leaf, Users, ArrowRight, ChevronDown, ChevronLeft, ChevronRight,
+  Search, Sparkles, Leaf, Users, ArrowRight, ChevronLeft, ChevronRight,
   Quote, ShieldCheck, Wallet, MapPinned, Compass, BadgeCheck, Languages,
   BedDouble, UserCheck, PhoneCall, Store, MessageSquareWarning, ShieldAlert,
   WifiOff, Accessibility, Mic, Clock, UtensilsCrossed,
-} from 'lucide-react';import DestinationCard from '../components/cards/DestinationCard';
+} from 'lucide-react';
+import DestinationCard from '../components/cards/DestinationCard';
 import ExperienceCard from '../components/cards/ExperienceCard';
+import CinematicHero from '../components/home/CinematicHero';
 import Scene from '../components/visuals/Scene';
 import { SkeletonGrid } from '../components/common/Skeleton';
 import ErrorState from '../components/common/ErrorState';
@@ -18,11 +20,11 @@ import { HERO_BACKDROPS } from '../utils/imageData';
 const SEARCH_SUGGESTIONS = ['Jabalpur', 'Bhedaghat', 'Pachmarhi', 'Khajuraho', 'Goa', 'Kerala', 'Rajasthan'];
 
 const TRUST_STRIP = [
-  { icon: BadgeCheck, label: 'Verified Destinations' },
-  { icon: Sparkles, label: 'AI-Powered Planning' },
-  { icon: Users, label: 'Local Experiences' },
-  { icon: ShieldCheck, label: 'Travel Safety' },
-  { icon: Languages, label: 'Multilingual Support' },
+  { icon: BadgeCheck, key: 'trustVerified' },
+  { icon: Sparkles, key: 'trustPlanning' },
+  { icon: Users, key: 'trustLocal' },
+  { icon: ShieldCheck, key: 'trustSafety' },
+  { icon: Languages, key: 'trustLanguages' },
 ];
 
 const MOODS = [
@@ -176,50 +178,6 @@ function useCarouselScroll() {
     el.scrollBy({ left: dir * (el.clientWidth * 0.85), behavior: 'smooth' });
   }
   return { trackRef, scrollBy };
-}
-
-/** Cinematic, slowly-zooming hero backdrop that crossfades through real,
- * hand-picked photos of India's tourism landmarks (see HERO_BACKDROPS in
- * utils/imageData.js). Each slide is tracked independently — if one
- * photo fails to load (offline, dead link), only that slide falls back
- * to the illustrated Scene art; the rotation keeps going through the
- * rest instead of getting stuck. The hero never shows a broken image
- * or an empty/mismatched frame. */
-function HeroBackdrop() {
-  const [index, setIndex] = useState(0);
-  const [failedSlides, setFailedSlides] = useState(() => new Set());
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (reducedMotion) return undefined;
-    const timer = setInterval(() => setIndex((i) => (i + 1) % HERO_BACKDROPS.length), 6000);
-    return () => clearInterval(timer);
-  }, [reducedMotion]);
-
-  const current = HERO_BACKDROPS[index];
-  const slideFailed = failedSlides.has(index);
-
-  return (
-    <div className="absolute inset-0 overflow-hidden bg-brand-950">
-      {slideFailed ? (
-        <Scene scene="hillstation" className="h-full w-full" kenBurns={!reducedMotion} />
-      ) : (
-        <AnimatePresence>
-          <motion.img
-            key={index}
-            src={current.src}
-            alt={current.label}
-            onError={() => setFailedSlides((prev) => new Set(prev).add(index))}
-            initial={{ opacity: 0, scale: 1 }}
-            animate={{ opacity: 1, scale: reducedMotion ? 1 : 1.12 }}
-            exit={{ opacity: 0 }}
-            transition={{ opacity: { duration: 1.4 }, scale: { duration: 7, ease: 'easeOut' } }}
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        </AnimatePresence>
-      )}
-    </div>
-  );
 }
 
 /** Slim scroll-spy rail (desktop only) that tracks which stage of the
@@ -393,131 +351,73 @@ export default function Home() {
     <div className="overflow-x-clip">
       <JourneyRail />
       {/* ============ CINEMATIC HERO ============ */}
-      <section id="discover" className="relative flex min-h-[92vh] items-center overflow-hidden">
-        <div className="absolute inset-0">
-          <HeroBackdrop />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/35 to-brand-950" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/15 to-transparent" />
-        </div>
+      <CinematicHero />
 
-        {/* hero image position indicator dots */}
-        <div className="absolute bottom-24 end-6 hidden flex-col gap-1.5 sm:flex lg:end-10">
-          {HERO_BACKDROPS.map((_, i) => (
-            <span key={i} className="h-1.5 w-1.5 rounded-full bg-white/40" />
-          ))}
-        </div>
-
-        {/* floating glass accent shapes for depth */}
-        <div className="pointer-events-none absolute -right-24 top-16 h-72 w-72 rounded-full bg-saffron-500/20 blur-3xl animate-aurora" />
-        <div className="pointer-events-none absolute -left-16 bottom-24 h-64 w-64 rounded-full bg-jade-500/20 blur-3xl animate-aurora-reverse" />
-
-        <div className="relative mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="max-w-2xl text-white"
-          >
-            <span className="chip !border-white/25 !bg-white/10 !text-saffron-300 backdrop-blur-sm">
-              <Sparkles size={13} /> {t('home.heroEyebrow')}
-            </span>
-            <h1 className="mt-5 whitespace-pre-line font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl">
-              {t('home.heroTitle')}
-            </h1>
-            <p className="mt-5 max-w-lg text-base text-white/75 sm:text-lg">{t('home.heroSubtitle')}</p>
-
-            {/* Animated search with suggestions */}
-            <div className="relative mt-8 max-w-lg">
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  navigate(`/explore?search=${encodeURIComponent(search)}`);
-                }}
-                className="flex items-center gap-2 rounded-full bg-white/95 p-1.5 ps-4 shadow-xl dark:bg-white/10"
-              >
-                <Search size={18} className="text-brand-900/50 dark:text-white/50" />
-                <input
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  onFocus={() => setSearchFocused(true)}
-                  onBlur={() => setTimeout(() => setSearchFocused(false), 150)}
-                  placeholder="Where do you want to explore?"
-                  className="flex-1 bg-transparent py-2.5 text-sm text-brand-900 placeholder:text-brand-900/40 focus:outline-none dark:text-white dark:placeholder:text-white/40"
-                />
-                <button type="submit" className="btn-primary !py-2.5">
-                  {t('common.search')}
-                </button>
-              </form>
-              <AnimatePresence>
-                {searchFocused && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.18 }}
-                    className="glass absolute left-0 right-0 top-full z-20 mt-2 overflow-hidden rounded-2xl p-2"
-                  >
-                    <p className="px-3 py-1.5 text-xs font-medium uppercase tracking-wide text-white/50">
-                      Popular searches
-                    </p>
-                    {SEARCH_SUGGESTIONS.map((s) => (
-                      <button
-                        key={s}
-                        type="button"
-                        onMouseDown={() => navigate(`/explore?search=${encodeURIComponent(s)}`)}
-                        className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-start text-sm text-white/85 transition-colors hover:bg-white/10"
-                      >
-                        <Search size={13} className="text-white/40" /> {s}
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-              className="mt-8 flex flex-wrap items-center gap-3"
+      {/* ============ DISCOVERY BAR ============ */}
+      <section className="relative z-10 border-b border-black/5 bg-porcelain dark:border-white/10 dark:bg-navy-950">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,28rem)_1fr] lg:items-center lg:gap-10 lg:px-8">
+          <div className="relative">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                navigate(`/explore?search=${encodeURIComponent(search)}`);
+              }}
+              className="flex items-center gap-2 rounded-control border border-black/10 bg-white p-2 shadow-lg shadow-navy-950/5 dark:border-white/15 dark:bg-navy-900"
             >
-              <Link
-                to="/planner"
-                className="btn-primary !px-7 !py-3.5 !text-base shadow-lg shadow-saffron-500/30 transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
-              >
-                {t('home.ctaPlan')} <ArrowRight size={16} className="rtl:rotate-180" />
-              </Link>
-              <Link
-                to="/explore"
-                className="btn-ghost !text-white transition-transform duration-200 hover:scale-[1.03] hover:!bg-white/10 active:scale-[0.97]"
-              >
-                {t('home.ctaExplore')}
-              </Link>
-            </motion.div>
+              <label htmlFor="home-destination-search" className="sr-only">
+                {t('home.searchPlaceholder')}
+              </label>
+              <Search size={18} className="ms-2 shrink-0 text-navy-950/40 dark:text-porcelain/40" aria-hidden="true" />
+              <input
+                id="home-destination-search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                onFocus={() => setSearchFocused(true)}
+                onBlur={() => setTimeout(() => setSearchFocused(false), 150)}
+                placeholder={t('home.searchPlaceholder')}
+                className="min-w-0 flex-1 bg-transparent py-2 text-sm text-navy-950 placeholder:text-navy-950/40 focus:outline-none dark:text-porcelain dark:placeholder:text-porcelain/40"
+              />
+              <button type="submit" className="btn-primary !px-4 !py-2.5">
+                {t('common.search')}
+              </button>
+            </form>
+            <AnimatePresence>
+              {searchFocused && (
+                <motion.div
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.18 }}
+                  className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-card border border-black/10 bg-white p-2 shadow-xl dark:border-white/15 dark:bg-navy-900"
+                >
+                  <p className="px-3 py-1.5 text-xs font-medium uppercase tracking-wide text-navy-950/45 dark:text-porcelain/45">
+                    {t('home.popularSearches')}
+                  </p>
+                  {SEARCH_SUGGESTIONS.map((suggestion) => (
+                    <button
+                      key={suggestion}
+                      type="button"
+                      onClick={() => navigate(`/explore?search=${encodeURIComponent(suggestion)}`)}
+                      className="flex w-full items-center gap-2 rounded-control px-3 py-2 text-start text-sm text-navy-950/80 transition-colors hover:bg-black/5 dark:text-porcelain/80 dark:hover:bg-white/10"
+                    >
+                      <Search size={13} className="text-navy-950/40 dark:text-porcelain/40" aria-hidden="true" />
+                      {suggestion}
+                    </button>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
-            {/* Trust / value strip */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/15 pt-5"
-            >
-              {TRUST_STRIP.map(({ icon: Icon, label }) => (
-                <span key={label} className="flex items-center gap-1.5 text-xs text-white/65 sm:text-sm">
-                  <Icon size={14} className="text-saffron-300" /> {label}
-                </span>
-              ))}
-            </motion.div>
-          </motion.div>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
+            {TRUST_STRIP.map(({ icon: Icon, key }) => (
+              <span key={key} className="flex items-center gap-2 text-xs font-medium text-navy-950/65 dark:text-porcelain/65 sm:text-sm">
+                <Icon size={15} className="shrink-0 text-brass-600 dark:text-brass-300" aria-hidden="true" />
+                {t(`home.${key}`)}
+              </span>
+            ))}
+          </div>
         </div>
-
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-white/60 sm:block"
-        >
-          <ChevronDown size={22} />
-        </motion.div>
       </section>
 
       {/* ============ STATS ============ */}

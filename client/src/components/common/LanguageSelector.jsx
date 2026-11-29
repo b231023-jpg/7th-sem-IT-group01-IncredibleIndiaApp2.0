@@ -4,7 +4,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Globe, Check } from 'lucide-react';
 import { LANGUAGES } from '../../i18n';
 
-export default function LanguageSelector() {
+export default function LanguageSelector({ overHero = false }) {
   const { t, i18n } = useTranslation();
   const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
@@ -28,7 +28,9 @@ export default function LanguageSelector() {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={t('language.selectLanguage')}
-        className="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm text-brand-800 dark:text-stone-50 hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+        className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-sm transition-colors ${
+          overHero ? 'text-white hover:bg-white/10' : 'text-brand-800 hover:bg-black/5 dark:text-stone-50 dark:hover:bg-white/5'
+        }`}
       >
         <Globe size={16} />
         <span className="hidden sm:inline">{current.native}</span>
