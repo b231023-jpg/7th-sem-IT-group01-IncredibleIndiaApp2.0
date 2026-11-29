@@ -48,8 +48,8 @@ export default function Analytics() {
                 <XAxis dataKey="name" tick={{ fontSize: 12 }} />
                 <YAxis tick={{ fontSize: 12 }} allowDecimals={false} />
                 <Tooltip contentStyle={{ borderRadius: 12, fontSize: 13 }} />
-                <Bar dataKey="views" fill="#f4a93b" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="inquiries" fill="#1f9d77" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="views" fill="#b49a70" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="inquiries" fill="#526d66" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

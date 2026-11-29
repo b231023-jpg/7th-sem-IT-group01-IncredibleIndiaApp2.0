@@ -56,7 +56,7 @@ export default function BookingButton({ itemType, itemId, itemName, amountINR, c
         description: itemName,
         order_id: order.orderId,
         prefill: { name: user?.name, email: user?.email },
-        theme: { color: '#f4a93b' },
+        theme: { color: '#b49a70' },
         handler: async (response) => {
           try {
             await api.post('/payments/verify', {

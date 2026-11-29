@@ -2,7 +2,7 @@
   "name": "incredible-india",
   "version": "1.0.0",
   "private": true,
-  "description": "Incredible India — AI-powered tourism ecosystem",
+  "description": "Incredible India — thoughtful tourism planning and local discovery",
   "scripts": {
     "install:all": "npm install --prefix server && npm install --prefix client",
     "seed": "npm run seed --prefix server",

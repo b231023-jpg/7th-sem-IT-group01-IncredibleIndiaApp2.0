@@ -43,18 +43,18 @@ export const REAL_IMAGES = {
 
 // scene keys -> [primary, secondary] tailwind-safe hex colors used for the sky gradient
 export const SCENE_PALETTES = {
-  waterfall: ['#0f3d63', '#1f9d77'],
-  hillstation: ['#1b2a4a', '#2b3d75'],
-  wildlife: ['#1b2a1a', '#3f5a2c'],
-  heritageTemple: ['#3a2210', '#8f501c'],
-  heritageFort: ['#4a2a10', '#b3661a'],
-  backwater: ['#0a3d3a', '#1f9d77'],
-  beach: ['#0d3b52', '#2b8fa8'],
-  ghat: ['#3a1a10', '#8f501c'],
-  desertCity: ['#4a2a1a', '#d98620'],
-  lakePalace: ['#0f2a4a', '#546bb3'],
-  cityLakes: ['#12233f', '#2b3d75'],
-  handicraft: ['#3a2a10', '#b3661a'],
+  waterfall: ['#1a2a40', '#526d66'],
+  hillstation: ['#111c2e', '#758397'],
+  wildlife: ['#1f2e2a', '#526d66'],
+  heritageTemple: ['#463c2c', '#b49a70'],
+  heritageFort: ['#5d503b', '#b49a70'],
+  backwater: ['#1f2e2a', '#526d66'],
+  beach: ['#111c2e', '#758397'],
+  ghat: ['#463c2c', '#b49a70'],
+  desertCity: ['#5d503b', '#b49a70'],
+  lakePalace: ['#111c2e', '#758397'],
+  cityLakes: ['#111c2e', '#526d66'],
+  handicraft: ['#5d503b', '#b49a70'],
 };
 
 const KEYWORD_SCENE_MAP = [

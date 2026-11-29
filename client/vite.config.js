@@ -12,9 +12,9 @@ export default defineConfig({
       manifest: {
         name: 'Incredible India',
         short_name: 'Incredible India',
-        description: 'AI-powered travel planning for Indian tourism — destinations, itineraries, local guides and more.',
-        theme_color: '#1b2a4a',
-        background_color: '#0a0f1c',
+        description: 'Thoughtful travel planning for Indian tourism — destinations, itineraries, local guides and more.',
+        theme_color: '#111c2e',
+        background_color: '#f5f4ef',
         display: 'standalone',
         start_url: '/',
         icons: [

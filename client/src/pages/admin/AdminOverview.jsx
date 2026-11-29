@@ -59,7 +59,7 @@ export default function AdminOverview() {
                   <XAxis dataKey="month" tick={{ fontSize: 12 }} />
                   <YAxis tick={{ fontSize: 12 }} allowDecimals={false} />
                   <Tooltip contentStyle={{ borderRadius: 12, fontSize: 13 }} />
-                  <Line type="monotone" dataKey="users" stroke="#f4a93b" strokeWidth={2.5} dot={{ r: 3 }} />
+                  <Line type="monotone" dataKey="users" stroke="#b49a70" strokeWidth={2.5} dot={{ r: 3 }} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
