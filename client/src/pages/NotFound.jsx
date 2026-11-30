@@ -1,24 +1,22 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Compass, Home } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { ArrowLeft, Compass, Home } from 'lucide-react';
 
 export default function NotFound() {
+  const { t } = useTranslation();
+
   return (
-    <div className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-4 text-center">
-      <motion.div
-        animate={{ rotate: [0, 12, -12, 0] }}
-        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-        className="flex h-16 w-16 items-center justify-center rounded-full bg-saffron-500/15 text-saffron-600 dark:text-saffron-300"
-      >
-        <Compass size={28} />
-      </motion.div>
-      <h1 className="mt-6 font-display text-3xl font-semibold">Off the map</h1>
-      <p className="mt-2 text-brand-900/60 dark:text-stone-50/60">
-        This page doesn't exist — even our AI planner can't route you there.
-      </p>
-      <Link to="/" className="btn-primary mt-6">
-        <Home size={15} /> Back to home
-      </Link>
+    <div className="bg-navy-950 text-white">
+      <div className="page-shell flex min-h-[68vh] flex-col items-center justify-center py-20 text-center">
+        <span className="flex h-16 w-16 items-center justify-center rounded-control border border-brass-400/30 bg-white/5 text-brass-300"><Compass size={29} aria-hidden="true" /></span>
+        <p className="eyebrow mt-8 !text-brass-300">404</p>
+        <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">{t('notFound.title')}</h1>
+        <p className="mt-4 max-w-md text-sm leading-6 text-white/65">{t('notFound.body')}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link to="/" className="btn-primary"><Home size={15} />{t('notFound.home')}</Link>
+          <Link to="/explore" className="btn-secondary !bg-white !text-navy-950"><ArrowLeft size={15} className="rtl:rotate-180" />{t('notFound.explore')}</Link>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,74 +1,53 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 import { Eye, MessageSquare, Star } from 'lucide-react';
 import api from '../../services/api';
 import { SkeletonGrid } from '../../components/common/Skeleton';
+import ErrorState from '../../components/common/ErrorState';
+import CatalogueIntro from '../../components/common/CatalogueIntro';
 
 export default function Analytics() {
+  const { t } = useTranslation();
   const [listings, setListings] = useState(null);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    api.get('/businesses/mine').then(({ data }) => setListings(data.data)).catch(() => setListings([]));
+    api.get('/businesses/mine').then(({ data }) => setListings(data.data)).catch(() => setError(true));
   }, []);
 
+  if (error) return <ErrorState message={t('provider.analyticsLoadError')} />;
   if (!listings) return <SkeletonGrid count={3} />;
 
-  const totalViews = listings.reduce((s, b) => s + (b.analytics?.views || 0), 0);
-  const totalInquiries = listings.reduce((s, b) => s + (b.analytics?.inquiriesCount || 0), 0);
-  const avgRating = listings.length
-    ? (listings.reduce((s, b) => s + (b.rating || 0), 0) / listings.length).toFixed(1)
-    : '—';
-
-  const chartData = listings.map((b) => ({
-    name: b.name.length > 14 ? `${b.name.slice(0, 14)}…` : b.name,
-    views: b.analytics?.views || 0,
-    inquiries: b.analytics?.inquiriesCount || 0,
-  }));
+  const totalViews = listings.reduce((sum, business) => sum + (business.analytics?.views || 0), 0);
+  const totalInquiries = listings.reduce((sum, business) => sum + (business.analytics?.inquiriesCount || 0), 0);
+  const avgRating = listings.length ? (listings.reduce((sum, business) => sum + (business.rating || 0), 0) / listings.length).toFixed(1) : '—';
+  const chartData = listings.map((business) => ({ name: business.name.length > 14 ? `${business.name.slice(0, 14)}…` : business.name, views: business.analytics?.views || 0, inquiries: business.analytics?.inquiriesCount || 0 }));
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-semibold">Analytics</h1>
-      <p className="mt-1 text-sm text-brand-900/60 dark:text-stone-50/60">Performance across all your listings.</p>
-
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard icon={Eye} label="Total views" value={totalViews} />
-        <StatCard icon={MessageSquare} label="Total inquiries" value={totalInquiries} />
-        <StatCard icon={Star} label="Average rating" value={avgRating} />
-      </div>
-
-      <div className="card mt-6 p-6">
-        <h2 className="mb-4 font-display text-lg font-semibold">Views & inquiries by listing</h2>
-        {chartData.length === 0 ? (
-          <p className="text-sm text-brand-900/50 dark:text-stone-50/50">No listings yet — add one to see analytics.</p>
-        ) : (
-          <div className="h-72 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" className="stroke-black/5 dark:stroke-white/10" />
-                <XAxis dataKey="name" tick={{ fontSize: 12 }} />
-                <YAxis tick={{ fontSize: 12 }} allowDecimals={false} />
-                <Tooltip contentStyle={{ borderRadius: 12, fontSize: 13 }} />
-                <Bar dataKey="views" fill="#b49a70" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="inquiries" fill="#526d66" radius={[6, 6, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        )}
-      </div>
+      <CatalogueIntro eyebrow={t('provider.eyebrow')} title={t('provider.analyticsTitle')} subtitle={t('provider.analyticsSubtitle')} />
+      <main className="mt-8">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <StatCard icon={Eye} label={t('provider.totalViews')} value={totalViews} />
+          <StatCard icon={MessageSquare} label={t('provider.totalInquiries')} value={totalInquiries} />
+          <StatCard icon={Star} label={t('provider.averageRating')} value={avgRating} />
+        </div>
+        <section className="mt-6 rounded-card border border-black/[0.07] bg-white p-5 dark:border-white/10 dark:bg-white/[0.04] sm:p-6" aria-label={t('provider.chartTitle')}>
+          <h2 className="font-display text-xl font-semibold">{t('provider.chartTitle')}</h2>
+          {chartData.length === 0 ? <p className="py-12 text-center text-sm text-navy-800/55 dark:text-porcelain/55">{t('provider.emptyChart')}</p> : (
+            <div className="mt-5 h-72 w-full" role="img" aria-label={t('provider.chartTitle')}>
+              <ResponsiveContainer width="100%" height="100%"><BarChart data={chartData}><CartesianGrid strokeDasharray="3 3" stroke="#dce5e8" /><XAxis dataKey="name" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} allowDecimals={false} /><Tooltip contentStyle={{ borderRadius: 10, fontSize: 12, borderColor: '#dce5e8' }} /><Bar dataKey="views" name={t('provider.viewsLabel')} fill="#b49a70" radius={[4, 4, 0, 0]} /><Bar dataKey="inquiries" name={t('provider.inquiriesLabel')} fill="#526d66" radius={[4, 4, 0, 0]} /></BarChart></ResponsiveContainer>
+            </div>
+          )}
+        </section>
+      </main>
     </div>
   );
 }
 
 function StatCard({ icon: Icon, label, value }) {
   return (
-    <div className="card flex items-center gap-3 p-5">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-saffron-500/15 text-saffron-600 dark:text-saffron-300">
-        <Icon size={17} />
-      </div>
-      <div>
-        <p className="text-xl font-semibold">{value}</p>
-        <p className="text-xs text-brand-900/50 dark:text-stone-50/50">{label}</p>
-      </div>
-    </div>
+    <div className="flex items-center gap-4 rounded-card border border-black/[0.07] bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-mist text-sage-700 dark:bg-white/10 dark:text-sage-200"><Icon size={18} /></span><div><p className="font-display text-2xl font-semibold">{value}</p><p className="mt-1 text-xs text-navy-800/50 dark:text-porcelain/50">{label}</p></div></div>
   );
 }

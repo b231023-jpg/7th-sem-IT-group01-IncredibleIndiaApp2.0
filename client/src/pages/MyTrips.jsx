@@ -1,20 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Sparkles } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { MapPin, Sparkles, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../services/api';
 import TripCard from '../components/cards/TripCard';
 import { SkeletonGrid } from '../components/common/Skeleton';
 import EmptyState from '../components/common/EmptyState';
 import ErrorState from '../components/common/ErrorState';
+import CatalogueIntro from '../components/common/CatalogueIntro';
 
-const TABS = [
-  { value: '', label: 'All' },
-  { value: 'upcoming', label: 'Upcoming' },
-  { value: 'completed', label: 'Completed' },
-];
+const TABS = ['', 'upcoming', 'completed'];
 
 export default function MyTrips() {
+  const { t } = useTranslation();
   const [tab, setTab] = useState('');
   const [trips, setTrips] = useState(null);
   const [error, setError] = useState(false);
@@ -35,59 +34,59 @@ export default function MyTrips() {
   }, [tab]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function handleDelete(id) {
+    if (!window.confirm(t('trips.deleteConfirmBody'))) return;
     try {
       await api.delete(`/trips/${id}`);
-      setTrips((t) => t.filter((trip) => trip._id !== id));
-      toast.success('Trip deleted');
+      setTrips((current) => current.filter((trip) => trip._id !== id));
+      toast.success(t('trips.deleted'));
     } catch {
-      toast.error('Could not delete trip');
+      toast.error(t('trips.deleteError'));
     }
   }
 
   return (
     <div>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="font-display text-2xl font-semibold">My Trips</h1>
-          <p className="mt-1 text-sm text-brand-900/60 dark:text-stone-50/60">Every itinerary you've planned or saved.</p>
+      <CatalogueIntro
+        eyebrow={t('nav.myTrips')}
+        title={t('trips.title')}
+        subtitle={t('trips.subtitle')}
+        action={<Link to="/planner" className="btn-primary"><Sparkles size={16} /> {t('trips.planNew')}<ArrowRight size={15} className="rtl:rotate-180" /></Link>}
+      />
+      <main className="page-shell py-10 sm:py-14">
+        <div className="flex flex-wrap gap-2 border-b border-black/10 pb-5 dark:border-white/10" aria-label={t('trips.title')}>
+          {TABS.map((value) => (
+            <button
+              key={value || 'all'}
+              type="button"
+              aria-pressed={tab === value}
+              onClick={() => setTab(value)}
+              className={`rounded-control px-4 py-2 text-sm font-medium transition-colors ${tab === value ? 'bg-navy-950 text-white dark:bg-porcelain dark:text-navy-950' : 'text-navy-800/60 hover:bg-black/5 dark:text-porcelain/60 dark:hover:bg-white/10'}`}
+            >
+              {value ? t(`trips.${value}`) : t('trips.all')}
+            </button>
+          ))}
         </div>
-        <Link to="/planner" className="btn-primary self-start sm:self-auto">
-          <Sparkles size={16} /> Plan a new trip
-        </Link>
-      </div>
 
-      <div className="mt-6 flex gap-2">
-        {TABS.map((t) => (
-          <button
-            key={t.value}
-            type="button"
-            onClick={() => setTab(t.value)}
-            className={`chip ${tab === t.value ? 'border-saffron-400 bg-saffron-500 text-brand-900' : ''}`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-6">
-        {error && <ErrorState message="Couldn't load your trips." onRetry={load} />}
-        {!error && !trips && <SkeletonGrid count={3} className="lg:grid-cols-2" />}
-        {!error && trips && trips.length === 0 && (
-          <EmptyState
-            icon={MapPin}
-            title="No trips yet"
-            description="Start with the AI Planner to build your first personalized itinerary."
-            action={<Link to="/planner" className="btn-primary">Plan My Trip</Link>}
-          />
-        )}
-        {!error && trips && trips.length > 0 && (
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            {trips.map((trip, i) => (
-              <TripCard key={trip._id} trip={trip} index={i} onDelete={handleDelete} />
-            ))}
-          </div>
-        )}
-      </div>
+        <div className="mt-8">
+          {error && <ErrorState message={t('trips.loadError')} onRetry={load} />}
+          {!error && !trips && <SkeletonGrid count={3} className="lg:grid-cols-2" />}
+          {!error && trips && trips.length === 0 && (
+            <EmptyState
+              icon={MapPin}
+              title={t('trips.noTitle')}
+              description={t('trips.noBody')}
+              action={<Link to="/planner" className="btn-primary"><Sparkles size={16} /> {t('trips.planCta')}</Link>}
+            />
+          )}
+          {!error && trips && trips.length > 0 && (
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+              {trips.map((trip, index) => (
+                <TripCard key={trip._id} trip={trip} index={index} onDelete={handleDelete} />
+              ))}
+            </div>
+          )}
+        </div>
+      </main>
     </div>
   );
 }

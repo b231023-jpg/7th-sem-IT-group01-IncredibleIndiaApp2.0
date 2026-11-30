@@ -1,61 +1,48 @@
-import { Outlet, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Compass, Quote } from 'lucide-react';
+import { Link, Outlet } from 'react-router-dom';
+import { Compass, MapPin } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import ThemeToggle from '../components/common/ThemeToggle';
 import Scene from '../components/visuals/Scene';
 import { HERO_BACKDROPS } from '../utils/imageData';
 
-const TRAVEL_QUOTES = [
-  { text: "The world is a book, and those who do not travel read only one page.", author: 'Saint Augustine' },
-  { text: "Travel far enough, you meet yourself.", author: 'David Mitchell' },
-  { text: "A journey is best measured in friends, not miles.", author: 'Tim Cahill' },
-];
-
 export default function AuthLayout() {
-  const quote = TRAVEL_QUOTES[Math.floor(Math.random() * TRAVEL_QUOTES.length)];
+  const { t } = useTranslation();
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12">
-      <div className="absolute inset-0">
-        <Scene scene="lakePalace" image={HERO_BACKDROPS[2]} className="h-full w-full" kenBurns>
-          <div className="absolute inset-0 bg-gradient-to-br from-brand-950/85 via-brand-950/70 to-brand-950/90" />
+    <div className="min-h-screen bg-porcelain lg:grid lg:grid-cols-[1.05fr_0.95fr]">
+      <aside className="relative hidden min-h-screen overflow-hidden lg:block">
+        <Scene scene="lakePalace" image={HERO_BACKDROPS[2]} className="h-full min-h-screen w-full" kenBurns={false}>
+          <div className="absolute inset-0 bg-navy-950/75" />
+          <div className="relative z-10 flex h-full min-h-screen flex-col justify-between p-12 text-white">
+            <Link to="/" className="flex w-fit items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-control bg-brass-500 text-navy-950">
+                <Compass size={21} aria-hidden="true" />
+              </span>
+              <span className="font-display text-2xl font-semibold">{t('common.appName')}</span>
+            </Link>
+            <div className="max-w-lg">
+              <p className="eyebrow !text-brass-300">{t('auth.layoutEyebrow')}</p>
+              <p className="mt-5 font-display text-5xl font-semibold leading-[1.02]">{t('auth.layoutTitle')}</p>
+              <p className="mt-5 max-w-md text-base leading-7 text-white/70">{t('auth.layoutBody')}</p>
+              <p className="mt-10 flex items-center gap-2 text-sm text-white/60"><MapPin size={15} aria-hidden="true" /> Jaipur, Rajasthan</p>
+            </div>
+          </div>
         </Scene>
-      </div>
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-24 -top-24 h-96 w-96 rounded-full bg-saffron-500/15 blur-3xl animate-aurora" />
-        <div className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-jade-500/15 blur-3xl animate-aurora-reverse" />
-      </div>
+      </aside>
 
-      <div className="absolute end-6 top-6 z-10">
-        <ThemeToggle />
-      </div>
-
-      {/* Travel quote — hidden on small screens to keep the form front and center */}
-      <motion.div
-        initial={{ opacity: 0, x: -16 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        className="absolute bottom-10 start-10 z-10 hidden max-w-xs text-white/80 lg:block"
-      >
-        <Quote size={22} className="text-saffron-400" />
-        <p className="mt-2 font-display text-lg leading-snug">{quote.text}</p>
-        <p className="mt-2 text-sm text-white/50">— {quote.author}</p>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="relative z-10 w-full max-w-md rounded-card border border-white/15 bg-white/10 p-8 text-white shadow-glass-dark backdrop-blur-glass"
-      >
-        <Link to="/" className="mb-6 flex items-center justify-center gap-2 font-display text-xl font-semibold text-white">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-saffron-500 text-brand-900">
-            <Compass size={18} />
-          </span>
-          Incredible <span className="text-saffron-400">India</span>
-        </Link>
-        <Outlet />
-      </motion.div>
+      <main className="relative flex min-h-screen items-center justify-center px-4 py-16 sm:px-8">
+        <div className="absolute end-5 top-5"><ThemeToggle /></div>
+        <div className="w-full max-w-md">
+          <Link to="/" className="mb-8 flex w-fit items-center gap-2.5 lg:hidden">
+            <span className="flex h-10 w-10 items-center justify-center rounded-control bg-navy-950 text-brass-300"><Compass size={19} aria-hidden="true" /></span>
+            <span className="font-display text-xl font-semibold">{t('common.appName')}</span>
+          </Link>
+          <div className="rounded-card border border-black/[0.07] bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/[0.04] sm:p-8">
+            <Outlet />
+          </div>
+          <p className="mt-6 text-center text-xs leading-5 text-navy-800/50 dark:text-porcelain/50">{t('auth.layoutFooter')}</p>
+        </div>
+      </main>
     </div>
   );
 }

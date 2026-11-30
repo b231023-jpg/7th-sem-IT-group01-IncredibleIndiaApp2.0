@@ -52,7 +52,7 @@ const AdminBusinesses = lazy(() => import('./pages/admin/AdminBusinesses'));
 function RouteFallback() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center">
-      <Spinner size={28} className="text-saffron-500" />
+      <Spinner size={28} className="text-brass-600 dark:text-brass-300" />
     </div>
   );
 }
@@ -64,7 +64,7 @@ export default function App() {
         position="top-center"
         toastOptions={{
           className: 'font-sans text-sm',
-          style: { borderRadius: '9999px', padding: '10px 18px' },
+          style: { borderRadius: '12px', padding: '10px 18px' },
         }}
       />
       <Suspense fallback={<RouteFallback />}>

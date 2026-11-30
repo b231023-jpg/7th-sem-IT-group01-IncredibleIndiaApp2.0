@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import { CreditCard, MessageCircle } from 'lucide-react';
 import api from '../../services/api';
@@ -27,6 +28,7 @@ function loadRazorpayScript() {
 }
 
 export default function BookingButton({ itemType, itemId, itemName, amountINR, contactPhone, paymentsConfigured }) {
+  const { t } = useTranslation();
   const { user, token } = useAuthStore();
   const [loading, setLoading] = useState(false);
 
@@ -37,13 +39,13 @@ export default function BookingButton({ itemType, itemId, itemName, amountINR, c
 
   async function handlePay() {
     if (!token) {
-      toast.error('Please log in to book');
+      toast.error(t('booking.loginRequired'));
       return;
     }
     setLoading(true);
     try {
       const scriptLoaded = await loadRazorpayScript();
-      if (!scriptLoaded) throw new Error('Could not load payment gateway. Check your connection.');
+      if (!scriptLoaded) throw new Error(t('booking.gatewayError'));
 
       const { data } = await api.post('/payments/create-order', { itemType, itemId });
       const order = data.data;
@@ -65,15 +67,15 @@ export default function BookingButton({ itemType, itemId, itemName, amountINR, c
               razorpayPaymentId: response.razorpay_payment_id,
               razorpaySignature: response.razorpay_signature,
             });
-            toast.success('Payment successful — booking confirmed!');
+            toast.success(t('booking.paymentVerified'));
           } catch {
-            toast.error('Payment verification failed. Contact support if you were charged.');
+            toast.error(t('booking.verificationError'));
           }
         },
       });
       rzp.open();
     } catch (err) {
-      toast.error(err.response?.data?.message || err.message || 'Could not start payment');
+      toast.error(err.response?.data?.message || err.message || t('booking.startError'));
     } finally {
       setLoading(false);
     }
@@ -84,14 +86,14 @@ export default function BookingButton({ itemType, itemId, itemName, amountINR, c
     // WhatsApp inquiry path instead of a dead "Book now" button.
     return whatsappLink ? (
       <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn-secondary">
-        <MessageCircle size={15} /> Enquire on WhatsApp
+        <MessageCircle size={15} /> {t('booking.enquire')}
       </a>
     ) : null;
   }
 
   return (
     <button type="button" onClick={handlePay} disabled={loading} className="btn-primary">
-      <CreditCard size={15} /> {loading ? 'Starting payment...' : `Book now — ${formatINR(amountINR)}`}
+      <CreditCard size={15} /> {loading ? t('booking.starting') : `${t('booking.paySecurely')} — ${formatINR(amountINR)}`}
     </button>
   );
 }

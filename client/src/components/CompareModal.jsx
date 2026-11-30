@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, Star } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { X } from 'lucide-react';
 import api from '../services/api';
 import { formatINR } from '../utils/constants';
 import { SkeletonLine } from './common/Skeleton';
+import ErrorState from './common/ErrorState';
 
 const DETAIL_ENDPOINT = {
   destination: (id) => `/destinations/${id}`,
@@ -13,47 +14,55 @@ const DETAIL_ENDPOINT = {
 };
 
 const ATTRIBUTE_BUILDERS = {
-  destination: (d) => [
-    ['Rating', `${d.rating} ★ (${d.reviewCount})`],
-    ['Budget tier', d.budgetLevel],
-    ['Avg. cost/day', formatINR(d.avgCostPerDayINR)],
-    ['Best season', (d.bestSeason || []).join(', ') || '—'],
-    ['Sustainability', d.sustainability ? `${d.sustainability.score}/100` : '—'],
-    ['Hidden gem', d.isHiddenGem ? 'Yes' : 'No'],
+  destination: (d, t) => [
+    ['rating', `${d.rating} (${d.reviewCount})`],
+    ['budgetTier', t(`planner.budgetTiers.${d.budgetLevel}.label`, { defaultValue: d.budgetLevel })],
+    ['averageDailyCost', formatINR(d.avgCostPerDayINR)],
+    ['bestSeason', (d.bestSeason || []).join(', ') || '—'],
+    ['sustainability', d.sustainability ? `${d.sustainability.score}/100` : '—'],
+    ['hiddenGem', d.isHiddenGem ? t('compare.yes') : t('compare.no')],
   ],
-  hotel: (h) => [
-    ['Rating', `${h.rating} ★ (${h.reviewCount})`],
-    ['Price tier', h.priceTier],
-    ['Price/night', formatINR(h.pricePerNightINR)],
-    ['Amenities', String((h.amenities || []).length)],
-    ['Eco-friendly', h.isEcoFriendly ? 'Yes' : 'No'],
+  hotel: (h, t) => [
+    ['rating', `${h.rating} (${h.reviewCount})`],
+    ['priceTier', t(`planner.budgetTiers.${h.priceTier}.label`, { defaultValue: h.priceTier })],
+    ['pricePerNight', formatINR(h.pricePerNightINR)],
+    ['amenities', t('compare.amenitiesCount', { count: (h.amenities || []).length })],
+    ['ecoFriendly', h.isEcoFriendly ? t('compare.yes') : t('compare.no')],
   ],
-  experience: (e) => [
-    ['Rating', `${e.rating} ★ (${e.reviewCount})`],
-    ['Price', formatINR(e.priceINR)],
-    ['Duration', `${e.durationHours}h`],
-    ['Category', e.category],
-    ['Host', e.host],
+  experience: (e, t) => [
+    ['rating', `${e.rating} (${e.reviewCount})`],
+    ['price', formatINR(e.priceINR)],
+    ['duration', t('compare.durationHours', { count: e.durationHours })],
+    ['category', e.category],
+    ['host', e.host],
   ],
-  business: (b) => [
-    ['Rating', `${b.rating} ★ (${b.reviewCount})`],
-    ['Type', b.type],
-    ['Verified', b.verified ? 'Yes' : 'No'],
-    ['Languages', (b.languagesSpoken || []).join(', ') || '—'],
+  business: (b, t) => [
+    ['rating', `${b.rating} (${b.reviewCount})`],
+    ['type', t(`businessTypes.${b.type}`, { defaultValue: b.type })],
+    ['verified', b.verified ? t('compare.yes') : t('compare.no')],
+    ['languages', (b.languagesSpoken || []).join(', ') || '—'],
   ],
 };
 
 export default function CompareModal({ items, onClose }) {
+  const { t } = useTranslation();
+  const dialogRef = useRef(null);
   const [details, setDetails] = useState(null);
   const [error, setError] = useState(false);
+  const itemType = items[0]?.itemType;
+  const buildAttrs = ATTRIBUTE_BUILDERS[itemType];
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    dialog?.showModal();
+    return () => dialog?.close();
+  }, []);
 
   useEffect(() => {
     let active = true;
-    setDetails(null);
-    setError(false);
     Promise.all(items.map((item) => api.get(DETAIL_ENDPOINT[item.itemType](item.itemId))))
       .then((responses) => {
-        if (active) setDetails(responses.map((r) => r.data.data));
+        if (active) setDetails(responses.map((response) => response.data.data));
       })
       .catch(() => {
         if (active) setError(true);
@@ -63,71 +72,29 @@ export default function CompareModal({ items, onClose }) {
     };
   }, [items]);
 
-  const itemType = items[0]?.itemType;
-  const buildAttrs = ATTRIBUTE_BUILDERS[itemType];
-
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-        onClick={onClose}
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 16, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 16, scale: 0.98 }}
-          onClick={(e) => e.stopPropagation()}
-          className="max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-card bg-white p-6 dark:bg-brand-900"
-        >
-          <div className="mb-5 flex items-center justify-between">
-            <h2 className="font-display text-xl font-semibold capitalize">Comparing {itemType}s</h2>
-            <button type="button" onClick={onClose} aria-label="Close comparison" className="rounded-full p-2 hover:bg-black/5 dark:hover:bg-white/10">
-              <X size={18} />
-            </button>
-          </div>
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="compare-title"
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onClick={(event) => { if (event.target === dialogRef.current) onClose(); }}
+      className="m-auto max-h-[85vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-card border border-black/10 bg-white p-5 text-navy-950 shadow-2xl backdrop:bg-black/50 dark:border-white/15 dark:bg-navy-950 dark:text-porcelain sm:p-7"
+    >
+      <div className="mb-5 flex items-center justify-between gap-4">
+        <h2 id="compare-title" className="font-display text-xl font-semibold sm:text-2xl">{t('compare.title', { type: t(`saved.types.${itemType}`).toLowerCase() })}</h2>
+        <button type="button" onClick={onClose} aria-label={t('compare.close')} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control hover:bg-black/5 dark:hover:bg-white/10"><X size={18} /></button>
+      </div>
 
-          {error && <p className="text-sm text-red-500">Couldn't load comparison data.</p>}
-
-          {!error && !details && (
-            <div className="space-y-3">
-              <SkeletonLine className="h-10" />
-              <SkeletonLine className="h-40" />
-            </div>
-          )}
-
-          {!error && details && (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[500px] text-start text-sm">
-                <thead>
-                  <tr>
-                    <th className="w-32 pb-3 pe-3 text-xs uppercase tracking-wide text-brand-900/40 dark:text-stone-50/40" />
-                    {details.map((d) => (
-                      <th key={d._id} className="pb-3 pe-3 font-display text-base font-semibold">
-                        {d.name || d.title}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {buildAttrs(details[0]).map(([label], rowIdx) => (
-                    <tr key={label} className="border-t border-black/5 dark:border-white/10">
-                      <td className="py-3 pe-3 text-xs font-medium text-brand-900/50 dark:text-stone-50/50">{label}</td>
-                      {details.map((d) => (
-                        <td key={d._id} className="py-3 pe-3">
-                          {buildAttrs(d)[rowIdx][1]}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
+      {error && <ErrorState message={t('compare.loadError')} />}
+      {!error && !details && <div className="space-y-3" role="status" aria-label={t('common.loading')}><SkeletonLine className="h-10 w-1/3" /><SkeletonLine className="h-40" /></div>}
+      {!error && details && (
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[500px] text-start text-sm">
+            <thead><tr><th className="w-32 pb-3 pe-3"><span className="sr-only">{t('compare.attribute')}</span></th>{details.map((item) => <th key={item._id} scope="col" className="pb-3 pe-3 text-start font-display text-base font-semibold">{item.name || item.title}</th>)}</tr></thead>
+            <tbody>{buildAttrs(details[0], t).map(([key], rowIndex) => <tr key={key} className="border-t border-black/[0.07] dark:border-white/10"><th scope="row" className="py-3 pe-3 text-start text-xs font-medium text-navy-800/55 dark:text-porcelain/55">{t(`compare.attributes.${key}`)}</th>{details.map((item) => <td key={item._id} className="py-3 pe-3">{buildAttrs(item, t)[rowIndex][1]}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      )}
+    </dialog>
   );
 }

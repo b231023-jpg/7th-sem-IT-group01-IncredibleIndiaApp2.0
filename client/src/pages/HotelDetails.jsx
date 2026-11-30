@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Star, MapPin, Leaf, Bookmark, Info } from 'lucide-react';
+import { Bookmark, Leaf, MapPin, Info, ArrowLeft, ShieldCheck } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import api from '../services/api';
 import useAuthStore from '../store/authStore';
@@ -8,16 +9,28 @@ import { formatINR } from '../utils/constants';
 import { SkeletonLine } from '../components/common/Skeleton';
 import ErrorState from '../components/common/ErrorState';
 import BookingButton from '../components/common/BookingButton';
+import DetailHero from '../components/common/DetailHero';
+import PhotoGallery from '../components/common/PhotoGallery';
 import ReviewsSection from '../components/ReviewsSection';
+import { sceneForHotel, imageForHotel } from '../utils/scenes';
 
 export default function HotelDetails() {
+  const { t } = useTranslation();
   const { id } = useParams();
   const [hotel, setHotel] = useState(null);
   const [error, setError] = useState(false);
   const { token } = useAuthStore();
   const [paymentsConfigured, setPaymentsConfigured] = useState(false);
 
-  useEffect(() => { api.get('/payments/status').then(({ data }) => setPaymentsConfigured(Boolean(data.configured))).catch(() => setPaymentsConfigured(false)); }, []);
+  useEffect(() => {
+    let active = true;
+    api.get('/payments/status').then(({ data }) => {
+      if (active) setPaymentsConfigured(Boolean(data.configured));
+    }).catch(() => {
+      if (active) setPaymentsConfigured(false);
+    });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -33,62 +46,96 @@ export default function HotelDetails() {
 
   async function handleSave() {
     if (!token) {
-      toast.error('Log in to save hotels');
+      toast.error(t('details.saveLogin'));
       return;
     }
     try {
       await api.post('/saved', { itemType: 'hotel', itemId: hotel._id, itemName: hotel.name });
-      toast.success('Saved to your list');
+      toast.success(t('common.saved'));
     } catch {
-      toast.error('Could not save right now');
+      toast.error(t('details.saveError'));
     }
   }
 
-  if (error) return <div className="mx-auto max-w-3xl px-4 py-16"><ErrorState message="This hotel couldn't be loaded." /></div>;
-  if (!hotel) return <div className="mx-auto max-w-4xl space-y-3 px-4 py-16"><SkeletonLine className="h-64 w-full" /><SkeletonLine className="h-8 w-1/2" /></div>;
+  if (error) return <div className="mx-auto max-w-3xl px-4 py-16"><ErrorState message={t('catalogue.hotelsLoadError')} /></div>;
+  if (!hotel) return <div className="mx-auto max-w-4xl space-y-3 px-4 py-16"><SkeletonLine className="h-80 w-full" /><SkeletonLine className="h-9 w-1/2" /></div>;
+
+  const actualImages = hotel.images || [];
+  const fallbackImage = imageForHotel(hotel);
+  const heroImage = actualImages[0] || fallbackImage;
+  const badges = [hotel.isEcoFriendly && t('details.ecoFriendly'), hotel.isLocalBusiness && t('details.localBusiness')].filter(Boolean);
+  const plannerDestination = hotel.destination?._id || hotel.destination;
 
   return (
     <div>
-      <div className="relative h-72 bg-gradient-to-br from-brand-700 to-jade-700" />
-      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h1 className="font-display text-2xl font-semibold">{hotel.name}</h1>
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-brand-900/60 dark:text-stone-50/60">
-              <MapPin size={14} /> {hotel.destinationName}
-              <Star size={13} fill="currentColor" className="ms-3 text-saffron-500" /> {hotel.rating?.toFixed(1)} ({hotel.reviewCount} reviews)
-            </p>
+      <DetailHero
+        title={hotel.name}
+        eyebrow={t('details.hotelEyebrow')}
+        location={hotel.destinationName}
+        rating={hotel.rating}
+        reviewCount={hotel.reviewCount}
+        badges={badges}
+        scene={sceneForHotel(hotel)}
+        image={heroImage}
+        visualLabel={actualImages.length === 0 && fallbackImage ? t('details.destinationView') : ''}
+        gallery={<PhotoGallery images={actualImages} title={hotel.name} variant="hero" />}
+      />
+
+      <main className="page-shell py-10 sm:py-14">
+        <Link to="/hotels" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-navy-800/65 hover:text-brass-700 dark:text-porcelain/65 dark:hover:text-brass-300">
+          <ArrowLeft size={15} className="rtl:rotate-180" aria-hidden="true" /> {t('nav.hotels')}
+        </Link>
+
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="flex items-center gap-2 text-sm font-semibold"><MapPin size={16} aria-hidden="true" /> {hotel.destinationName}</p>
+              <button type="button" onClick={handleSave} className="btn-secondary"><Bookmark size={16} aria-hidden="true" /> {t('common.save')}</button>
+            </div>
+
+            <section className="mt-8" aria-labelledby="hotel-about">
+              <p className="eyebrow">{t('details.aboutStay')}</p>
+              <p className="editorial-copy mt-4 !max-w-none whitespace-pre-line">{hotel.description || t('details.noDescription')}</p>
+            </section>
+
+            {hotel.amenities?.length > 0 && (
+              <section className="mt-9" aria-labelledby="amenities-title">
+                <h2 id="amenities-title" className="font-display text-2xl font-semibold">{t('details.amenities')}</h2>
+                <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {hotel.amenities.map((amenity) => <li key={amenity} className="card !p-4 flex items-center gap-3 text-sm"><ShieldCheck size={15} className="shrink-0 text-sage-500" aria-hidden="true" /> {amenity}</li>)}
+                </ul>
+              </section>
+            )}
+
+            {actualImages.length > 1 && (
+              <section className="mt-10" aria-label={t('details.galleryTitle', { title: hotel.name })}>
+                <PhotoGallery images={actualImages} title={hotel.name} />
+              </section>
+            )}
+
+            <ReviewsSection itemType="hotel" itemId={hotel._id} />
           </div>
-          <button type="button" onClick={handleSave} className="btn-secondary"><Bookmark size={16} /> Save</button>
+
+          <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+            <section className="card p-6">
+              <p className="eyebrow">{t('common.budget')}</p>
+              <p className="mt-3 font-display text-4xl font-semibold">{formatINR(hotel.pricePerNightINR)}</p>
+              <p className="mt-1 text-sm opacity-60">{t('details.perNightBeforeTaxes')}</p>
+              <div className="mt-6 flex flex-col gap-3">
+                <BookingButton itemType="hotel" itemId={hotel._id} itemName={hotel.name} amountINR={hotel.pricePerNightINR} contactPhone={hotel.contactPhone || hotel.phone} paymentsConfigured={paymentsConfigured} />
+                {plannerDestination && <Link to={`/planner?destinationId=${plannerDestination}&destinationName=${encodeURIComponent(hotel.destinationName)}`} className="btn-secondary">{t('details.planTrip')}</Link>}
+              </div>
+              {hotel.isEcoFriendly && <p className="mt-5 flex items-center gap-2 border-t border-black/10 pt-5 text-sm font-semibold text-sage-700 dark:border-white/10 dark:text-sage-300"><Leaf size={16} aria-hidden="true" /> {t('details.ecoFriendly')}</p>}
+            </section>
+
+            {!hotel.realTimeAvailabilityIntegrated && (
+              <p className="flex items-start gap-2 rounded-card bg-slate-100 p-4 text-xs leading-5 text-navy-900/70 dark:bg-white/5 dark:text-porcelain/70">
+                <Info size={15} className="mt-0.5 shrink-0" aria-hidden="true" /> {t('details.availabilityNotice')}
+              </p>
+            )}
+          </aside>
         </div>
-
-        <p className="mt-5 text-brand-900/80 dark:text-stone-50/80">{hotel.description}</p>
-
-        <div className="mt-5 flex flex-wrap gap-2">
-          {hotel.amenities?.map((a) => (
-            <span key={a} className="chip">{a}</span>
-          ))}
-          {hotel.isEcoFriendly && <span className="chip !border-jade-500/30 !text-jade-700 dark:!text-jade-300"><Leaf size={12} /> Eco-friendly</span>}
-        </div>
-
-        <div className="mt-6 flex items-center justify-between rounded-card border border-black/10 p-5 dark:border-white/10">
-          <div>
-            <p className="font-display text-2xl font-semibold">{formatINR(hotel.pricePerNightINR)}</p>
-            <p className="text-xs text-brand-900/50 dark:text-stone-50/50">per night, before taxes</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <BookingButton itemType="hotel" itemId={hotel._id} itemName={hotel.name} amountINR={hotel.pricePerNightINR} contactPhone={hotel.contactPhone || hotel.phone} paymentsConfigured={paymentsConfigured} />
-            <Link to={`/planner?destinationId=${hotel.destination?._id || hotel.destination}&destinationName=${encodeURIComponent(hotel.destinationName)}`} className="btn-primary">Plan a trip here</Link>
-          </div>
-        </div>
-
-        {!hotel.realTimeAvailabilityIntegrated && (
-          <p className="mt-4 flex items-center gap-2 rounded-control bg-black/[0.03] p-3 text-xs text-brand-900/60 dark:bg-white/5 dark:text-stone-50/60">
-            <Info size={14} /> Real-time availability isn't connected to a live booking provider yet — pricing shown is indicative.
-          </p>
-        )}
-        <ReviewsSection itemType="hotel" itemId={hotel._id} />
-      </div>
+      </main>
     </div>
   );
 }

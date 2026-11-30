@@ -11,7 +11,6 @@ export default function Login() {
   const location = useLocation();
   const login = useAuthStore((s) => s.login);
   const [showPassword, setShowPassword] = useState(false);
-  const [remember, setRemember] = useState(true);
   const [form, setForm] = useState({ email: '', password: '' });
   const [loading, setLoading] = useState(false);
 
@@ -21,7 +20,7 @@ export default function Login() {
     const res = await login(form.email, form.password);
     setLoading(false);
     if (res.success) {
-      toast.success(`Welcome back, ${res.user.name.split(' ')[0]}!`);
+      toast.success(t('auth.welcomeBack', { name: res.user.name.split(' ')[0] }));
       navigate(location.state?.from || '/dashboard');
     } else {
       toast.error(res.message);
@@ -29,77 +28,37 @@ export default function Login() {
   }
 
   return (
-    <div className="text-white">
-      <h1 className="text-center font-display text-xl font-semibold">{t('auth.login')}</h1>
-      <p className="mt-1 text-center text-sm text-white/60">Sign in to plan your next journey.</p>
+    <div>
+      <p className="eyebrow">{t('auth.loginEyebrow')}</p>
+      <h1 className="mt-2 font-display text-3xl font-semibold">{t('auth.login')}</h1>
+      <p className="mt-2 text-sm leading-6 text-navy-800/60 dark:text-porcelain/60">{t('auth.loginSubtitle')}</p>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      <form onSubmit={handleSubmit} className="mt-7 space-y-5">
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-sm text-white/80">
-            {t('auth.email')}
-          </label>
-          <input
-            id="email"
-            type="email"
-            required
-            value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className="input !border-white/15 !bg-white/5 !text-white"
-            placeholder="you@example.com"
-          />
+          <label htmlFor="email" className="mb-1.5 block text-sm font-medium">{t('auth.email')}</label>
+          <input id="email" type="email" autoComplete="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="input" placeholder={t('auth.emailPlaceholder')} />
         </div>
         <div>
-          <label htmlFor="password" className="mb-1.5 block text-sm text-white/80">
-            {t('auth.password')}
-          </label>
+          <label htmlFor="password" className="mb-1.5 block text-sm font-medium">{t('auth.password')}</label>
           <div className="relative">
-            <input
-              id="password"
-              type={showPassword ? 'text' : 'password'}
-              required
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className="input !border-white/15 !bg-white/5 !pe-10 !text-white"
-              placeholder="••••••••"
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword((s) => !s)}
-              className="absolute end-3 top-1/2 -translate-y-1/2 text-white/50 hover:text-white"
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
-            >
+            <input id="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="input !pe-11" />
+            <button type="button" onClick={() => setShowPassword((s) => !s)} className="absolute end-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-navy-800/50 hover:bg-navy-950/5 dark:text-porcelain/50 dark:hover:bg-white/5" aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}>
               {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-sm">
-          <label className="flex items-center gap-2 text-white/70">
-            <input
-              type="checkbox"
-              checked={remember}
-              onChange={(e) => setRemember(e.target.checked)}
-              className="h-4 w-4 rounded border-white/30 bg-transparent accent-saffron-500"
-            />
-            {t('auth.rememberMe')}
-          </label>
-          <Link to="/forgot-password" className="text-saffron-300 hover:underline">
-            {t('auth.forgotPassword')}
-          </Link>
+        <div className="flex justify-end">
+          <Link to="/forgot-password" className="text-sm font-medium text-sage-700 hover:underline dark:text-sage-200">{t('auth.forgotPassword')}</Link>
         </div>
 
-        <button type="submit" disabled={loading} className="btn-primary w-full">
-          <LogIn size={16} /> {loading ? t('common.loading') : t('auth.login')}
-        </button>
+        <button type="submit" disabled={loading} className="btn-primary w-full"><LogIn size={16} /> {loading ? t('common.loading') : t('auth.login')}</button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-white/60">
+      <p className="mt-7 border-t border-black/5 pt-6 text-center text-sm text-navy-800/60 dark:border-white/10 dark:text-porcelain/60">
         {t('auth.noAccount')}{' '}
-        <Link to="/register" className="font-medium text-saffron-300 hover:underline">
-          {t('auth.register')}
-        </Link>
+        <Link to="/register" className="font-semibold text-sage-700 hover:underline dark:text-sage-200">{t('auth.register')}</Link>
       </p>
-
     </div>
   );
 }

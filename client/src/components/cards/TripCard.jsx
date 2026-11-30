@@ -1,52 +1,53 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Calendar, Users, Wallet } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Calendar, Users, Wallet, MapPin, ArrowRight, Trash2 } from 'lucide-react';
 import { formatINR } from '../../utils/constants';
 
 const STATUS_STYLES = {
-  upcoming: 'bg-saffron-100 text-saffron-700 dark:bg-saffron-500/15 dark:text-saffron-300',
-  completed: 'bg-jade-100 text-jade-700 dark:bg-jade-500/15 dark:text-jade-300',
-  cancelled: 'bg-red-100 text-red-600 dark:bg-red-500/15 dark:text-red-300',
+  upcoming: 'bg-mist text-navy-900 dark:bg-white/10 dark:text-porcelain',
+  completed: 'bg-sage-100 text-sage-800 dark:bg-sage-500/15 dark:text-sage-200',
+  cancelled: 'bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300',
 };
 
 export default function TripCard({ trip, index = 0, onDelete }) {
+  const { t, i18n } = useTranslation();
+  const reducedMotion = useReducedMotion();
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
+    <motion.article
+      initial={reducedMotion ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.4, delay: (index % 6) * 0.05 }}
-      className="card p-5"
+      transition={{ duration: 0.35, delay: (index % 6) * 0.04 }}
+      className="card p-5 sm:p-6"
     >
-      <div className="flex items-start justify-between gap-2">
-        <h3 className="font-display text-base font-semibold">{trip.title}</h3>
-        <span className={`rounded-full px-2.5 py-1 text-xs font-medium capitalize ${STATUS_STYLES[trip.status] || ''}`}>
-          {trip.status}
+      <div className="flex items-start justify-between gap-3">
+        <h2 className="font-display text-xl font-semibold">{trip.title}</h2>
+        <span className={`shrink-0 rounded-control px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider ${STATUS_STYLES[trip.status] || 'bg-black/5 text-navy-800 dark:bg-white/10 dark:text-porcelain'}`}>
+          {t(`status.${trip.status}`, { defaultValue: trip.status })}
         </span>
       </div>
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-brand-900/70 dark:text-stone-50/70">
+      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-navy-800/65 dark:text-porcelain/65">
+        <span className="inline-flex items-center gap-1.5"><MapPin size={14} /> {trip.destinationName}</span>
         {trip.startDate && (
-          <span className="flex items-center gap-1.5">
-            <Calendar size={14} /> {new Date(trip.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+          <span className="inline-flex items-center gap-1.5">
+            <Calendar size={14} /> {new Date(trip.startDate).toLocaleDateString(i18n.resolvedLanguage || 'en', { day: 'numeric', month: 'short', year: 'numeric' })}
           </span>
         )}
-        <span className="flex items-center gap-1.5">
-          <Users size={14} /> {trip.travelers} traveler{trip.travelers > 1 ? 's' : ''}
-        </span>
-        <span className="flex items-center gap-1.5">
-          <Wallet size={14} /> {formatINR(trip.estimatedTotalCostINR)}
-        </span>
+        <span className="inline-flex items-center gap-1.5"><Users size={14} /> {t('trips.travelers', { count: trip.travelers })}</span>
+        <span className="inline-flex items-center gap-1.5"><Wallet size={14} /> {formatINR(trip.estimatedTotalCostINR)}</span>
       </div>
-      <div className="mt-4 flex gap-2">
+      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-black/[0.07] pt-4 dark:border-white/10">
         <Link to={`/trip/${trip._id}`} className="btn-secondary !px-4 !py-2 text-sm">
-          View itinerary
+          {t('trips.view')}<ArrowRight size={14} className="rtl:rotate-180" />
         </Link>
         {onDelete && (
-          <button type="button" onClick={() => onDelete(trip._id)} className="btn-ghost !px-4 !py-2 text-sm text-red-500">
-            Delete
+          <button type="button" onClick={() => onDelete(trip._id)} className="btn-ghost !px-4 !py-2 text-sm text-red-600 dark:text-red-300" aria-label={`${t('common.delete')}: ${trip.title}`}>
+            <Trash2 size={14} /> {t('common.delete')}
           </button>
         )}
       </div>
-    </motion.div>
+    </motion.article>
   );
 }

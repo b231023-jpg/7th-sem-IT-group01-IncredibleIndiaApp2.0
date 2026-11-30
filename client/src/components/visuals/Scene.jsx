@@ -8,7 +8,7 @@ import { SCENE_PALETTES } from '../../utils/scenes';
  * this falls back to an original illustrated "scene" in a modern
  * travel-poster style, so the UI never shows a broken-image icon.
  */
-export default function Scene({ scene = 'hillstation', image = null, className = '', kenBurns = true, children }) {
+export default function Scene({ scene = 'hillstation', image = null, className = '', kenBurns = true, priority = false, children }) {
   const [from, to] = SCENE_PALETTES[scene] || SCENE_PALETTES.hillstation;
   const [imageFailed, setImageFailed] = useState(false);
 
@@ -18,9 +18,10 @@ export default function Scene({ scene = 'hillstation', image = null, className =
         <img
           src={image}
           alt=""
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
           onError={() => setImageFailed(true)}
-          className={`h-full w-full object-cover ${kenBurns ? 'transition-transform duration-[6s] ease-out group-hover:scale-110' : ''}`}
+          className={`absolute inset-0 h-full w-full object-cover ${kenBurns ? 'transition-transform duration-[6s] ease-out group-hover:scale-110' : ''}`}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
         {children}

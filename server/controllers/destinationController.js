@@ -8,13 +8,18 @@ const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // @route   GET /api/destinations
 // @access  Public
 const getDestinations = asyncHandler(async (req, res) => {
-  const { search, state, budget, tag, sort, hiddenGems, trending, wheelchairFriendly, limit } = req.query;
+  const { search, state, category, season, budget, tag, sort, hiddenGems, trending, wheelchairFriendly, limit } = req.query;
   const query = {};
 
   if (search && typeof search === 'string' && search.trim().length <= 80) query.$text = { $search: search.trim() };
-  if (state) query.state = state;
+  if (state && typeof state === 'string' && state.length <= 100) query.state = state;
   if (budget) query.budgetLevel = budget;
   if (tag) query.tags = tag;
+  if (category && typeof category === 'string' && category.length <= 80) {
+    const pattern = new RegExp(`^${escapeRegex(category)}$`, 'i');
+    query.$or = [{ interests: pattern }, { tags: pattern }];
+  }
+  if (season && typeof season === 'string' && season.length <= 40) query.bestSeason = new RegExp(`^${escapeRegex(season)}$`, 'i');
   if (hiddenGems === 'true') query.isHiddenGem = true;
   if (trending === 'true') query.isTrending = true;
   if (wheelchairFriendly === 'true') query['accessibility.wheelchairFriendly'] = true;
@@ -44,6 +49,25 @@ const getDestinations = asyncHandler(async (req, res) => {
   res.json({ success: true, count: destinations.length, data: destinations });
 });
 
+// @desc    Get real filter options from destination records
+// @route   GET /api/destinations/meta
+// @access  Public
+const getDestinationMeta = asyncHandler(async (req, res) => {
+  const [states, categories, seasons] = await Promise.all([
+    Destination.distinct('state'),
+    Destination.distinct('interests'),
+    Destination.distinct('bestSeason'),
+  ]);
+
+  const clean = (values) => [...new Set(values.flat().filter((value) => typeof value === 'string' && value.trim()))]
+    .sort((a, b) => a.localeCompare(b));
+
+  res.json({
+    success: true,
+    data: { states: clean(states), categories: clean(categories), seasons: clean(seasons) },
+  });
+});
+
 // @desc    Get single destination by id or slug
 // @route   GET /api/destinations/:id
 // @access  Public
@@ -64,4 +88,4 @@ const getDestinationById = asyncHandler(async (req, res) => {
   res.json({ success: true, data: destination, hiddenGemAlternative });
 });
 
-module.exports = { getDestinations, getDestinationById };
+module.exports = { getDestinations, getDestinationMeta, getDestinationById };

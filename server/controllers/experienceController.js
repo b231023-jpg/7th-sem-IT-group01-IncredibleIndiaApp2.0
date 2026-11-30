@@ -1,5 +1,6 @@
 const asyncHandler = require('express-async-handler');
 const Experience = require('../models/Experience');
+const Destination = require('../models/Destination');
 
 // @desc    Get experiences with filters
 // @route   GET /api/experiences
@@ -24,6 +25,15 @@ const getExperiences = asyncHandler(async (req, res) => {
   res.json({ success: true, count: experiences.length, data: experiences });
 });
 
+// @desc    Get destinations that have experience records
+// @route   GET /api/experiences/meta
+// @access  Public
+const getExperienceMeta = asyncHandler(async (req, res) => {
+  const destinationIds = await Experience.distinct('destination');
+  const destinations = await Destination.find({ _id: { $in: destinationIds } }).select('name slug').sort('name');
+  res.json({ success: true, data: { destinations } });
+});
+
 // @desc    Get single experience
 // @route   GET /api/experiences/:id
 // @access  Public
@@ -36,4 +46,4 @@ const getExperienceById = asyncHandler(async (req, res) => {
   res.json({ success: true, data: experience });
 });
 
-module.exports = { getExperiences, getExperienceById };
+module.exports = { getExperiences, getExperienceMeta, getExperienceById };

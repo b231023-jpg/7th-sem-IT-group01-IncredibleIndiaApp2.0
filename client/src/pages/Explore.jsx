@@ -1,32 +1,63 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { SlidersHorizontal, Compass } from 'lucide-react';
+import { Compass, Search, SlidersHorizontal, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import toast from 'react-hot-toast';
 import DestinationCard from '../components/cards/DestinationCard';
 import { SkeletonGrid } from '../components/common/Skeleton';
 import EmptyState from '../components/common/EmptyState';
 import ErrorState from '../components/common/ErrorState';
 import api from '../services/api';
 import useAuthStore from '../store/authStore';
-import toast from 'react-hot-toast';
 
-const STATES = ['Madhya Pradesh', 'Rajasthan', 'Goa', 'Uttar Pradesh', 'Uttarakhand', 'Kerala', 'Punjab'];
 const BUDGETS = ['budget', 'moderate', 'premium', 'luxury'];
+const SORTS = ['popularity', 'rating', 'budget-low', 'budget-high'];
 
 export default function Explore() {
+  const { t } = useTranslation();
   const [params, setParams] = useSearchParams();
   const [destinations, setDestinations] = useState(null);
+  const [meta, setMeta] = useState({ states: [], categories: [], seasons: [] });
+  const [metaError, setMetaError] = useState(false);
   const [error, setError] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const { token } = useAuthStore();
 
   const search = params.get('search') || '';
   const state = params.get('state') || '';
+  const category = params.get('category') || '';
+  const season = params.get('season') || '';
   const budget = params.get('budget') || '';
   const sort = params.get('sort') || 'popularity';
   const filter = params.get('filter') || '';
   const tag = params.get('tag') || '';
   const wheelchairFriendly = params.get('wheelchairFriendly') === 'true';
+  const [searchInput, setSearchInput] = useState(search);
+
+  useEffect(() => setSearchInput(search), [search]);
+
+  useEffect(() => {
+    let active = true;
+    api.get('/destinations/meta')
+      .then(({ data }) => {
+        if (active) setMeta(data.data);
+      })
+      .catch(() => {
+        if (active) setMetaError(true);
+      });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (searchInput.trim() === search) return undefined;
+    const timeout = setTimeout(() => {
+      const next = new URLSearchParams(params);
+      if (searchInput.trim()) next.set('search', searchInput.trim());
+      else next.delete('search');
+      setParams(next, { replace: true });
+    }, 300);
+    return () => clearTimeout(timeout);
+  }, [searchInput, search, params, setParams]);
 
   const load = useCallback(async () => {
     setError(false);
@@ -35,6 +66,8 @@ export default function Explore() {
       const query = { sort };
       if (search) query.search = search;
       if (state) query.state = state;
+      if (category) query.category = category;
+      if (season) query.season = season;
       if (budget) query.budget = budget;
       if (tag) query.tag = tag;
       if (filter === 'hidden-gems') query.hiddenGems = true;
@@ -45,11 +78,9 @@ export default function Explore() {
     } catch {
       setError(true);
     }
-  }, [search, state, budget, sort, filter, tag, wheelchairFriendly]);
+  }, [search, state, category, season, budget, sort, filter, tag, wheelchairFriendly]);
 
-  useEffect(() => {
-    load();
-  }, [load]);
+  useEffect(() => { load(); }, [load]);
 
   function updateParam(key, value) {
     const next = new URLSearchParams(params);
@@ -58,9 +89,14 @@ export default function Explore() {
     setParams(next);
   }
 
+  function clearAll() {
+    setSearchInput('');
+    setParams({ sort: 'popularity' });
+  }
+
   async function handleSave(destination) {
     if (!token) {
-      toast.error('Log in to save destinations');
+      toast.error(t('details.saveLogin'));
       return;
     }
     try {
@@ -69,127 +105,140 @@ export default function Explore() {
         itemId: destination._id,
         itemName: destination.name,
       });
-      toast.success(`${destination.name} saved`);
+      toast.success(`${destination.name} ${t('common.saved').toLowerCase()}`);
     } catch {
-      toast.error('Could not save right now');
+      toast.error(t('details.saveError'));
     }
   }
 
+  const activeFilters = [
+    state && { key: 'state', value: state, label: state },
+    category && { key: 'category', value: category, label: category },
+    season && { key: 'season', value: season, label: season },
+    budget && { key: 'budget', value: budget, label: t(`common.${budget}`) },
+    filter && { key: 'filter', value: filter, label: filter === 'hidden-gems' ? t('catalogue.hiddenGems') : t('catalogue.trending') },
+    tag && { key: 'tag', value: tag, label: tag },
+    wheelchairFriendly && { key: 'wheelchairFriendly', value: '', label: t('catalogue.wheelchairFriendly') },
+  ].filter(Boolean);
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="font-display text-3xl font-semibold">Explore destinations</h1>
-          <p className="mt-1 text-sm text-brand-900/60 dark:text-stone-50/60">
-            Search, filter and discover — from famous circuits to quiet hidden gems.
-          </p>
+    <div className="min-h-[70vh]">
+      <section className="bg-navy-950 py-14 text-white sm:py-20">
+        <div className="page-shell">
+          <p className="eyebrow !text-brass-300">{t('catalogue.eyebrow')}</p>
+          <h1 className="display-title mt-3 max-w-3xl">{t('catalogue.exploreTitle')}</h1>
+          <p className="editorial-copy mt-5 !text-porcelain/70">{t('catalogue.exploreSubtitle')}</p>
         </div>
-        <button
-          type="button"
-          onClick={() => setFiltersOpen((o) => !o)}
-          className="btn-secondary self-start sm:self-auto"
-        >
-          <SlidersHorizontal size={16} /> Filters
-        </button>
-      </div>
+      </section>
 
-      <div className="mt-6 flex flex-wrap gap-2">
-        <input
-          value={search}
-          onChange={(e) => updateParam('search', e.target.value)}
-          placeholder="Search by name, state or tag..."
-          className="input max-w-sm"
-        />
-        {['', 'trending', 'hidden-gems'].map((f) => (
-          <button
-            key={f || 'all'}
-            type="button"
-            onClick={() => updateParam('filter', f)}
-            className={`chip capitalize ${filter === f ? 'border-saffron-400 bg-saffron-500 text-brand-900' : ''}`}
-          >
-            {f === '' ? 'All' : f.replace('-', ' ')}
-          </button>
-        ))}
-        {tag && (
-          <span className="chip !border-saffron-400 !bg-saffron-500 !text-brand-900 capitalize">
-            Mood: {tag}
-            <button type="button" onClick={() => updateParam('tag', '')} className="ms-1 font-bold">
-              ×
-            </button>
-          </span>
-        )}
-      </div>
-
-      {filtersOpen && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          className="mt-4 grid grid-cols-1 gap-4 overflow-hidden rounded-card border border-black/10 p-4 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          <div>
-            <label className="mb-1 block text-xs font-medium text-brand-900/60 dark:text-stone-50/60">State</label>
-            <select value={state} onChange={(e) => updateParam('state', e.target.value)} className="input">
-              <option value="">All states</option>
-              {STATES.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="mb-1 block text-xs font-medium text-brand-900/60 dark:text-stone-50/60">Budget</label>
-            <select value={budget} onChange={(e) => updateParam('budget', e.target.value)} className="input capitalize">
-              <option value="">Any budget</option>
-              {BUDGETS.map((b) => (
-                <option key={b} value={b} className="capitalize">
-                  {b}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="mb-1 block text-xs font-medium text-brand-900/60 dark:text-stone-50/60">Sort by</label>
-            <select value={sort} onChange={(e) => updateParam('sort', e.target.value)} className="input">
-              <option value="popularity">Most popular</option>
-              <option value="rating">Highest rated</option>
-              <option value="budget-low">Budget: low to high</option>
-              <option value="budget-high">Budget: high to low</option>
-            </select>
-          </div>
-          <div>
-            <label className="mb-1 block text-xs font-medium text-brand-900/60 dark:text-stone-50/60">Accessibility</label>
-            <label className="input flex cursor-pointer items-center gap-2 !py-2.5">
+      <main className="page-shell -mt-7 pb-20 sm:-mt-9">
+        <section className="card relative z-10 p-4 sm:p-6" aria-label={t('catalogue.filters')}>
+          <form role="search" className="flex flex-col gap-3 sm:flex-row" onSubmit={(event) => event.preventDefault()}>
+            <div className="relative flex-1">
+              <Search size={17} className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-navy-950/45 dark:text-porcelain/45" aria-hidden="true" />
               <input
-                type="checkbox"
-                checked={wheelchairFriendly}
-                onChange={(e) => updateParam('wheelchairFriendly', e.target.checked ? 'true' : '')}
-                className="h-4 w-4 accent-saffron-500"
+                type="search"
+                value={searchInput}
+                onChange={(event) => setSearchInput(event.target.value)}
+                placeholder={t('catalogue.searchPlaceholder')}
+                aria-label={t('catalogue.searchPlaceholder')}
+                className="input ps-11"
               />
-              <span className="text-sm">Wheelchair-friendly only</span>
-            </label>
-          </div>
-        </motion.div>
-      )}
+            </div>
+            <button type="button" onClick={() => setFiltersOpen((open) => !open)} aria-expanded={filtersOpen} aria-controls="destination-filters" className="btn-secondary shrink-0">
+              <SlidersHorizontal size={16} aria-hidden="true" /> {t('catalogue.filters')}
+              {activeFilters.length > 0 && <span className="rounded-full bg-brass-500 px-2 py-0.5 text-xs text-navy-950">{activeFilters.length}</span>}
+            </button>
+          </form>
 
-      <div className="mt-8">
-        {error && <ErrorState message="Couldn't load destinations right now." onRetry={load} />}
-        {!error && !destinations && <SkeletonGrid count={9} />}
-        {!error && destinations && destinations.length === 0 && (
-          <EmptyState
-            icon={Compass}
-            title="No destinations match your filters"
-            description="Try clearing a filter or searching a different term."
-          />
-        )}
-        {!error && destinations && destinations.length > 0 && (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {destinations.map((d, i) => (
-              <DestinationCard key={d._id} destination={d} index={i} onSave={handleSave} />
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {[{ value: '', label: t('catalogue.all') }, { value: 'trending', label: t('catalogue.trending') }, { value: 'hidden-gems', label: t('catalogue.hiddenGems') }].map((option) => (
+              <button key={option.value || 'all'} type="button" onClick={() => updateParam('filter', option.value)} aria-pressed={filter === option.value} className={`chip ${filter === option.value ? '!border-brass-500 !bg-brass-500 !text-navy-950' : ''}`}>
+                {option.label}
+              </button>
             ))}
+            {tag && (
+              <span className="chip !border-brass-400 !bg-brass-100 !text-navy-950">
+                {tag}
+                <button type="button" onClick={() => updateParam('tag', '')} aria-label={`${t('common.close')} ${tag}`}><X size={13} aria-hidden="true" /></button>
+              </span>
+            )}
           </div>
-        )}
-      </div>
+
+          {filtersOpen && (
+            <div id="destination-filters" className="mt-6 grid grid-cols-1 gap-4 border-t border-black/10 pt-6 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <label htmlFor="filter-state" className="mb-1.5 block text-xs font-semibold">{t('catalogue.state')}</label>
+                <select id="filter-state" value={state} onChange={(event) => updateParam('state', event.target.value)} className="input">
+                  <option value="">{t('catalogue.anyState')}</option>
+                  {meta.states.map((option) => <option key={option} value={option}>{option}</option>)}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="filter-category" className="mb-1.5 block text-xs font-semibold">{t('catalogue.category')}</label>
+                <select id="filter-category" value={category} onChange={(event) => updateParam('category', event.target.value)} className="input">
+                  <option value="">{t('catalogue.anyCategory')}</option>
+                  {meta.categories.map((option) => <option key={option} value={option}>{option}</option>)}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="filter-season" className="mb-1.5 block text-xs font-semibold">{t('catalogue.season')}</label>
+                <select id="filter-season" value={season} onChange={(event) => updateParam('season', event.target.value)} className="input capitalize">
+                  <option value="">{t('catalogue.anySeason')}</option>
+                  {meta.seasons.map((option) => <option key={option} value={option}>{option}</option>)}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="filter-budget" className="mb-1.5 block text-xs font-semibold">{t('common.budget')}</label>
+                <select id="filter-budget" value={budget} onChange={(event) => updateParam('budget', event.target.value)} className="input capitalize">
+                  <option value="">{t('catalogue.anyBudget')}</option>
+                  {BUDGETS.map((option) => <option key={option} value={option}>{t(`common.${option}`)}</option>)}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="filter-sort" className="mb-1.5 block text-xs font-semibold">{t('catalogue.sortBy')}</label>
+                <select id="filter-sort" value={sort} onChange={(event) => updateParam('sort', event.target.value)} className="input">
+                  {SORTS.map((option) => <option key={option} value={option}>{t(`catalogue.sort${option.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join('')}`)}</option>)}
+                </select>
+              </div>
+              <label className="flex cursor-pointer items-center gap-3 self-end rounded-control border border-black/10 p-3 text-sm dark:border-white/15 sm:col-span-2">
+                <input type="checkbox" checked={wheelchairFriendly} onChange={(event) => updateParam('wheelchairFriendly', event.target.checked ? 'true' : '')} className="h-4 w-4 accent-brass-500" />
+                {t('catalogue.wheelchairFriendly')}
+              </label>
+            </div>
+          )}
+          {metaError && <p className="mt-3 text-xs text-red-600 dark:text-red-300">{t('catalogue.filterLoadError')}</p>}
+
+          {activeFilters.length > 0 && (
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-black/10 pt-4 dark:border-white/10">
+              <span className="text-xs font-semibold uppercase tracking-wider opacity-55">{t('catalogue.activeFilters')}</span>
+              {activeFilters.map((item) => (
+                <button key={item.key} type="button" onClick={() => updateParam(item.key, '')} className="chip !bg-navy-950 !text-white dark:!bg-porcelain dark:!text-navy-950">
+                  {item.label}<X size={12} aria-hidden="true" />
+                </button>
+              ))}
+              <button type="button" onClick={clearAll} className="text-xs font-semibold underline underline-offset-4">{t('catalogue.clearAll')}</button>
+            </div>
+          )}
+        </section>
+
+        <section className="mt-9" aria-live="polite">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 className="font-display text-2xl font-semibold">{t('nav.explore')}</h2>
+            {!error && destinations && <p className="text-sm text-navy-800/60 dark:text-porcelain/60">{t('catalogue.resultsCount', { count: destinations.length })}</p>}
+          </div>
+          <div className="mt-5">
+            {error && <ErrorState message={t('catalogue.loadError')} onRetry={load} />}
+            {!error && !destinations && <SkeletonGrid count={9} />}
+            {!error && destinations && destinations.length === 0 && <EmptyState icon={Compass} title={t('catalogue.noResultsTitle')} description={t('catalogue.noResultsDescription')} />}
+            {!error && destinations && destinations.length > 0 && (
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {destinations.map((destination, index) => <DestinationCard key={destination._id} destination={destination} index={index} onSave={handleSave} />)}
+              </div>
+            )}
+          </div>
+        </section>
+      </main>
     </div>
   );
 }

@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bookmark, Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Bookmark, Trash2, ArrowRight, Scale } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../services/api';
 import { SkeletonGrid } from '../components/common/Skeleton';
 import EmptyState from '../components/common/EmptyState';
 import ErrorState from '../components/common/ErrorState';
 import CompareModal from '../components/CompareModal';
+import CatalogueIntro from '../components/common/CatalogueIntro';
 
 const TYPE_ROUTES = {
   destination: (id) => `/destination/${id}`,
@@ -14,8 +16,10 @@ const TYPE_ROUTES = {
   experience: (id) => `/experience/${id}`,
   business: () => '/businesses',
 };
+const FILTERS = ['', 'destination', 'hotel', 'experience', 'business'];
 
 export default function Saved() {
+  const { t } = useTranslation();
   const [items, setItems] = useState(null);
   const [error, setError] = useState(false);
   const [filter, setFilter] = useState('');
@@ -40,78 +44,59 @@ export default function Saved() {
   async function handleRemove(id) {
     try {
       await api.delete(`/saved/${id}`);
-      setItems((prev) => prev.filter((i) => i._id !== id));
-      toast.success('Removed from saved');
+      setItems((current) => current.filter((item) => item._id !== id));
+      setCompareIds((current) => current.filter((itemId) => itemId !== id));
+      toast.success(t('saved.removed'));
     } catch {
-      toast.error('Could not remove item');
+      toast.error(t('saved.removeError'));
     }
   }
 
-  const compareItems = items?.filter(i => compareIds.includes(i._id)) || [];
+  const compareItems = items?.filter((item) => compareIds.includes(item._id)) || [];
+
   return (
     <div>
-      <h1 className="font-display text-2xl font-semibold">Saved</h1>
-      <p className="mt-1 text-sm text-brand-900/60 dark:text-stone-50/60">
-        Destinations, hotels and experiences you've bookmarked for later.
-      </p>
-
-      <div className="mt-6 flex flex-wrap gap-2">
-        {['', 'destination', 'hotel', 'experience', 'business'].map((f) => (
-          <button
-            key={f || 'all'}
-            type="button"
-            onClick={() => setFilter(f)}
-            className={`chip capitalize ${filter === f ? 'border-saffron-400 bg-saffron-500 text-brand-900' : ''}`}
-          >
-            {f === '' ? 'All' : `${f}s`}
-          </button>
-        ))}
-      </div>
-
-      {compareIds.length > 0 && (
-        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-card border border-saffron-400/30 bg-saffron-50 p-3 dark:bg-saffron-500/10">
-          <span className="text-sm">{compareIds.length} selected for comparison</span>
-          <button type="button" disabled={compareIds.length < 2} onClick={() => setShowCompare(true)} className="btn-primary !py-2 text-sm">Compare</button>
-          <button type="button" onClick={() => setCompareIds([])} className="btn-ghost !py-2 text-sm">Clear</button>
+      <CatalogueIntro eyebrow={t('saved.eyebrow')} title={t('saved.title')} subtitle={t('saved.subtitle')} />
+      <main className="mt-8">
+        <div className="flex flex-wrap gap-2 border-b border-black/10 pb-5 dark:border-white/10">
+          {FILTERS.map((value) => (
+            <button key={value || 'all'} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)} className={`rounded-control px-4 py-2 text-sm font-medium transition-colors ${filter === value ? 'bg-navy-950 text-white dark:bg-porcelain dark:text-navy-950' : 'text-navy-800/60 hover:bg-black/5 dark:text-porcelain/60 dark:hover:bg-white/10'}`}>
+              {value ? t(`saved.types.${value}`) : t('trips.all')}
+            </button>
+          ))}
         </div>
-      )}
 
-      <div className="mt-6">
-        {error && <ErrorState message="Couldn't load your saved items." onRetry={load} />}
-        {!error && !items && <SkeletonGrid count={4} />}
-        {!error && items && items.length === 0 && (
-          <EmptyState
-            icon={Bookmark}
-            title="Nothing saved yet"
-            description="Tap the bookmark icon on any destination, hotel or experience to save it here."
-            action={<Link to="/explore" className="btn-primary">Explore destinations</Link>}
-          />
-        )}
-        {!error && items && items.length > 0 && (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((item) => (
-              <div key={item._id} className="card flex items-center justify-between gap-3 p-4">
-                <div className="min-w-0">
-                  <p className="truncate font-medium">{item.itemName}</p>
-                  <p className="text-xs capitalize text-brand-900/50 dark:text-stone-50/50">{item.itemType}</p>
-                </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  {item.itemType === 'destination' && (
-                    <button type="button" onClick={() => setCompareIds(prev => prev.includes(item._id) ? prev.filter(id => id !== item._id) : prev.length < 3 ? [...prev, item._id] : prev)} className={`chip !px-2 !py-1 ${compareIds.includes(item._id) ? 'border-saffron-400 bg-saffron-500 text-brand-900' : ''}`}>Compare</button>
-                  )}
-                  <Link to={TYPE_ROUTES[item.itemType](item.itemId)} className="btn-ghost !p-2">
-                    <Bookmark size={15} />
-                  </Link>
-                  <button type="button" onClick={() => handleRemove(item._id)} className="btn-ghost !p-2 text-red-500">
-                    <Trash2 size={15} />
-                  </button>
-                </div>
-              </div>
-            ))}
+        {compareIds.length > 0 && (
+          <div className="mt-5 flex flex-wrap items-center gap-3 rounded-card border border-brass-400/30 bg-brass-50 p-4 dark:bg-brass-500/10">
+            <Scale size={17} className="text-brass-700 dark:text-brass-300" aria-hidden="true" />
+            <span className="text-sm font-medium">{t('saved.selectedCount', { count: compareIds.length })}</span>
+            <button type="button" disabled={compareIds.length < 2} onClick={() => setShowCompare(true)} className="btn-primary !py-2 text-sm">{t('saved.compare')}</button>
+            <button type="button" onClick={() => setCompareIds([])} className="btn-ghost !py-2 text-sm">{t('saved.clear')}</button>
           </div>
         )}
-      </div>
-      {showCompare && compareItems.length >= 2 && <CompareModal items={compareItems.map(i => ({ itemType: i.itemType, itemId: i.itemId }))} onClose={() => setShowCompare(false)} />}
+
+        <div className="mt-7">
+          {error && <ErrorState message={t('saved.loadError')} onRetry={load} />}
+          {!error && !items && <SkeletonGrid count={4} />}
+          {!error && items && items.length === 0 && <EmptyState icon={Bookmark} title={t('saved.emptyTitle')} description={t('saved.emptyBody')} action={<Link to="/explore" className="btn-primary">{t('saved.exploreCta')}<ArrowRight size={15} className="rtl:rotate-180" /></Link>} />}
+          {!error && items && items.length > 0 && (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((item) => (
+                <article key={item._id} className="flex min-w-0 flex-col rounded-card border border-black/[0.07] bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
+                  <div className="flex items-start justify-between gap-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-mist text-sage-700 dark:bg-white/10 dark:text-sage-200"><Bookmark size={17} /></span><span className="text-[10px] font-semibold uppercase tracking-wider text-navy-800/45 dark:text-porcelain/45">{t(`saved.types.${item.itemType}`)}</span></div>
+                  <h2 className="mt-4 font-display text-lg font-semibold">{item.itemName}</h2>
+                  <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
+                    {item.itemType === 'destination' && <button type="button" aria-pressed={compareIds.includes(item._id)} onClick={() => setCompareIds((current) => current.includes(item._id) ? current.filter((id) => id !== item._id) : current.length < 3 ? [...current, item._id] : current)} className={`rounded-control border px-3 py-2 text-xs font-medium ${compareIds.includes(item._id) ? 'border-sage-600 bg-sage-600 text-white' : 'border-black/10 dark:border-white/10'}`}>{t('saved.compare')}</button>}
+                    <Link to={TYPE_ROUTES[item.itemType](item.itemId)} aria-label={t('saved.viewItem', { name: item.itemName })} className="btn-ghost !px-3 !py-2 text-sm">{t('saved.view')}<ArrowRight size={13} className="rtl:rotate-180" /></Link>
+                    <button type="button" onClick={() => handleRemove(item._id)} aria-label={t('saved.removeItem', { name: item.itemName })} className="btn-ghost !p-2 text-red-600 dark:text-red-300"><Trash2 size={15} /></button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+        {showCompare && compareItems.length >= 2 && <CompareModal items={compareItems.map((item) => ({ itemType: item.itemType, itemId: item.itemId }))} onClose={() => setShowCompare(false)} />}
+      </main>
     </div>
   );
 }

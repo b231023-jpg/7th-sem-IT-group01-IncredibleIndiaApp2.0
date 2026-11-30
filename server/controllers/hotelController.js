@@ -1,5 +1,6 @@
 const asyncHandler = require('express-async-handler');
 const Hotel = require('../models/Hotel');
+const Destination = require('../models/Destination');
 
 // @desc    Get hotels with filters
 // @route   GET /api/hotels
@@ -25,6 +26,15 @@ const getHotels = asyncHandler(async (req, res) => {
   res.json({ success: true, count: hotels.length, data: hotels });
 });
 
+// @desc    Get destinations that have hotel records
+// @route   GET /api/hotels/meta
+// @access  Public
+const getHotelMeta = asyncHandler(async (req, res) => {
+  const destinationIds = await Hotel.distinct('destination');
+  const destinations = await Destination.find({ _id: { $in: destinationIds } }).select('name slug').sort('name');
+  res.json({ success: true, data: { destinations } });
+});
+
 // @desc    Get single hotel
 // @route   GET /api/hotels/:id
 // @access  Public
@@ -37,4 +47,4 @@ const getHotelById = asyncHandler(async (req, res) => {
   res.json({ success: true, data: hotel });
 });
 
-module.exports = { getHotels, getHotelById };
+module.exports = { getHotels, getHotelMeta, getHotelById };

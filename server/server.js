@@ -21,6 +21,7 @@ const paymentRoutes = require('./routes/paymentRoutes');
 const liveTravelRoutes = require('./routes/liveTravelRoutes');
 const impactRoutes = require('./routes/impactRoutes');
 const evaluationRoutes = require('./routes/evaluationRoutes');
+const feedbackRoutes = require('./routes/feedbackRoutes');
 
 connectDB();
 
@@ -69,6 +70,7 @@ app.use('/api/payments', paymentRoutes);
 app.use('/api/live', liveTravelRoutes);
 app.use('/api/impact', impactRoutes);
 app.use('/api/ai/evaluation', evaluationRoutes);
+app.use('/api/feedback', feedbackRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

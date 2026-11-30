@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Star, MapPin, Clock, Users, Bookmark } from 'lucide-react';
+import { Bookmark, Clock, MapPin, Users, BadgeCheck, ArrowLeft } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import api from '../services/api';
 import useAuthStore from '../store/authStore';
@@ -8,16 +9,28 @@ import { formatINR } from '../utils/constants';
 import { SkeletonLine } from '../components/common/Skeleton';
 import ErrorState from '../components/common/ErrorState';
 import BookingButton from '../components/common/BookingButton';
+import DetailHero from '../components/common/DetailHero';
+import PhotoGallery from '../components/common/PhotoGallery';
 import ReviewsSection from '../components/ReviewsSection';
+import { sceneForExperience, imageForExperience } from '../utils/scenes';
 
 export default function ExperienceDetails() {
+  const { t } = useTranslation();
   const { id } = useParams();
   const [experience, setExperience] = useState(null);
   const [error, setError] = useState(false);
   const { token } = useAuthStore();
   const [paymentsConfigured, setPaymentsConfigured] = useState(false);
 
-  useEffect(() => { api.get('/payments/status').then(({ data }) => setPaymentsConfigured(Boolean(data.configured))).catch(() => setPaymentsConfigured(false)); }, []);
+  useEffect(() => {
+    let active = true;
+    api.get('/payments/status').then(({ data }) => {
+      if (active) setPaymentsConfigured(Boolean(data.configured));
+    }).catch(() => {
+      if (active) setPaymentsConfigured(false);
+    });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -33,56 +46,87 @@ export default function ExperienceDetails() {
 
   async function handleSave() {
     if (!token) {
-      toast.error('Log in to save experiences');
+      toast.error(t('details.saveLogin'));
       return;
     }
     try {
       await api.post('/saved', { itemType: 'experience', itemId: experience._id, itemName: experience.title });
-      toast.success('Saved to your list');
+      toast.success(t('common.saved'));
     } catch {
-      toast.error('Could not save right now');
+      toast.error(t('details.saveError'));
     }
   }
 
-  if (error) return <div className="mx-auto max-w-3xl px-4 py-16"><ErrorState message="This experience couldn't be loaded." /></div>;
-  if (!experience) return <div className="mx-auto max-w-4xl space-y-3 px-4 py-16"><SkeletonLine className="h-64 w-full" /><SkeletonLine className="h-8 w-1/2" /></div>;
+  if (error) return <div className="mx-auto max-w-3xl px-4 py-16"><ErrorState message={t('catalogue.experiencesLoadError')} /></div>;
+  if (!experience) return <div className="mx-auto max-w-4xl space-y-3 px-4 py-16"><SkeletonLine className="h-80 w-full" /><SkeletonLine className="h-9 w-1/2" /></div>;
+
+  const actualImages = experience.images || [];
+  const fallbackImage = imageForExperience(experience);
+  const heroImage = actualImages[0] || fallbackImage;
+  const badges = [experience.category?.replace('-', ' '), experience.hostIsLocal && t('details.localHost')].filter(Boolean);
+  const plannerDestination = experience.destination?._id || experience.destination;
 
   return (
     <div>
-      <div className="relative h-72 bg-gradient-to-br from-saffron-600 to-brand-800" />
-      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-        <span className="chip capitalize">{experience.category?.replace('-', ' ')}</span>
-        <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h1 className="font-display text-2xl font-semibold">{experience.title}</h1>
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-brand-900/60 dark:text-stone-50/60">
-              <MapPin size={14} /> {experience.destinationName}
-              <Star size={13} fill="currentColor" className="ms-3 text-saffron-500" /> {experience.rating?.toFixed(1)} ({experience.reviewCount} reviews)
-            </p>
-          </div>
-          <button type="button" onClick={handleSave} className="btn-secondary"><Bookmark size={16} /> Save</button>
-        </div>
+      <DetailHero
+        title={experience.title}
+        eyebrow={t('details.experienceEyebrow')}
+        location={experience.destinationName}
+        rating={experience.rating}
+        reviewCount={experience.reviewCount}
+        badges={badges}
+        scene={sceneForExperience(experience)}
+        image={heroImage}
+        visualLabel={actualImages.length === 0 && fallbackImage ? t('details.destinationView') : ''}
+        gallery={<PhotoGallery images={actualImages} title={experience.title} variant="hero" />}
+      />
 
-        <p className="mt-5 text-brand-900/80 dark:text-stone-50/80">{experience.description}</p>
+      <main className="page-shell py-10 sm:py-14">
+        <Link to="/experiences" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-navy-800/65 hover:text-brass-700 dark:text-porcelain/65 dark:hover:text-brass-300">
+          <ArrowLeft size={15} className="rtl:rotate-180" aria-hidden="true" /> {t('nav.experiences')}
+        </Link>
 
-        <div className="mt-5 flex flex-wrap gap-4 text-sm text-brand-900/70 dark:text-stone-50/70">
-          <span className="flex items-center gap-1.5"><Clock size={15} /> {experience.durationHours} hours</span>
-          <span className="flex items-center gap-1.5"><Users size={15} /> {experience.groupSize}</span>
-          <span>Hosted by {experience.host}</span>
-        </div>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="flex items-center gap-2 text-sm font-semibold"><MapPin size={16} aria-hidden="true" /> {experience.destinationName}</p>
+              <button type="button" onClick={handleSave} className="btn-secondary"><Bookmark size={16} aria-hidden="true" /> {t('common.save')}</button>
+            </div>
 
-        <div className="mt-6 flex items-center justify-between rounded-card border border-black/10 p-5 dark:border-white/10">
-          <div>
-            <p className="font-display text-2xl font-semibold">{formatINR(experience.priceINR)}</p>
-            <p className="text-xs text-brand-900/50 dark:text-stone-50/50">per person</p>
+            <section className="mt-8" aria-labelledby="experience-about">
+              <p className="eyebrow">{t('details.aboutExperience')}</p>
+              <p className="editorial-copy mt-4 !max-w-none whitespace-pre-line">{experience.description}</p>
+            </section>
+
+            <section className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label={t('details.experienceDetails')}>
+              <div className="card !p-5"><Clock size={18} className="text-brass-600" aria-hidden="true" /><p className="mt-3 text-xs uppercase tracking-wider opacity-55">{t('details.duration')}</p><p className="mt-1 font-display text-xl font-semibold">{experience.durationHours} {t('details.hours')}</p></div>
+              <div className="card !p-5"><Users size={18} className="text-brass-600" aria-hidden="true" /><p className="mt-3 text-xs uppercase tracking-wider opacity-55">{t('details.groupSize')}</p><p className="mt-1 font-display text-xl font-semibold">{experience.groupSize}</p></div>
+              <div className="card !p-5"><BadgeCheck size={18} className="text-sage-500" aria-hidden="true" /><p className="mt-3 text-xs uppercase tracking-wider opacity-55">{t('details.host')}</p><p className="mt-1 font-display text-xl font-semibold">{experience.host}</p></div>
+            </section>
+
+            {actualImages.length > 1 && (
+              <section className="mt-10" aria-label={t('details.galleryTitle', { title: experience.title })}>
+                <PhotoGallery images={actualImages} title={experience.title} />
+              </section>
+            )}
+
+            <ReviewsSection itemType="experience" itemId={experience._id} />
           </div>
-          <div className="flex flex-wrap gap-2">
-            <BookingButton itemType="experience" itemId={experience._id} itemName={experience.title} amountINR={experience.priceINR} contactPhone={experience.contactPhone || experience.phone} paymentsConfigured={paymentsConfigured} />
-            <Link to={`/planner?destinationId=${experience.destination?._id || experience.destination}&destinationName=${encodeURIComponent(experience.destinationName)}`} className="btn-primary">Add to a trip</Link>
-          </div>
+
+          <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+            <section className="card p-6">
+              <p className="eyebrow">{t('common.budget')}</p>
+              <p className="mt-3 font-display text-4xl font-semibold">{formatINR(experience.priceINR)}</p>
+              <p className="mt-1 text-sm opacity-60">{t('common.perPerson')}</p>
+              <div className="mt-6 flex flex-col gap-3">
+                <BookingButton itemType="experience" itemId={experience._id} itemName={experience.title} amountINR={experience.priceINR} contactPhone={experience.contactPhone || experience.phone} paymentsConfigured={paymentsConfigured} />
+                {plannerDestination && <Link to={`/planner?destinationId=${plannerDestination}&destinationName=${encodeURIComponent(experience.destinationName)}`} className="btn-secondary">{t('details.addToTrip')}</Link>}
+              </div>
+              <p className="mt-5 border-t border-black/10 pt-5 text-sm dark:border-white/10">{t('details.hostedBy', { name: experience.host })}</p>
+            </section>
+          </aside>
         </div>
-        <ReviewsSection itemType="experience" itemId={experience._id} />
-      </div>
+      </main>
     </div>
   );
 }

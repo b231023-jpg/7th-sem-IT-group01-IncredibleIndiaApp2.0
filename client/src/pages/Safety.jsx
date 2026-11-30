@@ -1,86 +1,68 @@
-import { useState } from 'react';
-import { Phone, ShieldCheck, ListChecks, Info } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { ArrowRight, Info, ListChecks, Phone, ShieldCheck } from 'lucide-react';
+import CatalogueIntro from '../components/common/CatalogueIntro';
 import { EMERGENCY_NUMBERS } from '../utils/constants';
 
-const SAFETY_TIPS = [
-  'Share your itinerary with a friend or family member before you travel.',
-  'Keep digital and physical copies of your ID, tickets and hotel bookings.',
-  'Use registered taxis or ride-hailing apps rather than unmarked vehicles, especially at night.',
-  'Check current weather and road advisories before travel to hill or forest regions.',
-  'Respect photography restrictions at religious sites, military zones and wildlife reserves.',
-  'Carry a basic first-aid kit and any personal medication with a copy of the prescription.',
-];
-
-const CHECKLIST = [
-  'Valid government ID / passport',
-  'Travel insurance details',
-  'Emergency contacts saved offline',
-  'Copies of hotel and transport bookings',
-  'Local emergency numbers noted',
-  'Basic first-aid kit',
-  'Power bank and offline maps downloaded',
-];
+const CHECKLIST = ['id', 'insurance', 'contacts', 'bookings', 'numbers', 'firstAid', 'offline'];
 
 export default function Safety() {
-  const [checked, setChecked] = useState({});
+  const { t } = useTranslation();
+  const [checked, setChecked] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('ym_safety_checklist') || '{}'); } catch { return {}; }
+  });
 
-  function toggle(item) {
-    setChecked((c) => ({ ...c, [item]: !c[item] }));
-  }
+  useEffect(() => {
+    localStorage.setItem('ym_safety_checklist', JSON.stringify(checked));
+  }, [checked]);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <span className="chip"><ShieldCheck size={13} /> Travel safety</span>
-      <h1 className="mt-3 font-display text-3xl font-semibold">Stay informed, travel confidently</h1>
-      <p className="mt-2 max-w-2xl text-sm text-brand-900/60 dark:text-stone-50/60">
-        General safety information for travel in India. This is not a substitute for local advisories or official
-        emergency services.
-      </p>
+    <div>
+      <CatalogueIntro eyebrow={t('safety.eyebrow')} title={t('safety.title')} subtitle={t('safety.subtitle')} />
+      <main className="page-shell py-12 sm:py-16">
+        <div className="flex items-start gap-3 rounded-card border border-brass-400/30 bg-brass-50 p-5 text-sm leading-6 dark:bg-brass-500/10">
+          <Info size={19} className="mt-0.5 shrink-0 text-brass-700 dark:text-brass-300" aria-hidden="true" />
+          <div><p className="font-semibold">{t('safety.dispatchTitle')}</p><p className="mt-1 text-navy-800/70 dark:text-porcelain/70">{t('safety.dispatchBody')}</p></div>
+        </div>
 
-      <div className="mt-8 rounded-card border border-saffron-500/20 bg-saffron-50 p-4 text-sm text-brand-900/70 dark:bg-saffron-500/10 dark:text-stone-50/70">
-        <p className="flex items-center gap-2 font-medium text-saffron-700 dark:text-saffron-300">
-          <Info size={16} /> This app does not connect to live emergency dispatch
-        </p>
-        <p className="mt-1">In a real emergency, always call the numbers below directly rather than relying on any app.</p>
-      </div>
-
-      <h2 className="mt-10 flex items-center gap-2 font-display text-xl font-semibold">
-        <Phone size={18} /> Emergency numbers
-      </h2>
-      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {EMERGENCY_NUMBERS.map((n) => (
-          <div key={n.value} className="card flex items-center justify-between p-4">
-            <span className="text-sm">{n.label}</span>
-            <span className="font-display text-lg font-semibold text-saffron-600 dark:text-saffron-300">{n.value}</span>
+        <section className="mt-12">
+          <div className="flex items-center gap-2"><Phone size={19} className="text-sage-600 dark:text-sage-300" aria-hidden="true" /><h2 className="font-display text-2xl font-semibold">{t('safety.numbersTitle')}</h2></div>
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {EMERGENCY_NUMBERS.map((number) => (
+              <a key={number.value} href={`tel:${number.value}`} className="group flex items-center justify-between rounded-card border border-black/[0.07] bg-white p-5 transition-colors hover:border-brass-400 dark:border-white/10 dark:bg-white/[0.04]">
+                <span className="text-sm font-medium">{t(`safety.numbers.${number.value}`)}</span>
+                <span className="font-display text-2xl font-semibold text-sage-700 group-hover:underline dark:text-sage-200">{number.value}</span>
+              </a>
+            ))}
           </div>
-        ))}
-      </div>
+        </section>
 
-      <h2 className="mt-10 font-display text-xl font-semibold">Safety tips</h2>
-      <ul className="mt-4 space-y-3">
-        {SAFETY_TIPS.map((tip) => (
-          <li key={tip} className="card flex gap-3 p-4 text-sm text-brand-900/80 dark:text-stone-50/80">
-            <ShieldCheck size={16} className="mt-0.5 shrink-0 text-jade-500" /> {tip}
-          </li>
-        ))}
-      </ul>
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <section>
+            <div className="flex items-center gap-2"><ShieldCheck size={19} className="text-sage-600 dark:text-sage-300" aria-hidden="true" /><h2 className="font-display text-2xl font-semibold">{t('safety.tipsTitle')}</h2></div>
+            <ul className="mt-5 space-y-3">
+              {[0, 1, 2, 3, 4, 5].map((index) => (
+                <li key={index} className="flex gap-3 rounded-card border border-black/[0.07] bg-white p-4 text-sm leading-6 dark:border-white/10 dark:bg-white/[0.04]"><ShieldCheck size={16} className="mt-1 shrink-0 text-sage-600 dark:text-sage-300" aria-hidden="true" />{t(`safety.tips.${index}`)}</li>
+              ))}
+            </ul>
+          </section>
 
-      <h2 className="mt-10 flex items-center gap-2 font-display text-xl font-semibold">
-        <ListChecks size={18} /> Travel checklist
-      </h2>
-      <div className="card mt-4 divide-y divide-black/5 dark:divide-white/10">
-        {CHECKLIST.map((item) => (
-          <label key={item} className="flex cursor-pointer items-center gap-3 p-4 text-sm">
-            <input
-              type="checkbox"
-              checked={!!checked[item]}
-              onChange={() => toggle(item)}
-              className="h-4 w-4 rounded accent-saffron-500"
-            />
-            <span className={checked[item] ? 'line-through text-brand-900/40 dark:text-stone-50/40' : ''}>{item}</span>
-          </label>
-        ))}
-      </div>
+          <section>
+            <div className="flex items-center gap-2"><ListChecks size={19} className="text-sage-600 dark:text-sage-300" aria-hidden="true" /><h2 className="font-display text-2xl font-semibold">{t('safety.checklistTitle')}</h2></div>
+            <p className="mt-2 text-sm text-navy-800/60 dark:text-porcelain/60">{t('safety.checklistSubtitle')}</p>
+            <div className="mt-5 divide-y divide-black/5 rounded-card border border-black/[0.07] bg-white dark:divide-white/10 dark:border-white/10 dark:bg-white/[0.04]">
+              {CHECKLIST.map((item) => (
+                <label key={item} className="flex cursor-pointer items-center gap-3 p-4 text-sm">
+                  <input type="checkbox" checked={!!checked[item]} onChange={() => setChecked((current) => ({ ...current, [item]: !current[item] }))} className="h-4 w-4 accent-sage-600" />
+                  <span className={checked[item] ? 'text-navy-800/40 line-through dark:text-porcelain/40' : ''}>{t(`safety.checklist.${item}`)}</span>
+                </label>
+              ))}
+            </div>
+            <Link to="/explore" className="btn-secondary mt-6">{t('safety.exploreCta')}<ArrowRight size={15} className="rtl:rotate-180" /></Link>
+          </section>
+        </div>
+      </main>
     </div>
   );
 }

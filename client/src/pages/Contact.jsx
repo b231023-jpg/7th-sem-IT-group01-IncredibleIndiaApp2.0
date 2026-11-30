@@ -1,90 +1,100 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, MapPin, Phone, Send, CheckCircle2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { ArrowRight, CheckCircle2, MessageSquare, Send, ShieldCheck } from 'lucide-react';
+import toast from 'react-hot-toast';
+import api from '../services/api';
+import CatalogueIntro from '../components/common/CatalogueIntro';
+
+const TOPICS = ['general', 'partnership', 'listing', 'support'];
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const { t } = useTranslation();
+  const [form, setForm] = useState({ name: '', email: '', topic: 'general', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   function handleChange(e) {
-    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+    setForm((current) => ({ ...current, [e.target.name]: e.target.value }));
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     setSubmitting(true);
-    // No dedicated contact endpoint yet — this simulates submission so the
-    // flow is fully usable; wire to a real /api/contact route when ready.
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      await api.post('/feedback', form);
       setSubmitted(true);
-    }, 600);
+      toast.success(t('contact.successToast'));
+    } catch (err) {
+      toast.error(err.response?.data?.message || t('contact.errorToast'));
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-        <h1 className="font-display text-3xl font-semibold sm:text-4xl">Get in touch</h1>
-        <p className="mt-3 max-w-xl text-brand-900/70 dark:text-stone-50/70">
-          Questions about the platform, partnership ideas, or want to list your tourism business? Send us a
-          note.
-        </p>
-      </motion.div>
+    <div>
+      <CatalogueIntro eyebrow={t('contact.eyebrow')} title={t('contact.title')} subtitle={t('contact.subtitle')} />
+      <main className="page-shell py-12 sm:py-16">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <aside className="space-y-4">
+            <div className="rounded-card border border-black/[0.07] bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
+              <MessageSquare size={22} className="text-sage-600 dark:text-sage-300" aria-hidden="true" />
+              <h2 className="mt-4 font-display text-xl font-semibold">{t('contact.feedbackTitle')}</h2>
+              <p className="mt-2 text-sm leading-6 text-navy-800/65 dark:text-porcelain/65">{t('contact.feedbackBody')}</p>
+            </div>
+            <div className="rounded-card border border-black/[0.07] bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
+              <h2 className="font-display text-xl font-semibold">{t('contact.bookingTitle')}</h2>
+              <p className="mt-2 text-sm leading-6 text-navy-800/65 dark:text-porcelain/65">{t('contact.bookingBody')}</p>
+              <Link to="/hotels" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-sage-700 hover:underline dark:text-sage-200">{t('contact.browseStays')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
+            </div>
+            <Link to="/safety" className="flex items-start gap-3 rounded-card border border-brass-400/30 bg-brass-50 p-5 text-sm dark:bg-brass-500/10">
+              <ShieldCheck size={19} className="mt-0.5 shrink-0 text-brass-700 dark:text-brass-300" aria-hidden="true" />
+              <span>{t('contact.emergencyNote')}</span>
+            </Link>
+          </aside>
 
-      <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-5">
-        <div className="lg:col-span-2 space-y-4">
-          <ContactRow icon={Mail} label="Email" value="hello@yatramitra.ai" />
-          <ContactRow icon={Phone} label="Phone" value="+91 90000 00000" />
-          <ContactRow icon={MapPin} label="Based in" value="Jaipur, Rajasthan, India" />
-        </div>
-
-        <div className="lg:col-span-3">
-          <div className="card p-6 sm:p-8">
+          <section className="rounded-card border border-black/[0.07] bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/[0.04] sm:p-8" aria-label={t('contact.formTitle')}>
             {submitted ? (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center py-8 text-center">
-                <CheckCircle2 size={40} className="text-jade-500" />
-                <h3 className="mt-4 font-display text-lg font-semibold">Message sent</h3>
-                <p className="mt-1 text-sm text-brand-900/60 dark:text-stone-50/60">
-                  Thanks, {form.name.split(' ')[0] || 'traveler'} — we'll get back to you soon.
-                </p>
-              </motion.div>
+              <div className="flex min-h-80 flex-col items-center justify-center text-center">
+                <CheckCircle2 size={42} className="text-sage-600 dark:text-sage-300" aria-hidden="true" />
+                <h2 className="mt-5 font-display text-2xl font-semibold">{t('contact.successTitle')}</h2>
+                <p className="mt-2 max-w-md text-sm leading-6 text-navy-800/65 dark:text-porcelain/65">{t('contact.successBody')}</p>
+                <button type="button" onClick={() => { setSubmitted(false); setForm({ name: '', email: '', topic: 'general', message: '' }); }} className="btn-secondary mt-6">{t('contact.sendAnother')}</button>
+              </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
-                  <label className="mb-1.5 block text-sm text-brand-900/60 dark:text-stone-50/60">Name</label>
-                  <input name="name" required value={form.name} onChange={handleChange} className="input" placeholder="Your name" />
+                  <h2 className="font-display text-2xl font-semibold">{t('contact.formTitle')}</h2>
+                  <p className="mt-1 text-sm text-navy-800/60 dark:text-porcelain/60">{t('contact.formSubtitle')}</p>
+                </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium">{t('auth.name')}</label>
+                    <input id="contact-name" name="name" required minLength={2} maxLength={80} value={form.name} onChange={handleChange} className="input" autoComplete="name" placeholder={t('auth.namePlaceholder')} />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium">{t('auth.email')}</label>
+                    <input id="contact-email" name="email" type="email" required maxLength={254} value={form.email} onChange={handleChange} className="input" autoComplete="email" placeholder={t('auth.emailPlaceholder')} />
+                  </div>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-sm text-brand-900/60 dark:text-stone-50/60">Email</label>
-                  <input type="email" name="email" required value={form.email} onChange={handleChange} className="input" placeholder="you@example.com" />
+                  <label htmlFor="contact-topic" className="mb-1.5 block text-sm font-medium">{t('contact.topic')}</label>
+                  <select id="contact-topic" name="topic" value={form.topic} onChange={handleChange} className="input">
+                    {TOPICS.map((topic) => <option key={topic} value={topic}>{t(`contact.topics.${topic}`)}</option>)}
+                  </select>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-sm text-brand-900/60 dark:text-stone-50/60">Message</label>
-                  <textarea name="message" required rows={5} value={form.message} onChange={handleChange} className="input resize-none" placeholder="How can we help?" />
+                  <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium">{t('contact.message')}</label>
+                  <textarea id="contact-message" name="message" required minLength={10} maxLength={3000} rows={6} value={form.message} onChange={handleChange} className="input resize-y" placeholder={t('contact.messagePlaceholder')} />
+                  <p className="mt-1.5 text-end text-xs text-navy-800/45 dark:text-porcelain/45">{form.message.length}/3000</p>
                 </div>
-                <button type="submit" disabled={submitting} className="btn-primary w-full sm:w-auto">
-                  <Send size={15} /> {submitting ? 'Sending...' : 'Send message'}
-                </button>
+                <button type="submit" disabled={submitting} className="btn-primary w-full sm:w-auto"><Send size={15} />{submitting ? t('contact.sending') : t('contact.send')}</button>
               </form>
             )}
-          </div>
+          </section>
         </div>
-      </div>
-    </div>
-  );
-}
-
-function ContactRow({ icon: Icon, label, value }) {
-  return (
-    <div className="card flex items-center gap-3 p-4">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-800 text-saffron-400 dark:bg-white/10 dark:text-saffron-300">
-        <Icon size={16} />
-      </div>
-      <div>
-        <p className="text-xs text-brand-900/50 dark:text-stone-50/50">{label}</p>
-        <p className="text-sm font-medium">{value}</p>
-      </div>
+      </main>
     </div>
   );
 }

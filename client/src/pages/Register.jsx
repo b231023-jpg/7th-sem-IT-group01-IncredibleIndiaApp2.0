@@ -13,35 +13,23 @@ export default function Register() {
   const register = useAuthStore((s) => s.register);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
-    preferredLanguage: 'en',
-    interests: [],
-  });
+  const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '', preferredLanguage: 'en', interests: [] });
 
   function toggleInterest(interest) {
-    setForm((f) => ({
-      ...f,
-      interests: f.interests.includes(interest)
-        ? f.interests.filter((i) => i !== interest)
-        : [...f.interests, interest],
-    }));
+    setForm((f) => ({ ...f, interests: f.interests.includes(interest) ? f.interests.filter((i) => i !== interest) : [...f.interests, interest] }));
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
     if (form.password !== form.confirmPassword) {
-      toast.error('Passwords do not match');
+      toast.error(t('auth.passwordMismatch'));
       return;
     }
     setLoading(true);
     const res = await register(form);
     setLoading(false);
     if (res.success) {
-      toast.success('Account created — welcome to Incredible India!');
+      toast.success(t('auth.accountCreated'));
       navigate('/dashboard');
     } else {
       toast.error(res.message);
@@ -49,129 +37,63 @@ export default function Register() {
   }
 
   return (
-    <div className="text-white">
-      <h1 className="text-center font-display text-xl font-semibold">{t('auth.register')}</h1>
-      <p className="mt-1 text-center text-sm text-white/60">Start planning smarter, more personal trips.</p>
+    <div>
+      <p className="eyebrow">{t('auth.registerEyebrow')}</p>
+      <h1 className="mt-2 font-display text-3xl font-semibold">{t('auth.register')}</h1>
+      <p className="mt-2 text-sm leading-6 text-navy-800/60 dark:text-porcelain/60">{t('auth.registerSubtitle')}</p>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      <form onSubmit={handleSubmit} className="mt-7 space-y-5">
         <div>
-          <label htmlFor="name" className="mb-1.5 block text-sm text-white/80">
-            {t('auth.name')}
-          </label>
-          <input
-            id="name"
-            required
-            value={form.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className="input !border-white/15 !bg-white/5 !text-white"
-            placeholder="Aisha Verma"
-          />
+          <label htmlFor="name" className="mb-1.5 block text-sm font-medium">{t('auth.name')}</label>
+          <input id="name" autoComplete="name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="input" placeholder={t('auth.namePlaceholder')} />
         </div>
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-sm text-white/80">
-            {t('auth.email')}
-          </label>
-          <input
-            id="email"
-            type="email"
-            required
-            value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className="input !border-white/15 !bg-white/5 !text-white"
-            placeholder="you@example.com"
-          />
+          <label htmlFor="email" className="mb-1.5 block text-sm font-medium">{t('auth.email')}</label>
+          <input id="email" type="email" autoComplete="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="input" placeholder={t('auth.emailPlaceholder')} />
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="password" className="mb-1.5 block text-sm text-white/80">
-              {t('auth.password')}
-            </label>
+            <label htmlFor="password" className="mb-1.5 block text-sm font-medium">{t('auth.password')}</label>
             <div className="relative">
-              <input
-                id="password"
-                type={showPassword ? 'text' : 'password'}
-                required
-                minLength={6}
-                value={form.password}
-                onChange={(e) => setForm({ ...form, password: e.target.value })}
-                className="input !border-white/15 !bg-white/5 !pe-9 !text-white"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((s) => !s)}
-                className="absolute end-2.5 top-1/2 -translate-y-1/2 text-white/50 hover:text-white"
-                aria-label="Toggle password visibility"
-              >
+              <input id="password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" required minLength={6} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="input !pe-10" />
+              <button type="button" onClick={() => setShowPassword((s) => !s)} className="absolute end-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-navy-800/50 hover:bg-navy-950/5 dark:text-porcelain/50 dark:hover:bg-white/5" aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}>
                 {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
               </button>
             </div>
           </div>
           <div>
-            <label htmlFor="confirmPassword" className="mb-1.5 block text-sm text-white/80">
-              {t('auth.confirmPassword')}
-            </label>
-            <input
-              id="confirmPassword"
-              type={showPassword ? 'text' : 'password'}
-              required
-              value={form.confirmPassword}
-              onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
-              className="input !border-white/15 !bg-white/5 !text-white"
-            />
+            <label htmlFor="confirmPassword" className="mb-1.5 block text-sm font-medium">{t('auth.confirmPassword')}</label>
+            <input id="confirmPassword" type={showPassword ? 'text' : 'password'} autoComplete="new-password" required value={form.confirmPassword} onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })} className="input" />
           </div>
         </div>
 
         <div>
-          <label htmlFor="lang" className="mb-1.5 block text-sm text-white/80">
-            Preferred language
-          </label>
-          <select
-            id="lang"
-            value={form.preferredLanguage}
-            onChange={(e) => setForm({ ...form, preferredLanguage: e.target.value })}
-            className="input !border-white/15 !bg-white/5 !text-white"
-          >
-            {LANGUAGES.map((l) => (
-              <option key={l.code} value={l.code} className="text-brand-900">
-                {l.native}
-              </option>
-            ))}
+          <label htmlFor="lang" className="mb-1.5 block text-sm font-medium">{t('auth.preferredLanguage')}</label>
+          <select id="lang" value={form.preferredLanguage} onChange={(e) => setForm({ ...form, preferredLanguage: e.target.value })} className="input">
+            {LANGUAGES.map((language) => <option key={language.code} value={language.code}>{language.native}</option>)}
           </select>
         </div>
 
-        <div>
-          <p className="mb-1.5 text-sm text-white/80">Travel interests</p>
+        <fieldset>
+          <legend className="mb-2 text-sm font-medium">{t('auth.travelInterests')}</legend>
           <div className="flex flex-wrap gap-2">
             {INTERESTS.map((interest) => {
               const active = form.interests.includes(interest);
               return (
-                <button
-                  key={interest}
-                  type="button"
-                  onClick={() => toggleInterest(interest)}
-                  className={`rounded-full border px-3 py-1.5 text-xs transition-colors ${
-                    active
-                      ? 'border-saffron-400 bg-saffron-500 text-brand-900'
-                      : 'border-white/15 bg-white/5 text-white/70 hover:border-white/30'
-                  }`}
-                >
-                  {interest}
+                <button key={interest} type="button" onClick={() => toggleInterest(interest)} aria-pressed={active} className={`rounded-control border px-3 py-2 text-xs font-medium transition-colors ${active ? 'border-brass-500 bg-brass-500 text-navy-950' : 'border-black/10 hover:border-brass-400 dark:border-white/15'}`}>
+                  {t(`interests.${interest}`)}
                 </button>
               );
             })}
           </div>
-        </div>
+        </fieldset>
 
-        <button type="submit" disabled={loading} className="btn-primary w-full">
-          <UserPlus size={16} /> {loading ? t('common.loading') : t('auth.register')}
-        </button>
+        <button type="submit" disabled={loading} className="btn-primary w-full"><UserPlus size={16} /> {loading ? t('common.loading') : t('auth.register')}</button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-white/60">
+      <p className="mt-7 border-t border-black/5 pt-6 text-center text-sm text-navy-800/60 dark:border-white/10 dark:text-porcelain/60">
         {t('auth.hasAccount')}{' '}
-        <Link to="/login" className="font-medium text-saffron-300 hover:underline">
-          {t('auth.login')}
-        </Link>
+        <Link to="/login" className="font-semibold text-sage-700 hover:underline dark:text-sage-200">{t('auth.login')}</Link>
       </p>
     </div>
   );
