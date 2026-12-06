@@ -117,7 +117,7 @@ export default function PackageDetails() {
               <p className="eyebrow">{t('packages.fromPrice')}</p>
               <p className="mt-2 font-display text-4xl font-semibold">{formatINR(pkg.priceINR)}</p>
               <p className="mt-1 text-xs text-navy-900/65 dark:text-porcelain/55">{t('packages.perPerson')}</p>
-              <dl className="mt-5 space-y-3 border-t border-black/5 pt-5 text-sm dark:border-white/10">
+              <dl className="mt-5 space-y-3 border-t border-mist pt-5 text-sm dark:border-white/10">
                 <div className="flex items-center justify-between gap-3"><dt className="flex items-center gap-1.5 opacity-60"><CalendarDays size={14} aria-hidden="true" /> {t('packages.duration')}</dt><dd className="font-semibold">{t('packages.days', { count: pkg.durationDays })}</dd></div>
                 <div className="flex items-center justify-between gap-3"><dt className="flex items-center gap-1.5 opacity-60"><MapPin size={14} aria-hidden="true" /> {t('packages.destinations')}</dt><dd className="text-end font-semibold">{pkg.destinations?.length || 0}</dd></div>
                 <div className="flex items-center justify-between gap-3"><dt className="flex items-center gap-1.5 opacity-60"><Users size={14} aria-hidden="true" /> {t('packages.travellers')}</dt><dd className="font-semibold">{t('packages.upTo30')}</dd></div>

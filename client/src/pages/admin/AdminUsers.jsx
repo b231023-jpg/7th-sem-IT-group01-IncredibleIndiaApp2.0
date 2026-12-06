@@ -106,10 +106,10 @@ export default function AdminUsers() {
             <EmptyState icon={Users} title={t('admin.emptyUsersTitle')} description={t('admin.emptySearch')} />
           )}
           {!error && items && items.length > 0 && (
-            <div className="overflow-x-auto rounded-card border border-black/[0.07] bg-white dark:border-white/10 dark:bg-white/[0.04]">
+            <div className="overflow-x-auto rounded-card border border-mist bg-white dark:border-white/10 dark:bg-white/[0.04]">
               <table className="w-full min-w-[44rem] text-start text-sm">
                 <caption className="sr-only">{t('admin.usersTitle')}</caption>
-                <thead className="border-b border-black/[0.07] text-[10px] uppercase tracking-wider text-navy-800/70 dark:border-white/10 dark:text-porcelain/50">
+                <thead className="border-b border-mist text-[10px] uppercase tracking-wider text-navy-800/70 dark:border-white/10 dark:text-porcelain/50">
                   <tr>
                     <th scope="col" className="px-4 py-4 font-semibold">{t('admin.name')}</th>
                     <th scope="col" className="px-4 py-4 font-semibold">{t('auth.email')}</th>
@@ -120,7 +120,7 @@ export default function AdminUsers() {
                 </thead>
                 <tbody>
                   {items.map((user) => (
-                    <tr key={user._id} className="border-b border-black/[0.07] last:border-0 dark:border-white/10">
+                    <tr key={user._id} className="border-b border-mist last:border-0 dark:border-white/10">
                       <td className="px-4 py-4">
                         <p className="flex items-center gap-2 font-medium">
                           {user.name}

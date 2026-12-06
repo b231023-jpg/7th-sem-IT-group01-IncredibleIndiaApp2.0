@@ -179,9 +179,9 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
         if (event.target === dialogRef.current) closeDialog();
       }}
       aria-labelledby="share-trip-title"
-      className="m-auto w-[min(94vw,34rem)] max-h-[90vh] overflow-y-auto rounded-card border border-black/10 bg-porcelain p-0 text-navy-950 shadow-glass backdrop:bg-navy-950/60 dark:border-white/10 dark:bg-navy-900 dark:text-porcelain"
+      className="m-auto w-[min(94vw,34rem)] max-h-[90vh] overflow-y-auto rounded-card border border-mist bg-porcelain p-0 text-navy-950 shadow-glass backdrop:bg-navy-950/60 dark:border-white/10 dark:bg-navy-900 dark:text-porcelain"
     >
-      <div className="flex items-start justify-between gap-4 border-b border-black/10 p-5 sm:p-6 dark:border-white/10">
+      <div className="flex items-start justify-between gap-4 border-b border-mist p-5 sm:p-6 dark:border-white/10">
         <div>
           <p className="eyebrow">{t('share.eyebrow', { defaultValue: t('common.share') })}</p>
           <h2 id="share-trip-title" className="mt-1 font-display text-2xl font-semibold">
@@ -262,7 +262,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
 
             {share.enabled && (
               <>
-                <fieldset className="rounded-control border border-black/10 p-4 dark:border-white/10">
+                <fieldset className="rounded-control border border-mist p-4 dark:border-white/10">
                   <legend className="px-1 text-sm font-semibold">{t('share.visibility')}</legend>
                   <div className="mt-2 space-y-3">
                     <label className="flex cursor-pointer items-start gap-3 text-sm">
@@ -330,7 +330,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                   </div>
                 </div>
 
-                <div className="rounded-control border border-black/10 p-4 dark:border-white/10">
+                <div className="rounded-control border border-mist p-4 dark:border-white/10">
                   <div className="flex items-center gap-2">
                     <QrCode size={17} className="text-brass-700 dark:text-brass-300" aria-hidden="true" />
                     <h3 className="font-display text-lg font-semibold">{t('share.qrTitle')}</h3>

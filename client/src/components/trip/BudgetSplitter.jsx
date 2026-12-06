@@ -268,7 +268,7 @@ export default function BudgetSplitter({ tripId }) {
                   <legend className="text-xs font-medium text-navy-800/70 dark:text-porcelain/60">{t('tripTools.splitWith')}</legend>
                   <div className="mt-1 flex flex-wrap gap-2">
                     {participants.map((participant) => (
-                      <label key={participant.id} className="inline-flex items-center gap-1.5 rounded-control border border-black/10 px-2.5 py-1 text-xs dark:border-white/15">
+                      <label key={participant.id} className="inline-flex items-center gap-1.5 rounded-control border border-mist px-2.5 py-1 text-xs dark:border-white/15">
                         <input
                           type="checkbox"
                           checked={form.sharedWith.includes(participant.id)}
@@ -292,7 +292,7 @@ export default function BudgetSplitter({ tripId }) {
       </div>
 
       {budget.expenses.length > 0 && (
-        <div className="mt-6 grid gap-5 border-t border-black/[0.07] pt-5 dark:border-white/10 lg:grid-cols-2">
+        <div className="mt-6 grid gap-5 border-t border-mist pt-5 dark:border-white/10 lg:grid-cols-2">
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-navy-800/70 dark:text-porcelain/55">{t('tripTools.balances')}</h3>
             <ul className="mt-2 space-y-1.5">

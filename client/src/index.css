@@ -11,6 +11,8 @@
     --color-brass: #b49a70;
     --color-sage: #526d66;
     --color-slate: #758397;
+    --surface-page: var(--color-porcelain);
+    --surface-raised: #ffffff;
     /* Status tokens. Keep in sync with tailwind.config.js. */
     --color-danger: #dc2626;
     --color-warning: #d97706;
@@ -36,7 +38,8 @@
 
   html,
   body {
-    @apply bg-porcelain text-navy-950 dark:bg-navy-950 dark:text-porcelain;
+    background-color: var(--surface-page);
+    @apply text-navy-950 dark:text-porcelain;
     transition: background-color 0.35s ease, color 0.35s ease;
   }
 
@@ -162,9 +165,6 @@
     padding-top: 5.5rem;
     padding-bottom: 5.5rem;
   }
-  .hero-eyebrow {
-    display: none;
-  }
   .hero-title {
     margin-top: 0;
     font-size: 2.25rem;
@@ -185,10 +185,6 @@
   .hero-actions > a {
     min-height: 44px;
     padding: 0.65rem 0.85rem;
-    font-size: 0.8125rem;
-  }
-  .hero-companion {
-    margin-top: 0.85rem;
     font-size: 0.8125rem;
   }
 }

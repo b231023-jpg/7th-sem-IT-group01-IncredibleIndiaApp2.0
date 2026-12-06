@@ -33,7 +33,7 @@ export default function Analytics() {
           <StatCard icon={MessageSquare} label={t('provider.totalInquiries')} value={totalInquiries} />
           <StatCard icon={Star} label={t('provider.averageRating')} value={avgRating} />
         </div>
-        <section className="mt-6 rounded-card border border-black/[0.07] bg-white p-5 dark:border-white/10 dark:bg-white/[0.04] sm:p-6" aria-label={t('provider.chartTitle')}>
+        <section className="mt-6 rounded-card border border-mist bg-white p-5 dark:border-white/10 dark:bg-white/[0.04] sm:p-6" aria-label={t('provider.chartTitle')}>
           <h2 className="font-display text-xl font-semibold">{t('provider.chartTitle')}</h2>
           {chartData.length === 0 ? <p className="py-12 text-center text-sm text-navy-800/70 dark:text-porcelain/55">{t('provider.emptyChart')}</p> : (
             <div className="mt-5 h-72 w-full" role="img" aria-label={t('provider.chartTitle')}>
@@ -48,6 +48,6 @@ export default function Analytics() {
 
 function StatCard({ icon: Icon, label, value }) {
   return (
-    <div className="flex items-center gap-4 rounded-card border border-black/[0.07] bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-mist text-sage-700 dark:bg-white/10 dark:text-sage-200"><Icon size={18} /></span><div><p className="font-display text-2xl font-semibold">{value}</p><p className="mt-1 text-xs text-navy-800/70 dark:text-porcelain/50">{label}</p></div></div>
+    <div className="flex items-center gap-4 rounded-card border border-mist bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-mist text-sage-700 dark:bg-white/10 dark:text-sage-200"><Icon size={18} /></span><div><p className="font-display text-2xl font-semibold">{value}</p><p className="mt-1 text-xs text-navy-800/70 dark:text-porcelain/50">{label}</p></div></div>
   );
 }

@@ -85,7 +85,7 @@ export default function Dashboard() {
             )}
           </section>
 
-          <section className="rounded-card border border-black/[0.07] bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
+          <section className="rounded-card border border-mist bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-display text-xl font-semibold">{t('dashboard.profileTitle')}</h2>
               <Link to="/profile" aria-label={t('dashboard.editProfile')} className="text-sage-700 hover:text-navy-950 dark:text-sage-200"><Pencil size={16} /></Link>
@@ -125,7 +125,7 @@ export default function Dashboard() {
 
 function StatCard({ icon: Icon, label, value }) {
   return (
-    <div className="rounded-card border border-black/[0.07] bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
+    <div className="rounded-card border border-mist bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
       <span className="flex h-9 w-9 items-center justify-center rounded-control bg-mist text-sage-700 dark:bg-white/10 dark:text-sage-200"><Icon size={17} /></span>
       <p className="mt-4 font-display text-2xl font-semibold">{value}</p>
       <p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/50">{label}</p>

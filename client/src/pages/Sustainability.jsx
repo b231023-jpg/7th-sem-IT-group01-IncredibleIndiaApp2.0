@@ -62,7 +62,7 @@ export default function Sustainability() {
         )}
 
         {evaluation && (
-          <section className="mt-6 rounded-card border border-black/[0.07] bg-white p-6 dark:border-white/10 dark:bg-white/[0.04] sm:p-8">
+          <section className="mt-6 rounded-card border border-mist bg-white p-6 dark:border-white/10 dark:bg-white/[0.04] sm:p-8">
             <div className="flex items-center gap-2"><Sparkles size={19} className="text-brass-700 dark:text-brass-300" aria-hidden="true" /><h2 className="font-display text-xl font-semibold">{t('sustainability.evaluationTitle')}</h2></div>
             <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
               <Metric label={t('sustainability.precisionAt5')} value={`${Math.round(evaluation.precisionAt5 * 100)}%`} />
@@ -78,7 +78,7 @@ export default function Sustainability() {
           {[0, 1, 2, 3].map((index) => {
             const Icon = TIP_ICONS[index];
             return (
-              <article key={index} className="rounded-card border border-black/[0.07] bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
+              <article key={index} className="rounded-card border border-mist bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
                 <Icon size={22} className="text-sage-600 dark:text-sage-300" aria-hidden="true" />
                 <h3 className="mt-4 font-display text-lg font-semibold">{t(`sustainability.tips.${index}.title`)}</h3>
                 <p className="mt-2 text-sm leading-6 text-navy-800/65 dark:text-porcelain/65">{t(`sustainability.tips.${index}.body`)}</p>

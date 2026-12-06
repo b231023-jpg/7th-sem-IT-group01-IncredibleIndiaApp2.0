@@ -80,7 +80,7 @@ export default function Register() {
             {INTERESTS.map((interest) => {
               const active = form.interests.includes(interest);
               return (
-                <button key={interest} type="button" onClick={() => toggleInterest(interest)} aria-pressed={active} className={`rounded-control border px-3 py-2 text-xs font-medium transition-colors ${active ? 'border-brass-500 bg-brass-500 text-navy-950' : 'border-black/10 hover:border-brass-400 dark:border-white/15'}`}>
+                <button key={interest} type="button" onClick={() => toggleInterest(interest)} aria-pressed={active} className={`rounded-control border px-3 py-2 text-xs font-medium transition-colors ${active ? 'border-brass-500 bg-brass-500 text-navy-950' : 'border-mist hover:border-brass-400 dark:border-white/15'}`}>
                   {t(`interests.${interest}`)}
                 </button>
               );
@@ -91,7 +91,7 @@ export default function Register() {
         <button type="submit" disabled={loading} className="btn-primary w-full"><UserPlus size={16} /> {loading ? t('common.loading') : t('auth.register')}</button>
       </form>
 
-      <p className="mt-7 border-t border-black/5 pt-6 text-center text-sm text-navy-800/70 dark:border-white/10 dark:text-porcelain/60">
+      <p className="mt-7 border-t border-mist pt-6 text-center text-sm text-navy-800/70 dark:border-white/10 dark:text-porcelain/60">
         {t('auth.hasAccount')}{' '}
         <Link to="/login" className="font-semibold text-sage-700 hover:underline dark:text-sage-200">{t('auth.login')}</Link>
       </p>

@@ -58,7 +58,7 @@ export default function DestinationCard({ destination, onSave, saved, size = 'md
             <span><strong>{t('dashboard.whySuggested')}</strong> {reason}</span>
           </p>
         )}
-        <div className="mt-4 flex items-center justify-between gap-3 border-t border-black/5 pt-4 text-sm dark:border-white/10">
+        <div className="mt-4 flex items-center justify-between gap-3 border-t border-mist pt-4 text-sm dark:border-white/10">
           <span className="text-navy-900/70 dark:text-porcelain/70">~{formatINR(destination.avgCostPerDayINR)}<span className="text-xs opacity-60"> / {t('cards.day')}</span></span>
           {destination.sustainability?.score && <span className="flex items-center gap-1 text-xs text-sage-700 dark:text-sage-300"><Leaf size={12} aria-hidden="true" /> {destination.sustainability.score}/100</span>}
         </div>

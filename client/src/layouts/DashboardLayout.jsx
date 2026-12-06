@@ -30,7 +30,7 @@ export default function DashboardLayout() {
         <main className="min-w-0 flex-1">
           <nav className="mb-7 flex gap-2 overflow-x-auto border-b border-mist pb-4 md:hidden" aria-label={t('dashboard.accountNav')}>
             {links.map(({ to, labelKey, icon: Icon, end }) => (
-              <NavLink key={to} to={to} end={end} className={({ isActive }) => `inline-flex shrink-0 items-center gap-2 rounded-control px-3 py-2 text-sm font-medium ${isActive ? 'bg-navy-950 text-porcelain' : 'border border-mist bg-white text-navy-800/70'}`}>
+              <NavLink key={to} to={to} end={end} className={({ isActive }) => `inline-flex shrink-0 items-center gap-2 rounded-control px-3 py-2 text-sm font-medium ${isActive ? 'bg-navy-950 text-porcelain dark:bg-porcelain dark:text-navy-950' : 'border border-mist bg-white text-navy-800/70 dark:border-white/10 dark:bg-white/[0.04] dark:text-porcelain/70'}`}>
                 <Icon size={15} /> {t(labelKey)}
               </NavLink>
             ))}

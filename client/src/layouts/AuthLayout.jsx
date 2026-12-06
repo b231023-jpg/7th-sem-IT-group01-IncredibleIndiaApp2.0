@@ -9,7 +9,7 @@ export default function AuthLayout() {
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen bg-porcelain lg:grid lg:grid-cols-[1.05fr_0.95fr]">
+    <div className="min-h-screen bg-porcelain dark:bg-navy-950 lg:grid lg:grid-cols-[1.05fr_0.95fr]">
       <aside className="relative hidden min-h-screen overflow-hidden bg-mist lg:block">
         <Scene scene="lakePalace" image={HERO_BACKDROPS[2]} className="h-full min-h-screen w-full" kenBurns={false}>
           {/* Porcelain veil keeps the auth panel light instead of a second

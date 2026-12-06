@@ -47,7 +47,7 @@ export default function AccessibilityMenu({ overHero = false, className = '' }) 
         className={`flex h-9 w-9 items-center justify-center rounded-control border transition-colors ${
           overHero
             ? 'border-white/25 text-white hover:bg-white/10'
-            : 'border-black/10 text-navy-800 hover:bg-black/5 dark:border-white/15 dark:text-porcelain dark:hover:bg-white/10'
+            : 'border-mist text-navy-800 hover:bg-black/5 dark:border-white/15 dark:text-porcelain dark:hover:bg-white/10'
         }`}
       >
         <Accessibility size={17} aria-hidden="true" />

@@ -36,7 +36,7 @@ export default function PackageCard({ pkg }) {
           </p>
         )}
         <p className="mt-3 line-clamp-2 text-sm leading-6 text-navy-900/65 dark:text-porcelain/65">{pkg.description}</p>
-        <div className="mt-4 flex items-end justify-between gap-3 border-t border-black/5 pt-4 dark:border-white/10">
+        <div className="mt-4 flex items-end justify-between gap-3 border-t border-mist pt-4 dark:border-white/10">
           <div>
             <p className="font-display text-xl font-semibold">{formatINR(pkg.priceINR)}</p>
             <p className="text-[11px] text-navy-900/65 dark:text-porcelain/50">{t('packages.perPerson')}</p>

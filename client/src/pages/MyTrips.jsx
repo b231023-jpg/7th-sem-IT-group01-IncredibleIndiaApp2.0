@@ -63,7 +63,7 @@ export default function MyTrips() {
         action={<Link to="/planner" className="btn-primary"><Sparkles size={16} /> {t('trips.planNew')}<ArrowRight size={15} className="rtl:rotate-180" /></Link>}
       />
       <main className="page-shell py-10 sm:py-14">
-        <div className="flex flex-wrap gap-2 border-b border-black/10 pb-5 dark:border-white/10" aria-label={t('trips.title')}>
+        <div className="flex flex-wrap gap-2 border-b border-mist pb-5 dark:border-white/10" aria-label={t('trips.title')}>
           {TABS.map((value) => (
             <button
               key={value || 'all'}

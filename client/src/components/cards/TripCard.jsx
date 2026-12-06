@@ -35,7 +35,7 @@ export default function TripCard({ trip, onDelete, onShare }) {
           </span>
         )}
       </div>
-      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-black/[0.07] pt-4 dark:border-white/10">
+      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-mist pt-4 dark:border-white/10">
         <Link to={`/trip/${trip._id}`} className="btn-secondary !px-4 !py-2 text-sm">
           {t('trips.view')}<ArrowRight size={14} className="rtl:rotate-180" />
         </Link>

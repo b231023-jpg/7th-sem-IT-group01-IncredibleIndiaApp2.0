@@ -1,17 +1,21 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 
 const ThemeContext = createContext(null);
-const STORAGE_KEY = 'incredible-india-theme';
+const STORAGE_KEY = 'incredible-india-theme-v2';
 
 /**
  * Light is the default on the first visit, regardless of the OS colour
- * scheme. Only an explicit saved choice switches the site to dark, so the
- * visitor always sees the agreed porcelain first impression unless they ask
- * for dark mode.
+ * scheme. The versioned key intentionally ignores the old key, which may
+ * contain a system-derived dark value from the previous theme behavior. A
+ * visitor can still save dark explicitly with the current toggle.
  */
 function getInitialTheme() {
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (stored === 'light' || stored === 'dark') return stored;
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === 'light' || stored === 'dark') return stored;
+  } catch {
+    // Storage can be disabled; porcelain remains the first-visit default.
+  }
   return 'light';
 }
 
@@ -21,7 +25,11 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
-    localStorage.setItem(STORAGE_KEY, theme);
+    try {
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch {
+      // Theme changes still apply for the current page when storage is blocked.
+    }
   }, [theme]);
 
   const toggleTheme = useCallback(() => {

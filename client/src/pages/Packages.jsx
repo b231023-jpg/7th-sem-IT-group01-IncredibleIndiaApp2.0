@@ -103,7 +103,7 @@ export default function Packages() {
           </div>
 
           {filtersOpen && (
-            <div id="package-filters" className="mt-4 grid grid-cols-1 gap-4 border-t border-black/10 pt-6 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            <div id="package-filters" className="mt-4 grid grid-cols-1 gap-4 border-t border-mist pt-6 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4">
               <label className="block">
                 <span className="mb-1.5 block text-xs font-semibold">{t('packages.destination')}</span>
                 <select value={destination} onChange={(event) => updateParam('destination', event.target.value)} className="input">
@@ -139,7 +139,7 @@ export default function Packages() {
           )}
 
           {activeFilters.length > 0 && (
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-black/10 pt-4 dark:border-white/10">
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-mist pt-4 dark:border-white/10">
               <span className="text-xs font-semibold uppercase tracking-wider opacity-55">{t('packages.activeFilters')}</span>
               {activeFilters.map((filter) => (
                 <button key={filter.key} type="button" onClick={() => updateParam(filter.key, '')} className="chip !bg-navy-950 !text-white dark:!bg-porcelain dark:!text-navy-950">

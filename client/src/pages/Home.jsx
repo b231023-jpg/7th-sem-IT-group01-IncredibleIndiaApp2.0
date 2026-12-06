@@ -248,7 +248,7 @@ function ItineraryPreview() {
     <motion.div
       className="card overflow-hidden p-0"
     >
-      <div className="flex items-center justify-between border-b border-black/5 px-5 py-3 dark:border-white/10">
+      <div className="flex items-center justify-between border-b border-mist px-5 py-3 dark:border-white/10">
         <div>
           <p className="text-sm font-semibold">{SAMPLE_ITINERARY.destination}</p>
           <p className="text-xs text-navy-900/65 dark:text-porcelain/55">{SAMPLE_ITINERARY.travelers}</p>
@@ -295,7 +295,7 @@ function ItineraryPreview() {
         </motion.div>
       </AnimatePresence>
 
-      <div className="flex items-center justify-between border-t border-black/5 px-5 py-3 dark:border-white/10">
+      <div className="flex items-center justify-between border-t border-mist px-5 py-3 dark:border-white/10">
         <span className="text-xs text-navy-900/65 dark:text-porcelain/55">Estimated total cost</span>
         <span className="font-display text-base font-semibold text-sage-600 dark:text-sage-300">{SAMPLE_ITINERARY.estCost}</span>
       </div>
@@ -348,7 +348,7 @@ export default function Home() {
       <CinematicHero />
 
       {/* ============ DISCOVERY BAR ============ */}
-      <section className="relative z-10 border-b border-black/5 bg-porcelain dark:border-white/10 dark:bg-navy-950">
+      <section className="relative z-10 border-b border-mist bg-porcelain dark:border-white/10 dark:bg-navy-950">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,28rem)_1fr] lg:items-center lg:gap-10 lg:px-8">
           <div className="relative">
             <form
@@ -356,7 +356,7 @@ export default function Home() {
                 e.preventDefault();
                 navigate(`/explore?search=${encodeURIComponent(search)}`);
               }}
-              className="flex items-center gap-2 rounded-control border border-black/10 bg-white p-2 shadow-raise shadow-navy-950/5 dark:border-white/15 dark:bg-navy-900"
+              className="flex items-center gap-2 rounded-control border border-mist bg-white p-2 shadow-raise shadow-navy-950/5 dark:border-white/15 dark:bg-navy-900"
             >
               <label htmlFor="home-destination-search" className="sr-only">
                 {t('home.searchPlaceholder')}
@@ -380,7 +380,7 @@ export default function Home() {
                 <motion.div
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-card border border-black/10 bg-white p-2 shadow-glass dark:border-white/15 dark:bg-navy-900"
+                  className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-card border border-mist bg-white p-2 shadow-glass dark:border-white/15 dark:bg-navy-900"
                 >
                   <p className="px-3 py-1.5 text-xs font-medium uppercase tracking-wide text-navy-950/65 dark:text-porcelain/50">
                     {t('home.popularSearches')}
@@ -413,7 +413,7 @@ export default function Home() {
       </section>
 
       {/* ============ STATS ============ */}
-      <div className="relative border-t border-black/5 bg-white dark:border-white/10 dark:bg-white/[0.02]">
+      <div className="relative border-t border-mist bg-white dark:border-white/10 dark:bg-white/[0.02]">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 lg:grid-cols-4 lg:px-8">
           <div className="text-center">
             <AnimatedNumber value={10000} suffix="+" />
@@ -723,7 +723,7 @@ export default function Home() {
               {ROADMAP_ITEMS.map((item) => (
                 <span
                   key={item.label}
-                  className="flex items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.02] px-3 py-1.5 text-xs text-navy-900/70 dark:border-white/10 dark:bg-white/5 dark:text-porcelain/70"
+                  className="flex items-center gap-1.5 rounded-full border border-mist bg-black/[0.02] px-3 py-1.5 text-xs text-navy-900/70 dark:border-white/10 dark:bg-white/5 dark:text-porcelain/70"
                 >
                   <item.icon size={13} className="text-navy-900/65 dark:text-porcelain/50" />
                   {item.label}
@@ -829,7 +829,7 @@ function BudgetPreviewCard() {
 function PlannerStep({ icon: Icon, step, title, text }) {
   return (
     <motion.div
-      className="flex items-start gap-4 rounded-card border border-black/5 bg-white/60 p-4 dark:border-white/10 dark:bg-white/5"
+      className="flex items-start gap-4 rounded-card border border-mist bg-white/60 p-4 dark:border-white/10 dark:bg-white/5"
     >
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy-800 text-brass-400 dark:bg-white/10 dark:text-brass-300">
         <Icon size={17} />

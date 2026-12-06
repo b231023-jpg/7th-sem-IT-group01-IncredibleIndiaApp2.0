@@ -135,7 +135,7 @@ export default function ExperienceDetails() {
                 <BookingButton itemType="experience" itemId={experience._id} itemName={experience.title} amountINR={experience.priceINR} contactPhone={experience.contactPhone || experience.phone} paymentsConfigured={paymentsConfigured} />
                 {plannerDestination && <Link to={`/planner?destinationId=${plannerDestination}&destinationName=${encodeURIComponent(experience.destinationName)}`} className="btn-secondary">{t('details.addToTrip')}</Link>}
               </div>
-              <p className="mt-5 border-t border-black/10 pt-5 text-sm dark:border-white/10">{t('details.hostedBy', { name: experience.host })}</p>
+              <p className="mt-5 border-t border-mist pt-5 text-sm dark:border-white/10">{t('details.hostedBy', { name: experience.host })}</p>
             </section>
           </aside>
         </div>

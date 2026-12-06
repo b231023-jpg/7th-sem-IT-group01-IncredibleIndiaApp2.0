@@ -89,7 +89,7 @@ export default function PackingChecklist({ tripId, initialItems = [] }) {
       )}
 
       {items.length === 0 ? (
-        <div className="mt-4 rounded-control border border-dashed border-black/10 p-4 text-center dark:border-white/15">
+        <div className="mt-4 rounded-control border border-dashed border-mist p-4 text-center dark:border-white/15">
           <p className="text-sm text-navy-800/70 dark:text-porcelain/55">{t('tripTools.packingEmpty')}</p>
           <button
             type="button"

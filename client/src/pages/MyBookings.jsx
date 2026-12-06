@@ -99,7 +99,7 @@ export default function MyBookings() {
                 </span>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-black/5 pt-4 dark:border-white/10">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-mist pt-4 dark:border-white/10">
                 <div>
                   <p className="font-display text-xl font-semibold">{booking.type === 'guide' && booking.amountINR === 0 ? t('guideBooking.feeOnRequest') : formatINR(booking.amountINR)}</p>
                   <p className="text-[11px] text-navy-900/65 dark:text-porcelain/50">

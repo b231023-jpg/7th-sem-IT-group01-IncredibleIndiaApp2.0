@@ -38,12 +38,12 @@ export default function Contact() {
       <main className="page-shell py-12 sm:py-16">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <aside className="space-y-4">
-            <div className="rounded-card border border-black/[0.07] bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
+            <div className="rounded-card border border-mist bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
               <MessageSquare size={22} className="text-sage-600 dark:text-sage-300" aria-hidden="true" />
               <h2 className="mt-4 font-display text-xl font-semibold">{t('contact.feedbackTitle')}</h2>
               <p className="mt-2 text-sm leading-6 text-navy-800/65 dark:text-porcelain/65">{t('contact.feedbackBody')}</p>
             </div>
-            <div className="rounded-card border border-black/[0.07] bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
+            <div className="rounded-card border border-mist bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
               <h2 className="font-display text-xl font-semibold">{t('contact.bookingTitle')}</h2>
               <p className="mt-2 text-sm leading-6 text-navy-800/65 dark:text-porcelain/65">{t('contact.bookingBody')}</p>
               <Link to="/hotels" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-sage-700 hover:underline dark:text-sage-200">{t('contact.browseStays')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
@@ -54,7 +54,7 @@ export default function Contact() {
             </Link>
           </aside>
 
-          <section className="rounded-card border border-black/[0.07] bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/[0.04] sm:p-8" aria-label={t('contact.formTitle')}>
+          <section className="rounded-card border border-mist bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/[0.04] sm:p-8" aria-label={t('contact.formTitle')}>
             {submitted ? (
               <div className="flex min-h-80 flex-col items-center justify-center text-center">
                 <CheckCircle2 size={42} className="text-sage-600 dark:text-sage-300" aria-hidden="true" />

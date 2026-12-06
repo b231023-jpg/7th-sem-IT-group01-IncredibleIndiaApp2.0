@@ -91,7 +91,7 @@ export default function SharedTrip() {
       </section>
 
       <main className="page-shell mx-auto max-w-4xl">
-        <p className="mt-6 rounded-control border border-black/10 bg-white p-4 text-sm leading-6 text-navy-800/70 dark:border-white/10 dark:bg-white/[0.04] dark:text-porcelain/70">
+        <p className="mt-6 rounded-control border border-mist bg-white p-4 text-sm leading-6 text-navy-800/70 dark:border-white/10 dark:bg-white/[0.04] dark:text-porcelain/70">
           {t('sharedTrip.subtitle')} {t('sharedTrip.privacyNote')}
         </p>
 

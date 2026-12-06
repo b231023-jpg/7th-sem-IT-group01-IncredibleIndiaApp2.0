@@ -10,7 +10,7 @@ export default function ForgotPassword() {
       <div className="flex h-12 w-12 items-center justify-center rounded-control bg-mist text-sage-700 dark:bg-white/10 dark:text-sage-200"><Mail size={21} aria-hidden="true" /></div>
       <h1 className="mt-5 font-display text-3xl font-semibold">{t('auth.forgotTitle')}</h1>
       <p className="mt-3 text-sm leading-6 text-navy-800/65 dark:text-porcelain/65">{t('auth.forgotUnavailable')}</p>
-      <div className="mt-7 rounded-control border border-black/10 bg-porcelain p-4 text-sm leading-6 dark:border-white/10 dark:bg-white/5">
+      <div className="mt-7 rounded-control border border-mist bg-porcelain p-4 text-sm leading-6 dark:border-white/10 dark:bg-white/5">
         {t('auth.forgotGuidance')}
       </div>
       <Link to="/contact" className="btn-primary mt-6 w-full">{t('auth.contactSupport')}<ArrowRight size={16} className="rtl:rotate-180" /></Link>

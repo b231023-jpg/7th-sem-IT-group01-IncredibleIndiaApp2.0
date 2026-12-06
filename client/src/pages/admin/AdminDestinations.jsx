@@ -163,9 +163,9 @@ export default function AdminDestinations() {
             <EmptyState icon={MapPin} title={t('admin.destinationEmpty')} description={t('admin.emptySearch')} />
           )}
           {!error && items && items.length > 0 && (
-            <div className="overflow-x-auto rounded-card border border-black/[0.07] bg-white dark:border-white/10 dark:bg-white/[0.04]">
+            <div className="overflow-x-auto rounded-card border border-mist bg-white dark:border-white/10 dark:bg-white/[0.04]">
               <table className="w-full min-w-[44rem] text-start text-sm">
-                <thead className="border-b border-black/[0.07] text-[10px] uppercase tracking-wider text-navy-800/70 dark:border-white/10 dark:text-porcelain/50">
+                <thead className="border-b border-mist text-[10px] uppercase tracking-wider text-navy-800/70 dark:border-white/10 dark:text-porcelain/50">
                   <tr>
                     <th scope="col" className="px-4 py-4 font-semibold">{t('admin.destinationName')}</th>
                     <th scope="col" className="px-4 py-4 font-semibold">{t('admin.destinationState')}</th>
@@ -176,7 +176,7 @@ export default function AdminDestinations() {
                 </thead>
                 <tbody>
                   {items.map((destination) => (
-                    <tr key={destination._id} className="border-b border-black/[0.07] last:border-0 dark:border-white/10">
+                    <tr key={destination._id} className="border-b border-mist last:border-0 dark:border-white/10">
                       <td className="px-4 py-4">
                         <p className="font-medium">{destination.name}</p>
                         <p className="text-xs text-navy-800/70 dark:text-porcelain/55">/{destination.slug}</p>
@@ -255,7 +255,7 @@ function EditorDialog({ open, title, form, setForm, saving, onSubmit, onClose })
     <dialog
       ref={ref}
       onCancel={(event) => { event.preventDefault(); onClose(); }}
-      className="w-[min(94vw,34rem)] rounded-card border border-black/10 bg-white p-6 backdrop:bg-navy-950/50 dark:border-white/10 dark:bg-navy-900"
+      className="w-[min(94vw,34rem)] rounded-card border border-mist bg-white p-6 backdrop:bg-navy-950/50 dark:border-white/10 dark:bg-navy-900"
     >
       <form onSubmit={onSubmit} className="space-y-4">
         <h2 className="font-display text-xl font-semibold">{title}</h2>

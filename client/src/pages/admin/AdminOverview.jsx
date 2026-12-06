@@ -195,7 +195,7 @@ export default function AdminOverview() {
 
 function StatCard({ icon: Icon, label, value, note }) {
   return (
-    <div className="rounded-card border border-black/[0.07] bg-white p-4 dark:border-white/10 dark:bg-white/[0.04]">
+    <div className="rounded-card border border-mist bg-white p-4 dark:border-white/10 dark:bg-white/[0.04]">
       <span className="flex h-9 w-9 items-center justify-center rounded-control bg-navy-950 text-brass-300 dark:bg-white/10">
         <Icon size={16} />
       </span>
@@ -208,7 +208,7 @@ function StatCard({ icon: Icon, label, value, note }) {
 
 function Section({ title, className = '', children }) {
   return (
-    <section className={`rounded-card border border-black/[0.07] bg-white p-5 dark:border-white/10 dark:bg-white/[0.04] sm:p-6 ${className}`}>
+    <section className={`rounded-card border border-mist bg-white p-5 dark:border-white/10 dark:bg-white/[0.04] sm:p-6 ${className}`}>
       <h2 className="font-display text-xl font-semibold">{title}</h2>
       <div className="mt-5">{children}</div>
     </section>

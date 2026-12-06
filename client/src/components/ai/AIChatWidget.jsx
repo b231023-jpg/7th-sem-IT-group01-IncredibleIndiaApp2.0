@@ -136,7 +136,7 @@ export default function AIChatWidget() {
             transition={{ duration: 0.2 }}
             className="glass fixed bottom-24 right-6 z-50 flex h-[28rem] w-[22rem] max-w-[90vw] flex-col overflow-hidden rounded-card"
           >
-            <div className="flex items-center gap-2 border-b border-black/10 px-4 py-3 dark:border-white/10">
+            <div className="flex items-center gap-2 border-b border-mist px-4 py-3 dark:border-white/10">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-800 text-brass-400 dark:bg-brass-500 dark:text-navy-900">
                 <Compass size={16} />
               </span>
@@ -209,7 +209,7 @@ export default function AIChatWidget() {
                 e.preventDefault();
                 send(input);
               }}
-              className="flex items-center gap-2 border-t border-black/10 p-3 dark:border-white/10"
+              className="flex items-center gap-2 border-t border-mist p-3 dark:border-white/10"
             >
               <input
                 value={input}

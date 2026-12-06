@@ -28,7 +28,7 @@ export default function Inquiries() {
         {!error && allInquiries.length > 0 && (
           <div className="space-y-3">
             {allInquiries.map((inquiry, index) => (
-              <article key={inquiry._id || `${inquiry.email}-${inquiry.createdAt}-${index}`} className="rounded-card border border-black/[0.07] bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
+              <article key={inquiry._id || `${inquiry.email}-${inquiry.createdAt}-${index}`} className="rounded-card border border-mist bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
                 <div className="flex items-start gap-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-mist text-sage-700 dark:bg-white/10 dark:text-sage-200"><Mail size={17} /></span><div className="min-w-0 flex-1"><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-sm font-semibold">{inquiry.name}</p><p className="mt-0.5 text-xs text-navy-800/70 dark:text-porcelain/50">{t('provider.inquiryFor', { business: inquiry.businessName })}</p></div><time className="text-xs text-navy-800/70 dark:text-porcelain/50" dateTime={inquiry.createdAt}>{inquiry.createdAt ? new Date(inquiry.createdAt).toLocaleDateString(i18n.resolvedLanguage || 'en', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</time></div><a href={`mailto:${inquiry.email}`} className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-sage-700 hover:underline dark:text-sage-200">{inquiry.email}<ArrowRight size={12} className="rtl:rotate-180" /></a><p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-navy-800/75 dark:text-porcelain/75">{inquiry.message}</p></div></div>
               </article>
             ))}

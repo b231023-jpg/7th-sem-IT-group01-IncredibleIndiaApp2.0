@@ -88,12 +88,12 @@ export default function BookingDialog({ open, onClose, mode, item }) {
   return (
     <dialog
       ref={dialogRef}
-      className="m-auto w-[min(94vw,34rem)] rounded-card border border-black/10 bg-porcelain p-0 text-navy-950 shadow-glass backdrop:bg-navy-950/70 dark:border-white/10 dark:bg-navy-950 dark:text-porcelain"
+      className="m-auto w-[min(94vw,34rem)] rounded-card border border-mist bg-porcelain p-0 text-navy-950 shadow-glass backdrop:bg-navy-950/70 dark:border-white/10 dark:bg-navy-950 dark:text-porcelain"
       aria-labelledby="booking-dialog-title"
       onCancel={(event) => { event.preventDefault(); close(); }}
       onClose={close}
     >
-      <div className="flex items-start justify-between gap-4 border-b border-black/10 p-5 dark:border-white/10">
+      <div className="flex items-start justify-between gap-4 border-b border-mist p-5 dark:border-white/10">
         <div>
           <p className="eyebrow">{isGuide ? t('guideBooking.eyebrow') : t('bookings.eyebrow')}</p>
           <h2 id="booking-dialog-title" className="mt-1 font-display text-2xl font-semibold">
@@ -125,7 +125,7 @@ export default function BookingDialog({ open, onClose, mode, item }) {
               </div>
             </div>
 
-            <dl className="space-y-2 rounded-control border border-black/[0.07] p-4 text-sm dark:border-white/10">
+            <dl className="space-y-2 rounded-control border border-mist p-4 text-sm dark:border-white/10">
               <div className="flex justify-between gap-3"><dt className="opacity-60">{t('bookings.travelDate')}</dt><dd className="font-semibold">{created.travelDate?.slice(0, 10)}</dd></div>
               <div className="flex justify-between gap-3"><dt className="opacity-60">{t('bookings.travelers')}</dt><dd className="font-semibold">{created.travelers}</dd></div>
               <div className="flex justify-between gap-3"><dt className="opacity-60">{t('bookings.amount')}</dt><dd className="font-semibold">{isGuide && created.amountINR === 0 ? t('guideBooking.feeOnRequest') : formatINR(created.amountINR)}</dd></div>

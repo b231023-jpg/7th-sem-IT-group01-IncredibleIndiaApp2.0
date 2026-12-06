@@ -71,7 +71,7 @@ export default function AdminActivity() {
           {!error && items && items.length > 0 && (
             <ol className="space-y-3">
               {items.map((entry) => (
-                <li key={entry._id} className="rounded-card border border-black/[0.07] bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
+                <li key={entry._id} className="rounded-card border border-mist bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-sm font-medium">
                       <span className="font-mono text-xs text-brass-700">{entry.action}</span>

@@ -22,7 +22,7 @@ export default function AdminConfirmDialog({ open, title, body, confirmLabel, bu
       }}
       onClose={onCancel}
       aria-labelledby="admin-confirm-title"
-      className="w-[min(92vw,26rem)] rounded-card border border-black/10 bg-white p-6 backdrop:bg-navy-950/50 dark:border-white/10 dark:bg-navy-900"
+      className="w-[min(92vw,26rem)] rounded-card border border-mist bg-white p-6 backdrop:bg-navy-950/50 dark:border-white/10 dark:bg-navy-900"
     >
       <h2 id="admin-confirm-title" className="font-display text-xl font-semibold">
         {title}

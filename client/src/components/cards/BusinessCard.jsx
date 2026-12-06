@@ -23,11 +23,11 @@ export default function BusinessCard({ business, action = null }) {
           <span className="flex shrink-0 items-center gap-1 text-sm text-brass-700 dark:text-brass-300"><Star size={13} fill="currentColor" aria-hidden="true" /> {business.rating?.toFixed(1)}</span>
         </div>
         <p className="mt-4 line-clamp-3 text-sm leading-6 text-navy-900/70 dark:text-porcelain/70">{business.description}</p>
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-black/5 pt-4 text-xs text-navy-900/65 dark:border-white/10 dark:text-porcelain/55">
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-mist pt-4 text-xs text-navy-900/65 dark:border-white/10 dark:text-porcelain/55">
           <span className="flex items-center gap-1.5"><MapPin size={12} aria-hidden="true" /> {business.destinationName}</span>
           {business.contact?.phone && <span className="flex items-center gap-1.5"><Phone size={12} aria-hidden="true" /> {business.contact.phone}</span>}
         </div>
-        {action && <div className="mt-4 border-t border-black/5 pt-4 dark:border-white/10">{action}</div>}
+        {action && <div className="mt-4 border-t border-mist pt-4 dark:border-white/10">{action}</div>}
       </div>
     </article>
   );

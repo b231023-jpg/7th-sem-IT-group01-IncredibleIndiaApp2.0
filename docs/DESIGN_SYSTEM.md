@@ -24,6 +24,24 @@ cannot be expressed as a CSS class, such as the Razorpay checkout theme or a Lea
 | `danger-700`, `danger-50` | `#b91c1c`, `#fef2f2` | Errors, destructive actions |
 | `warning-900`, `warning-50` | `#78350f`, `#fffbeb` | Caution, private/unavailable notices |
 
+Exact Tailwind values (shade order is shown in each row):
+
+| Family | Shades and hex values |
+| --- | --- |
+| `navy` | `50 #eef1f4`, `100 #dce5e8`, `200 #c3cdd5`, `300 #9ba9ba`, `400 #758397`, `500 #5c6e85`, `600 #40546d`, `700 #2b3e55`, `800 #1a2a40`, `900 #152239`, `950 #111c2e` |
+| `porcelain`, `mist` | `porcelain #f5f4ef`, `mist #dce5e8` |
+| `brass` | `50 #faf6ef`, `100 #f0e6d7`, `200 #e2d2ba`, `300 #cfb995`, `400 #bdaa87`, `500 #b49a70`, `600 #96815a`, `700 #786749`, `800 #5d503b`, `900 #463c2c` |
+| `sage` | `50 #eef2ef`, `100 #dfe7e3`, `200 #c1d0c9`, `300 #9db4ab`, `400 #728d83`, `500 #526d66`, `600 #425a54`, `700 #344842`, `800 #293a35`, `900 #1f2e2a` |
+| `slate` | `50 #f0f2f5`, `100 #e1e6eb`, `200 #c6cfd9`, `300 #a5b0bf`, `400 #8998ab`, `500 #758397`, `600 #5e6c80`, `700 #495568`, `800 #363f4d`, `900 #252c35` |
+| `danger` | `50 #fef2f2`, `100 #fee2e2`, `200 #fecaca`, `300 #fca5a5`, `400 #f87171`, `500 #ef4444`, `600 #dc2626`, `700 #b91c1c`, `800 #991b1b`, `900 #7f1d1d` |
+| `warning` | `50 #fffbeb`, `100 #fef3c7`, `200 #fde68a`, `300 #fcd34d`, `400 #fbbf24`, `500 #f59e0b`, `600 #d97706`, `700 #b45309`, `800 #92400e`, `900 #78350f` |
+
+CSS variables in `client/src/index.css`: `--color-midnight #111c2e`, `--color-porcelain #f5f4ef`,
+`--color-mist #dce5e8`, `--color-brass #b49a70`, `--color-sage #526d66`, `--color-slate #758397`,
+`--color-danger #dc2626`, `--color-warning #d97706`. `--surface-page` resolves to `#f5f4ef` in
+light mode and `#111c2e` in dark mode; `--surface-raised` resolves to white in light and
+`rgba(255,255,255,0.04)` in dark mode.
+
 Intended visible-page distribution: **~65% porcelain and light neutrals, ~25% midnight navy,
 ~7% sage + slate, ~3% brass**.
 
@@ -81,9 +99,12 @@ the scale above).
 ## Theme default
 
 Light is the default on a first visit, whatever the operating system prefers. The boot script in
-`client/index.html` and `ThemeContext.getInitialTheme()` both resolve the saved
-`incredible-india-theme` value only: `light` unless the visitor explicitly saved `dark`. Dark mode
-remains available from the toggle and is built from midnight navy, never neutral grey.
+`client/index.html` and `ThemeContext.getInitialTheme()` both resolve the versioned
+`incredible-india-theme-v2` value only: `light` unless the visitor explicitly saves `dark` with the
+current toggle. The previous unversioned key is ignored because earlier releases could save the OS
+dark preference as if it were the visitor's choice. The current toggle stores future explicit
+choices under the versioned key. Dark mode remains available from the toggle and is built from
+midnight navy, never neutral grey.
 
 `vite.config.js` sets `skipWaiting`, `clientsClaim` and `cleanupOutdatedCaches` on the Workbox
 service worker so a deploy cannot serve a stale stylesheet.
@@ -93,7 +114,7 @@ service worker so a deploy cannot serve a stale stylesheet.
 - Page background: porcelain. Never navy on a light page.
 - Sections alternate porcelain, white and cool mist; cards are white or porcelain with a thin mist
   border and `shadow-sm`.
-- Midnight navy is limited to the navigation bar (over the hero), the footer, the cinematic hero
+- Midnight navy is limited to the navigation bar, the footer, the cinematic hero
   overlay, one or two dark feature/CTA bands per page, and the dashboard/provider/admin sidebars.
 - Brass is sparing: one accent CTA per view, thin rules, icons, small badges, hover accents.
 - Sage belongs to nature, sustainability and hidden-gem accents; slate to secondary/muted UI.

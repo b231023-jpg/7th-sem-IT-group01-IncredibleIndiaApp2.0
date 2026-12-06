@@ -26,7 +26,7 @@ export default function ExperienceCard({ experience }) {
             <span className="flex items-center gap-1.5 text-navy-900/70 dark:text-porcelain/70"><Clock size={13} aria-hidden="true" /> {experience.durationHours}{t('details.hours')}</span>
             <span className="flex items-center gap-1 text-brass-700 dark:text-brass-300"><Star size={13} fill="currentColor" aria-hidden="true" /> {experience.rating?.toFixed(1)}</span>
           </div>
-          <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-black/5 pt-4 dark:border-white/10">
+          <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-mist pt-4 dark:border-white/10">
             <span className="font-display text-2xl font-semibold">{formatINR(experience.priceINR)}</span>
             <span className="truncate text-xs text-navy-900/65 dark:text-porcelain/55">{t('details.hostedBy', { name: experience.host })}</span>
           </div>

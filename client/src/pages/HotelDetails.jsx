@@ -136,7 +136,7 @@ export default function HotelDetails() {
                 <BookingButton itemType="hotel" itemId={hotel._id} itemName={hotel.name} amountINR={hotel.pricePerNightINR} contactPhone={hotel.contactPhone || hotel.phone} paymentsConfigured={paymentsConfigured} />
                 {plannerDestination && <Link to={`/planner?destinationId=${plannerDestination}&destinationName=${encodeURIComponent(hotel.destinationName)}`} className="btn-secondary">{t('details.planTrip')}</Link>}
               </div>
-              {hotel.isEcoFriendly && <p className="mt-5 flex items-center gap-2 border-t border-black/10 pt-5 text-sm font-semibold text-sage-700 dark:border-white/10 dark:text-sage-300"><Leaf size={16} aria-hidden="true" /> {t('details.ecoFriendly')}</p>}
+              {hotel.isEcoFriendly && <p className="mt-5 flex items-center gap-2 border-t border-mist pt-5 text-sm font-semibold text-sage-700 dark:border-white/10 dark:text-sage-300"><Leaf size={16} aria-hidden="true" /> {t('details.ecoFriendly')}</p>}
             </section>
 
             {!hotel.realTimeAvailabilityIntegrated && (

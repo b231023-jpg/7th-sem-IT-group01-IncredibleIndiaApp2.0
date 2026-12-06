@@ -159,8 +159,8 @@ export default function FestivalCalendar() {
           {metaError && <p className="mt-3 text-sm text-danger-700 dark:text-danger-300">{t('events.filterLoadError')}</p>}
         </section>
 
-        <section className="mt-8 overflow-hidden rounded-card border border-black/[0.07] bg-white dark:border-white/10 dark:bg-white/[0.04]" aria-label={t('events.calendarLabel', { month: monthLabel })}>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.07] p-4 dark:border-white/10 sm:p-5">
+        <section className="mt-8 overflow-hidden rounded-card border border-mist bg-white dark:border-white/10 dark:bg-white/[0.04]" aria-label={t('events.calendarLabel', { month: monthLabel })}>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-mist p-4 dark:border-white/10 sm:p-5">
             <h2 className="font-display text-2xl font-semibold">{monthLabel}</h2>
             <div className="flex items-center gap-2">
               <button type="button" onClick={() => shiftMonth(-1)} disabled={!canGoPrevious} aria-label={t('events.previousMonth')} className="btn-secondary !min-h-[44px] !px-3 disabled:opacity-40">
@@ -172,7 +172,7 @@ export default function FestivalCalendar() {
             </div>
           </div>
 
-          <div className="grid grid-cols-7 border-b border-black/[0.07] bg-black/[0.02] dark:border-white/10 dark:bg-white/[0.02]">
+          <div className="grid grid-cols-7 border-b border-mist bg-black/[0.02] dark:border-white/10 dark:bg-white/[0.02]">
             {weekdayLabels.map((label) => <div key={label} className="px-1 py-3 text-center text-xs font-semibold uppercase tracking-wide opacity-55">{label}</div>)}
           </div>
           <div className="grid grid-cols-7">
@@ -196,7 +196,7 @@ export default function FestivalCalendar() {
                   onClick={() => updateParams({ day: isSelected ? '' : dayKey })}
                   aria-pressed={isSelected}
                   aria-label={t('events.dayWithEvents', { date: dateFormatter.format(new Date(`${dayKey}T00:00:00Z`)), count: dayEvents.length })}
-                  className={`min-h-16 border-b border-e border-black/[0.07] p-2 text-start transition-colors hover:bg-brass-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-600 dark:border-white/10 dark:hover:bg-brass-500/10 sm:min-h-24 sm:p-3 ${isSelected ? 'bg-brass-100 ring-1 ring-inset ring-brass-500 dark:bg-brass-500/15' : ''}`}
+                  className={`min-h-16 border-b border-e border-mist p-2 text-start transition-colors hover:bg-brass-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-600 dark:border-white/10 dark:hover:bg-brass-500/10 sm:min-h-24 sm:p-3 ${isSelected ? 'bg-brass-100 ring-1 ring-inset ring-brass-500 dark:bg-brass-500/15' : ''}`}
                 >
                   <span className="text-sm font-semibold">{day}</span>
                   <span className="mt-2 flex flex-wrap gap-1" aria-hidden="true">
@@ -248,7 +248,7 @@ export default function FestivalCalendar() {
                     {event.venue && <p className="mt-1 flex items-center gap-2 text-sm opacity-65"><MapPin size={14} aria-hidden="true" />{event.venue}</p>}
                     <p className="editorial-copy mt-4 !max-w-none text-sm">{event.description}</p>
                     <p className="mt-3 text-xs leading-5 opacity-60">{event.sourceNote}</p>
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.07] pt-4 text-xs dark:border-white/10">
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-mist pt-4 text-xs dark:border-white/10">
                       <span className="opacity-60">{t('events.verified', { date: dateFormatter.format(new Date(event.lastVerifiedAt)) })}</span>
                       <a href={event.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-brass-700 hover:underline dark:text-brass-300">
                         {t('events.viewSource')}<ExternalLink size={13} aria-hidden="true" />

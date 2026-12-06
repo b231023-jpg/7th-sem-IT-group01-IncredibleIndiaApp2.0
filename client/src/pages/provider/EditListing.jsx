@@ -81,7 +81,7 @@ export default function EditListing() {
         {loadError && <ErrorState message={t('provider.editLoadError')} onRetry={load} />}
         {!loadError && !form && <div className="space-y-4" role="status" aria-label={t('common.loading')}><SkeletonLine className="h-10 w-1/3" /><SkeletonLine className="h-72" /></div>}
         {!loadError && form && (
-          <form onSubmit={handleSubmit} className="space-y-5 rounded-card border border-black/[0.07] bg-white p-5 dark:border-white/10 dark:bg-white/[0.04] sm:p-7">
+          <form onSubmit={handleSubmit} className="space-y-5 rounded-card border border-mist bg-white p-5 dark:border-white/10 dark:bg-white/[0.04] sm:p-7">
             <div><label htmlFor="edit-listing-name" className="mb-1.5 block text-sm font-medium">{t('provider.businessName')}</label><input id="edit-listing-name" required value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} className="input" /></div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div><label htmlFor="edit-listing-type" className="mb-1.5 block text-sm font-medium">{t('provider.type')}</label><select id="edit-listing-type" value={form.type} onChange={(event) => setForm((current) => ({ ...current, type: event.target.value }))} className="input">{BUSINESS_TYPES.map((type) => <option key={type.value} value={type.value}>{t(`businessTypes.${type.value}`)}</option>)}</select></div>

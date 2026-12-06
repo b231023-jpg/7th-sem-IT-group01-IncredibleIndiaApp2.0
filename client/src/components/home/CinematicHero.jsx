@@ -76,7 +76,7 @@ export default function CinematicHero() {
     <section
       id="discover"
       style={{ marginTop: 'calc(var(--navbar-height, 68px) * -1)' }}
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-navy-950"
+      className="relative flex min-h-[100svh] items-end overflow-hidden bg-navy-950"
     >
       <div className="absolute inset-0">
         <img
@@ -112,22 +112,19 @@ export default function CinematicHero() {
           <source src={primarySource} type={primaryType} />
           <source src={fallbackSource} type="video/mp4" />
         </video>
-        <div className="pointer-events-none absolute inset-0 bg-navy-950/30 sm:bg-transparent" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/55 to-navy-950/45 sm:via-navy-950/45 sm:to-navy-950/10" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-black/45" />
+        <div className="pointer-events-none absolute inset-0 bg-navy-950/15 sm:bg-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-950/65 via-navy-950/35 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/40 via-transparent to-black/10" />
       </div>
 
-      <div className="hero-content relative mx-auto w-full max-w-7xl px-4 pb-32 pt-28 sm:px-6 sm:pb-28 lg:px-8 lg:pb-24">
+      <div className="hero-content relative w-full px-4 pb-24 pt-28 sm:px-6 lg:px-[4%]">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           className="max-w-3xl text-white"
         >
-          <span className="hero-eyebrow chip !border-white/25 !bg-white/10 !text-brass-200 backdrop-blur-sm">
-            <Sparkles size={13} aria-hidden="true" /> {t('home.heroEyebrow')}
-          </span>
-          <h1 className="hero-title mt-5 whitespace-pre-line font-display text-4xl font-semibold leading-[1.04] sm:text-6xl lg:text-7xl">
+          <h1 className="hero-title whitespace-pre-line font-display text-4xl font-semibold leading-[1.04] sm:text-6xl lg:text-7xl">
             {t('home.heroTitle')}
           </h1>
           <p className="hero-subtitle mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
@@ -150,16 +147,6 @@ export default function CinematicHero() {
             </Link>
           </motion.div>
 
-          <Link
-            to="/planner"
-            className="hero-companion mt-5 inline-flex items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-white"
-          >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-white/10">
-              <Sparkles size={13} aria-hidden="true" />
-            </span>
-            {t('home.aiCompanion')}
-            <ArrowRight size={14} className="rtl:rotate-180" aria-hidden="true" />
-          </Link>
         </motion.div>
       </div>
 

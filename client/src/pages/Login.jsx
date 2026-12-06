@@ -55,7 +55,7 @@ export default function Login() {
         <button type="submit" disabled={loading} className="btn-primary w-full"><LogIn size={16} /> {loading ? t('common.loading') : t('auth.login')}</button>
       </form>
 
-      <p className="mt-7 border-t border-black/5 pt-6 text-center text-sm text-navy-800/70 dark:border-white/10 dark:text-porcelain/60">
+      <p className="mt-7 border-t border-mist pt-6 text-center text-sm text-navy-800/70 dark:border-white/10 dark:text-porcelain/60">
         {t('auth.noAccount')}{' '}
         <Link to="/register" className="font-semibold text-sage-700 hover:underline dark:text-sage-200">{t('auth.register')}</Link>
       </p>

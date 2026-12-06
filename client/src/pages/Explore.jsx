@@ -176,7 +176,7 @@ export default function Explore() {
           </div>
 
           {filtersOpen && (
-            <div id="destination-filters" className="mt-6 grid grid-cols-1 gap-4 border-t border-black/10 pt-6 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            <div id="destination-filters" className="mt-6 grid grid-cols-1 gap-4 border-t border-mist pt-6 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <label htmlFor="filter-state" className="mb-1.5 block text-xs font-semibold">{t('catalogue.state')}</label>
                 <select id="filter-state" value={state} onChange={(event) => updateParam('state', event.target.value)} className="input">
@@ -211,7 +211,7 @@ export default function Explore() {
                   {SORTS.map((option) => <option key={option} value={option}>{t(`catalogue.sort${option.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join('')}`)}</option>)}
                 </select>
               </div>
-              <label className="flex cursor-pointer items-center gap-3 self-end rounded-control border border-black/10 p-3 text-sm dark:border-white/15 sm:col-span-2">
+              <label className="flex cursor-pointer items-center gap-3 self-end rounded-control border border-mist p-3 text-sm dark:border-white/15 sm:col-span-2">
                 <input type="checkbox" checked={wheelchairFriendly} onChange={(event) => updateParam('wheelchairFriendly', event.target.checked ? 'true' : '')} className="h-4 w-4 accent-brass-500" />
                 {t('catalogue.wheelchairFriendly')}
               </label>
@@ -220,7 +220,7 @@ export default function Explore() {
           {metaError && <p className="mt-3 text-xs text-danger-700 dark:text-danger-300">{t('catalogue.filterLoadError')}</p>}
 
           {activeFilters.length > 0 && (
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-black/10 pt-4 dark:border-white/10">
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-mist pt-4 dark:border-white/10">
               <span className="text-xs font-semibold uppercase tracking-wider opacity-55">{t('catalogue.activeFilters')}</span>
               {activeFilters.map((item) => (
                 <button key={item.key} type="button" onClick={() => updateParam(item.key, '')} className="chip !bg-navy-950 !text-white dark:!bg-porcelain dark:!text-navy-950">

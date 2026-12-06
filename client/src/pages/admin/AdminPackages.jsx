@@ -159,7 +159,7 @@ export default function AdminPackages() {
           {!error && items && items.length > 0 && (
             <div className="space-y-3">
               {items.map((pkg) => (
-                <article key={pkg._id} className="flex flex-wrap items-start justify-between gap-4 rounded-card border border-black/[0.07] bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
+                <article key={pkg._id} className="flex flex-wrap items-start justify-between gap-4 rounded-card border border-mist bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
                   <div className="min-w-0">
                     <h2 className="font-display text-lg font-semibold">{pkg.title}</h2>
                     <p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/55">
@@ -230,7 +230,7 @@ function EditorDialog({ open, title, form, setForm, saving, onSubmit, onClose })
     <dialog
       ref={ref}
       onCancel={(event) => { event.preventDefault(); onClose(); }}
-      className="w-[min(94vw,34rem)] rounded-card border border-black/10 bg-white p-6 backdrop:bg-navy-950/50 dark:border-white/10 dark:bg-navy-900"
+      className="w-[min(94vw,34rem)] rounded-card border border-mist bg-white p-6 backdrop:bg-navy-950/50 dark:border-white/10 dark:bg-navy-900"
     >
       <form onSubmit={onSubmit} className="space-y-4">
         <h2 className="font-display text-xl font-semibold">{title}</h2>

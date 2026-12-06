@@ -12,7 +12,7 @@ export default function ThemeToggle({ className = '', overHero = false }) {
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       className={`relative flex h-9 w-16 items-center rounded-full border transition-colors ${
-        overHero ? 'border-white/25 bg-white/10' : 'border-black/10 bg-black/5 dark:border-white/15 dark:bg-white/5'
+        overHero ? 'border-white/25 bg-white/10' : 'border-mist bg-black/5 dark:border-white/15 dark:bg-white/5'
       } ${className}`}
     >
       <motion.span

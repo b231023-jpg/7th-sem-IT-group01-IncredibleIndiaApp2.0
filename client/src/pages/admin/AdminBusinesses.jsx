@@ -82,7 +82,7 @@ export default function AdminBusinesses() {
           {!error && items && items.length > 0 && (
             <div className="space-y-3">
               {items.map((business) => (
-                <article key={business._id} className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-black/[0.07] bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
+                <article key={business._id} className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-mist bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
                   <div className="min-w-0">
                     <h2 className="font-display text-lg font-semibold">{business.name}</h2>
                     <p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/50">

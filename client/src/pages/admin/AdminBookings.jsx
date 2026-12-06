@@ -116,9 +116,9 @@ export default function AdminBookings() {
             <EmptyState icon={CalendarCheck2} title={t('admin.bookingsEmpty')} description={t('admin.emptySearch')} />
           )}
           {!error && items && items.length > 0 && (
-            <div className="overflow-x-auto rounded-card border border-black/[0.07] bg-white dark:border-white/10 dark:bg-white/[0.04]">
+            <div className="overflow-x-auto rounded-card border border-mist bg-white dark:border-white/10 dark:bg-white/[0.04]">
               <table className="w-full min-w-[52rem] text-start text-sm">
-                <thead className="border-b border-black/[0.07] text-[10px] uppercase tracking-wider text-navy-800/70 dark:border-white/10 dark:text-porcelain/50">
+                <thead className="border-b border-mist text-[10px] uppercase tracking-wider text-navy-800/70 dark:border-white/10 dark:text-porcelain/50">
                   <tr>
                     <th scope="col" className="px-4 py-4 font-semibold">{t('admin.bookingsItem')}</th>
                     <th scope="col" className="px-4 py-4 font-semibold">{t('admin.bookingsTraveller')}</th>
@@ -129,7 +129,7 @@ export default function AdminBookings() {
                 </thead>
                 <tbody>
                   {items.map((booking) => (
-                    <tr key={booking._id} className="border-b border-black/[0.07] last:border-0 dark:border-white/10">
+                    <tr key={booking._id} className="border-b border-mist last:border-0 dark:border-white/10">
                       <td className="px-4 py-4">
                         <p className="font-medium">{booking.itemName}</p>
                         <p className="text-xs text-navy-800/70 dark:text-porcelain/55">

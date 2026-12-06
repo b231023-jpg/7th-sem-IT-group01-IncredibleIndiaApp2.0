@@ -26,7 +26,7 @@ export default function HotelCard({ hotel }) {
           </div>
           <p className="mt-2 flex items-center gap-1.5 text-xs text-navy-900/65 dark:text-porcelain/60"><MapPin size={12} aria-hidden="true" /> {hotel.destinationName}</p>
           {hotel.amenities?.length > 0 && <div className="mt-4 flex flex-wrap gap-1.5">{hotel.amenities.slice(0, 3).map((amenity) => <span key={amenity} className="chip !px-2.5 !py-1 !text-xs">{amenity}</span>)}</div>}
-          <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-black/5 pt-4 dark:border-white/10">
+          <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-mist pt-4 dark:border-white/10">
             <span className="font-display text-2xl font-semibold">{formatINR(hotel.pricePerNightINR)}</span>
             <span className="text-xs text-navy-900/65 dark:text-porcelain/55">{t('common.perNight')}</span>
           </div>

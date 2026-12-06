@@ -180,7 +180,7 @@ export default function Planner() {
         )}
 
         <div className={step <= 6 ? 'grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_16rem]' : ''}>
-          <section className="rounded-card border border-black/[0.07] bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.04] sm:p-8" aria-live="polite">
+          <section className="rounded-card border border-mist bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.04] sm:p-8" aria-live="polite">
             <AnimatePresence mode="wait">
               {step === 1 && (
                 <StepWrapper key="1">
@@ -210,7 +210,7 @@ export default function Planner() {
                         className={`flex items-center justify-between gap-3 rounded-control border px-4 py-3 text-start text-sm transition-colors ${
                           form.destinationId === destination._id
                             ? 'border-sage-600 bg-sage-50 dark:bg-sage-500/15'
-                            : 'border-black/10 hover:border-black/25 dark:border-white/10 dark:hover:border-white/25'
+                            : 'border-mist hover:border-black/25 dark:border-white/10 dark:hover:border-white/25'
                         }`}
                       >
                         <span>
@@ -244,7 +244,7 @@ export default function Planner() {
                 <StepWrapper key="3">
                   <h2 className="font-display text-2xl font-semibold">{t('planner.travelersQuestion')}</h2>
                   <p className="mb-4 mt-5 flex items-center gap-1.5 text-sm font-medium"><Users size={14} aria-hidden="true" /> {t('planner.travelers')}</p>
-                  <div className="inline-flex items-center gap-5 rounded-card border border-black/10 p-3 dark:border-white/10">
+                  <div className="inline-flex items-center gap-5 rounded-card border border-mist p-3 dark:border-white/10">
                     <button type="button" onClick={() => setField('travelers', Math.max(1, form.travelers - 1))} disabled={form.travelers <= 1} aria-label={t('planner.decreaseTravelers')} className="btn-secondary !h-9 !w-9 !p-0"><Minus size={16} /></button>
                     <span className="min-w-8 text-center font-display text-3xl font-semibold" aria-live="polite">{form.travelers}</span>
                     <button type="button" onClick={() => setField('travelers', Math.min(20, form.travelers + 1))} disabled={form.travelers >= 20} aria-label={t('planner.increaseTravelers')} className="btn-secondary !h-9 !w-9 !p-0"><Plus size={16} /></button>
@@ -265,7 +265,7 @@ export default function Planner() {
                         className={`rounded-control border p-4 text-start transition-colors ${
                           form.budgetTier === tier.value
                             ? 'border-sage-600 bg-sage-50 dark:bg-sage-500/15'
-                            : 'border-black/10 hover:border-black/25 dark:border-white/10 dark:hover:border-white/25'
+                            : 'border-mist hover:border-black/25 dark:border-white/10 dark:hover:border-white/25'
                         }`}
                       >
                         <p className="flex items-center gap-1.5 font-semibold"><Wallet size={14} aria-hidden="true" /> {t(`planner.budgetTiers.${tier.value}.label`)}</p>
@@ -292,7 +292,7 @@ export default function Planner() {
                           className={`flex items-center gap-1.5 rounded-control border px-4 py-2 text-sm transition-colors ${
                             active
                               ? 'border-navy-950 bg-navy-950 text-white dark:border-porcelain dark:bg-porcelain dark:text-navy-950'
-                              : 'border-black/10 text-navy-800/75 hover:border-black/25 dark:border-white/10 dark:text-porcelain/75 dark:hover:border-white/25'
+                              : 'border-mist text-navy-800/75 hover:border-black/25 dark:border-white/10 dark:text-porcelain/75 dark:hover:border-white/25'
                           }`}
                         >
                           {active && <Heart size={12} fill="currentColor" aria-hidden="true" />} {t(`interests.${interest}`)}
@@ -316,7 +316,7 @@ export default function Planner() {
                         className={`rounded-control border p-4 text-center text-sm font-medium transition-colors ${
                           form.travelStyle === style.value
                             ? 'border-sage-600 bg-sage-50 dark:bg-sage-500/15'
-                            : 'border-black/10 hover:border-black/25 dark:border-white/10 dark:hover:border-white/25'
+                            : 'border-mist hover:border-black/25 dark:border-white/10 dark:hover:border-white/25'
                         }`}
                       >
                         {t(`planner.travelStyles.${style.value}`)}
@@ -454,7 +454,7 @@ function GeneratedItinerary({ trip, onSave, onRegenerate, onNewTrip, saving }) {
 
       <div className="mt-7 space-y-4">
         {trip.itinerary.map((day) => (
-          <article key={day.day} className="rounded-card border border-black/[0.07] p-4 dark:border-white/10 sm:p-5">
+          <article key={day.day} className="rounded-card border border-mist p-4 dark:border-white/10 sm:p-5">
             <h3 className="font-display text-xl font-semibold">{t('itinerary.day', { day: day.day })}</h3>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {['morning', 'afternoon', 'evening'].map((slot) => (

@@ -27,7 +27,7 @@ export default function ExternalBookingLinks({ destinationName }) {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-start justify-between gap-3 rounded-control border border-black/[0.07] p-3 transition-colors hover:border-brass-500/50 hover:bg-brass-50/60 dark:border-white/10 dark:hover:bg-white/5"
+              className="flex items-start justify-between gap-3 rounded-control border border-mist p-3 transition-colors hover:border-brass-500/50 hover:bg-brass-50/60 dark:border-white/10 dark:hover:bg-white/5"
             >
               <span>
                 <span className="block text-sm font-semibold">{t(link.labelKey)}</span>

@@ -18,7 +18,7 @@ export default function About() {
             { icon: Lightbulb, title: t('about.solutionTitle'), body: t('about.solutionBody') },
             { icon: TrendingUp, title: t('about.impactTitle'), body: t('about.impactBody') },
           ].map(({ icon: Icon, title, body }) => (
-            <article key={title} className="rounded-card border border-black/[0.07] bg-white p-6 dark:border-white/10 dark:bg-white/[0.04] sm:p-7">
+            <article key={title} className="rounded-card border border-mist bg-white p-6 dark:border-white/10 dark:bg-white/[0.04] sm:p-7">
               <span className="flex h-11 w-11 items-center justify-center rounded-control bg-mist text-sage-700 dark:bg-white/10 dark:text-sage-200"><Icon size={20} aria-hidden="true" /></span>
               <h2 className="mt-5 font-display text-xl font-semibold">{title}</h2>
               <p className="mt-3 text-sm leading-6 text-navy-800/65 dark:text-porcelain/65">{body}</p>
@@ -33,7 +33,7 @@ export default function About() {
             {[0, 1, 2, 3].map((index) => {
               const Icon = IMPACT_ICONS[index];
               return (
-                <div key={index} className="flex items-start gap-4 rounded-card border border-black/[0.07] bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
+                <div key={index} className="flex items-start gap-4 rounded-card border border-mist bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
                   <Icon size={19} className="mt-0.5 shrink-0 text-brass-700 dark:text-brass-300" aria-hidden="true" />
                   <p className="text-sm leading-6 text-navy-800/75 dark:text-porcelain/75">{t(`about.impacts.${index}`)}</p>
                 </div>
