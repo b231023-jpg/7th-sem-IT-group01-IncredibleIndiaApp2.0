@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Compass, LayoutDashboard, MapPin, Bookmark, User, LogOut, Ticket } from 'lucide-react';
 import ThemeToggle from '../common/ThemeToggle';
 import LanguageSelector from '../common/LanguageSelector';
+import AccessibilityMenu from '../common/AccessibilityMenu';
 import useAuthStore from '../../store/authStore';
 
 export default function Navbar() {
@@ -74,7 +75,7 @@ export default function Navbar() {
         scrolled ? 'glass shadow-sm' : 'bg-transparent'
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
         <Link
           to="/"
           className={`flex items-center gap-2 font-display text-lg font-semibold transition-colors ${
@@ -87,7 +88,7 @@ export default function Navbar() {
           Incredible <span className={overHero ? 'text-brass-300' : 'text-brass-700'}>India</span>
         </Link>
 
-        <div className="hidden items-center gap-6 lg:flex">
+        <div className="hidden items-center gap-5 lg:flex">
           {links.map((link) => (
             <NavLink key={link.to} to={link.to} className={navLinkClass} end={link.to === '/'}>
               {({ isActive }) => (
@@ -107,7 +108,8 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <LanguageSelector overHero={overHero} />
+          <AccessibilityMenu overHero={overHero} />
+          <LanguageSelector overHero={overHero} compact />
           <ThemeToggle overHero={overHero} />
           {!token ? (
             <Link to="/login" className={`btn-primary ms-2 !py-2 ${overHero ? 'shadow-raise shadow-black/20' : ''}`}>
@@ -199,7 +201,10 @@ export default function Navbar() {
               ))}
               <div className="my-2 flex items-center justify-between border-t border-black/10 pt-3 dark:border-white/10">
                 <LanguageSelector />
-                <ThemeToggle />
+                <div className="flex items-center gap-2">
+                  <AccessibilityMenu />
+                  <ThemeToggle />
+                </div>
               </div>
               {!token ? (
                 <Link to="/login" onClick={() => setMobileOpen(false)} className="btn-primary mt-2 w-full">

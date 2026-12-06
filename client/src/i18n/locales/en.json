@@ -33,6 +33,14 @@
   "language": {
     "selectLanguage": "Language"
   },
+  "a11y": {
+    "open": "Accessibility settings",
+    "textSize": "Text size",
+    "sizeNormal": "Default",
+    "sizeLarge": "Large",
+    "sizeLarger": "Largest",
+    "highContrast": "High contrast"
+  },
   "nav": {
     "home": "Home",
     "explore": "Explore",

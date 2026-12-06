@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { ThemeProvider } from './context/ThemeContext';
+import { AccessibilityProvider } from './context/AccessibilityContext';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import Spinner from './components/common/Spinner';
 
@@ -72,6 +73,7 @@ function RouteFallback() {
 export default function App() {
   return (
     <ThemeProvider>
+      <AccessibilityProvider>
       <Toaster
         position="top-center"
         toastOptions={{
@@ -174,6 +176,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
+      </AccessibilityProvider>
     </ThemeProvider>
   );
 }

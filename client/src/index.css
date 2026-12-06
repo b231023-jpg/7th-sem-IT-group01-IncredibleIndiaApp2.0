@@ -203,3 +203,58 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Accessibility preferences ---------- */
+/* Three text sizes scale the rem base, so every Tailwind size follows. */
+html.font-scale-1 {
+  font-size: 112.5%;
+}
+html.font-scale-2 {
+  font-size: 125%;
+}
+
+/* High contrast keeps the palette but removes low-alpha text and thin edges. */
+html.high-contrast body {
+  background-color: #ffffff;
+  color: #0b1420;
+}
+html.high-contrast .bg-porcelain {
+  background-color: #ffffff;
+}
+html.high-contrast [class*='text-navy-800/'],
+html.high-contrast [class*='text-navy-900/'],
+html.high-contrast [class*='text-navy-950/'] {
+  color: #0b1420;
+}
+html.high-contrast [class*='border-mist'],
+html.high-contrast .card,
+html.high-contrast .glass,
+html.high-contrast .chip,
+html.high-contrast .input {
+  border-color: #6b7a8b;
+}
+html.high-contrast .card {
+  border-width: 2px;
+}
+html.high-contrast .btn-secondary,
+html.high-contrast .btn-on-dark,
+html.high-contrast .input {
+  border-width: 2px;
+}
+html.high-contrast main a:not(.btn):not(.btn-primary):not(.btn-secondary):not(.btn-accent) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html.high-contrast :focus-visible {
+  outline-width: 3px;
+}
+html.dark.high-contrast body {
+  background-color: #0b1420;
+  color: #ffffff;
+}
+html.dark.high-contrast [class*='text-porcelain/'] {
+  color: #ffffff;
+}
+html.dark.high-contrast [class*='border-white/'] {
+  border-color: rgba(255, 255, 255, 0.4);
+}

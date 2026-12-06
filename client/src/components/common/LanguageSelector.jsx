@@ -4,7 +4,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Globe, Check } from 'lucide-react';
 import { LANGUAGES } from '../../i18n';
 
-export default function LanguageSelector({ overHero = false }) {
+export default function LanguageSelector({ overHero = false, compact = false }) {
   const { t, i18n } = useTranslation();
   const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
@@ -33,7 +33,7 @@ export default function LanguageSelector({ overHero = false }) {
         }`}
       >
         <Globe size={16} />
-        <span className="hidden sm:inline">{current.native}</span>
+        <span className={compact ? 'sr-only' : 'hidden sm:inline'}>{current.native}</span>
       </button>
       <AnimatePresence>
         {open && (

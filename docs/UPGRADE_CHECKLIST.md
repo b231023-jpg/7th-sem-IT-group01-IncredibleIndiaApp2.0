@@ -314,8 +314,8 @@ Privacy model:
 
 | Requirement | Status | Notes |
 | --- | --- | --- |
-| Adjustable font sizes | ⛔ | No control |
-| High-contrast mode | ⛔ | Dark mode only, no high-contrast mode |
+| Adjustable font sizes | ✅ | Three persisted steps (default / large / largest) in the header Accessibility menu; applied pre-paint, scales every rem size |
+| High-contrast mode | ✅ | Persisted contrast switch: white page, solid text, 2px card/input edges, underlined content links, works in light and dark |
 | Keyboard navigation | 🟡 | Map, gallery, dialogs support it; full audit not done |
 | Visible focus indicators | ✅ | Global `:focus-visible` ring |
 | Screen-reader labels | 🟡 | Many labels/aria present; not systematically audited |
@@ -449,7 +449,7 @@ Privacy model:
 
 ## 14. Remaining work, in recommended order
 
-1. **Accessibility controls** — font-size control, high-contrast mode, full keyboard/screen-reader audit.
+1. **Accessibility audit** — font-size and high-contrast controls are done; a full keyboard/screen-reader audit remains.
 2. **Remaining 8 languages** — `ne, sa, sd, ks, doi, brx, mni, sat`, with RTL for `sd`/`ks`, Noto Meiytei Mayek/Ol Chiki, and UI translation coverage.
 3. **Admin booking management** — bookings, requests and calendars are done; an admin view with booking status changes and CSV export is still missing.
 4. **Travel tools** — group budget splitter, packing checklist, drag-and-drop itinerary with persistence.
@@ -507,3 +507,27 @@ show photographic destination imagery, which pushes the sage/slate bucket above 
 - `npm run build` — pass; `npm run lint` — 0 errors, 42 warnings (unchanged baseline); `npm test` — 42/42 pass.
 - Screenshots at 1440, 768 and 375 px in light for home, explore, packages and login; no horizontal overflow at any width.
 - Known limits: full-page captures do not scroll, so lazy destination photos appear as empty frames in the captures; the signed-in and signed-out API calls also hit the development rate limiter during repeated runs.
+
+---
+
+## 16. Phase D — accessibility controls (finished 2026-12-06)
+
+The two ⛔ items from section 8 are implemented.
+
+### What changed
+
+| Area | Change |
+| --- | --- |
+| Context | New `AccessibilityContext` keeps a three-step text size (`0/1/2` → 100/112.5/125% root font) and a high-contrast switch. Both persist under `incredible-india-font-scale` / `incredible-india-contrast`. |
+| Pre-paint | The `index.html` boot script applies the saved theme, text size and contrast classes before React mounts, so there is no flash of the wrong size. |
+| UI | `AccessibilityMenu` in the navigation (desktop and the mobile drawer): 44px text-size buttons with `aria-pressed`, and a `role="switch"` contrast toggle. Closes on Escape with focus returned, and on outside click. |
+| Styles | `html.font-scale-1/2` scale the rem base, so every Tailwind size follows. `html.high-contrast` uses white page, solid `#0b1420` text, 2px card/input/outline borders, underlined content links and a 3px focus ring; the dark variant uses `#0b1420` page and pure white text. |
+| Header | The navigation row can wrap and the language trigger is icon-only on desktop, so the largest text size no longer overflows the header at 1440/1280/1024. |
+| i18n | New `a11y` block in `en.json` (other locales fall back to English). |
+
+### Verification
+
+- `npm run build` pass; `npm run lint` 0 errors, 43 warnings (one new `only-export-components` note, same class as `ThemeContext`); `npm test` 42/42 pass.
+- Browser: menu opens from the header and the drawer, text size switches to 20px root and survives a reload, high contrast computes a white body and `rgb(107,122,139)` card border, Escape closes the panel and returns focus.
+- Layout: 0 horizontal overflow at 1440, 1280, 1024, 768 and 375 with the largest text size and high contrast on.
+- MongoDB 8.2 service confirmed running (`ping: 1`) and `/api/health` returns success before verification.

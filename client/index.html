@@ -8,11 +8,15 @@
       // Paint-safe theme boot: light unless the visitor saved dark. The OS
       // preference is deliberately ignored so the site opens porcelain.
       (function () {
+        var root = document.documentElement;
         try {
-          var saved = localStorage.getItem('incredible-india-theme');
-          if (saved === 'dark') document.documentElement.classList.add('dark');
+          if (localStorage.getItem('incredible-india-theme') === 'dark') root.classList.add('dark');
+          var scale = Number(localStorage.getItem('incredible-india-font-scale'));
+          if (scale === 1) root.classList.add('font-scale-1');
+          if (scale === 2) root.classList.add('font-scale-2');
+          if (localStorage.getItem('incredible-india-contrast') === 'on') root.classList.add('high-contrast');
         } catch (error) {
-          /* storage blocked: stay light */
+          /* storage blocked: keep the defaults */
         }
       })();
     </script>
