@@ -12,6 +12,9 @@ const userSchema = new mongoose.Schema(
     interests: [{ type: String }],
     travelStyle: { type: String, enum: ['solo', 'couple', 'family', 'friends', 'business'], default: 'solo' },
     budgetPreference: { type: String, enum: ['budget', 'moderate', 'premium', 'luxury'], default: 'moderate' },
+    // Admins can block an account; a blocked user cannot sign in or use a
+    // still-valid token.
+    blocked: { type: Boolean, default: false },
     isProvider: { type: Boolean, default: false },
     businessId: { type: mongoose.Schema.Types.ObjectId, ref: 'Business' },
   },

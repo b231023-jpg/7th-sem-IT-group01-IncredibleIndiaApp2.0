@@ -38,6 +38,39 @@ console error or horizontal overflow at any of the three widths.
 
 ---
 
+## Phase B — admin completion (finished 2026-12-06)
+
+Backend (all behind `protect` + `authorize('admin')`, 11 new tests in `server/test/admin.test.js`):
+
+| Area | Endpoint(s) | Behaviour |
+| --- | --- | --- |
+| Overview | `GET /api/admin/stats` | Users, bookings, paid-revenue sum, average rating from rated destinations, open feedback, bookings per month, most-saved destinations, review sentiment, users by preferred language, 6-month user growth. Real data only; empty sets return empty arrays. |
+| Destinations | `GET/POST/PUT/DELETE /api/admin/destinations`, `PUT …/:id/published` | Create, edit, publish/unpublish, delete. Unique slugs (`-2`, `-3` …). Delete refuses when a package uses the destination. Unpublished pages return 404 publicly. |
+| Packages | `GET/POST/PUT/DELETE /api/admin/packages`, `PUT …/:id/active` | Full CRUD, publish/unpublish, unique slugs. Delete refuses when the package has bookings. |
+| Bookings | `GET /api/admin/bookings`, `PATCH …/:id/status`, `GET …/export` | Status/type/search/pagination, status changes append to `statusHistory`, UTF-8 BOM CSV export that honours the active filters. |
+| Users | `GET /api/admin/users`, `PUT …/:id/role`, `PUT …/:id/blocked` | Search/role/pagination, role changes, block/unblock (self-change refused). Blocked accounts get 403 on every authenticated route. |
+| Businesses | `GET /api/admin/businesses`, `PUT …/:id/status` | Search/status/pagination and approve/suspend. |
+| Reviews | `GET /api/admin/reviews`, `PUT …/:id/hidden`, `DELETE …/:id` | Sentiment/item/hidden/search filters, hide/unhide, delete. Hidden reviews leave public lists, rating recomputes and item summaries. |
+| Activity log | `GET /api/admin/activity` | Append-only log of every admin mutation (`AdminActivity`), filterable by target/search with pagination. No update/delete route. |
+| Feedback | existing `GET/PUT /api/admin/feedback` | Kept. |
+
+New schema fields: `User.blocked`, `Destination.published`, `Review.hidden`; new model `AdminActivity`.
+
+Frontend: `/admin` (5 KPI cards + bookings bar chart, user-growth line, sentiment chart, language chart, most-saved list),
+`/admin/destinations`, `/admin/packages`, `/admin/bookings`, `/admin/reviews`, `/admin/activity` (all new), `/admin/users`
+(search, role change, block/unblock), `/admin/businesses` (search, status filter, pagination), all with loading/empty/error
+states, confirm dialogs, toasts and the 9-item admin nav. All strings in `en.json` (`admin.*`, 158 keys in that section).
+
+Verified: server `npm test` **35/35** (24 existing + 11 new); `npm run build` and `npm run lint` (0 errors, 39 warnings —
+the 6 new ones are the same `set-state-in-effect` compiler note the existing data pages already carry). In Chromium at
+**375/768/1440** over all 8 admin pages: **24 loads, 0 horizontal overflow, 0 console errors**. One real destination was
+created through the UI, found in MongoDB, its `destination.create` activity entry found, then deleted through the UI and gone
+from both the list and the database. Pagination (Page 1→2), search, sentiment filter, business status filter, block confirm
+dialog (open + cancel), and the CSV download (`bookings.csv`, BOM header, 2 real rows) were exercised for real. The KPI cards
+and four charts rendered real seeded numbers.
+
+---
+
 ## Phase A2 — design consistency (finished 2026-12-06)
 
 Visual-only pass; no page structure or behaviour was changed.

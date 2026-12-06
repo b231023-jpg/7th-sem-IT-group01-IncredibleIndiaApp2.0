@@ -52,6 +52,11 @@ const Analytics = lazy(() => import('./pages/provider/Analytics'));
 const EditListing = lazy(() => import('./pages/provider/EditListing'));
 
 const AdminOverview = lazy(() => import('./pages/admin/AdminOverview'));
+const AdminDestinations = lazy(() => import('./pages/admin/AdminDestinations'));
+const AdminPackages = lazy(() => import('./pages/admin/AdminPackages'));
+const AdminBookings = lazy(() => import('./pages/admin/AdminBookings'));
+const AdminReviews = lazy(() => import('./pages/admin/AdminReviews'));
+const AdminActivity = lazy(() => import('./pages/admin/AdminActivity'));
 const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'));
 const AdminBusinesses = lazy(() => import('./pages/admin/AdminBusinesses'));
 const AdminFeedback = lazy(() => import('./pages/admin/AdminFeedback'));
@@ -156,6 +161,11 @@ export default function App() {
           }
         >
           <Route path="/admin" element={<AdminOverview />} />
+          <Route path="/admin/destinations" element={<AdminDestinations />} />
+          <Route path="/admin/packages" element={<AdminPackages />} />
+          <Route path="/admin/bookings" element={<AdminBookings />} />
+          <Route path="/admin/reviews" element={<AdminReviews />} />
+          <Route path="/admin/activity" element={<AdminActivity />} />
           <Route path="/admin/users" element={<AdminUsers />} />
           <Route path="/admin/businesses" element={<AdminBusinesses />} />
           <Route path="/admin/feedback" element={<AdminFeedback />} />

@@ -54,6 +54,9 @@ const destinationSchema = new mongoose.Schema(
     },
     safetyNotes: { type: String, default: '' },
     accessibility: accessibilitySchema,
+    // Admin-managed visibility. Unpublished destinations stay reachable by
+    // direct link for editors but are not shown in public listings.
+    published: { type: Boolean, default: true },
     isHiddenGem: { type: Boolean, default: false },
     isTrending: { type: Boolean, default: false },
     popularity: { type: Number, default: 50 }, // 0-100, used for crowding/over-tourism logic

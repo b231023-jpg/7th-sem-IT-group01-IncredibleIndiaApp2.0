@@ -9,7 +9,8 @@ const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // @access  Public
 const getDestinations = asyncHandler(async (req, res) => {
   const { search, state, category, season, budget, tag, sort, hiddenGems, trending, wheelchairFriendly, limit } = req.query;
-  const query = {};
+  // Unpublished destinations are editor-only; public listings never show them.
+  const query = { published: { $ne: false } };
 
   if (search && typeof search === 'string' && search.trim().length <= 80) query.$text = { $search: search.trim() };
   if (state && typeof state === 'string' && state.length <= 100) query.state = state;
@@ -82,7 +83,12 @@ const getDestinationById = asyncHandler(async (req, res) => {
     throw new Error('Destination not found');
   }
 
-  const all = await Destination.find({});
+  if (destination.published === false) {
+    res.status(404);
+    throw new Error('Destination not found');
+  }
+
+  const all = await Destination.find({ published: { $ne: false } });
   const hiddenGemAlternative = destination.popularity > 75 ? findHiddenGemAlternative(destination, all) : null;
 
   res.json({ success: true, data: destination, hiddenGemAlternative });

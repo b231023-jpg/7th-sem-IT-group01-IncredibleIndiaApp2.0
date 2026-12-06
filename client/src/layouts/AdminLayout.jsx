@@ -1,13 +1,18 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BarChart3, Users, Building2, MessageSquare } from 'lucide-react';
+import { BarChart3, Users, Building2, MessageSquare, MapPin, Package, CalendarCheck2, Star, History } from 'lucide-react';
 import Navbar from '../components/layout/Navbar';
 
 const links = [
   { to: '/admin', labelKey: 'admin.navOverview', icon: BarChart3, end: true },
+  { to: '/admin/destinations', labelKey: 'admin.navDestinations', icon: MapPin },
+  { to: '/admin/packages', labelKey: 'admin.navPackages', icon: Package },
+  { to: '/admin/bookings', labelKey: 'admin.navBookings', icon: CalendarCheck2 },
+  { to: '/admin/reviews', labelKey: 'admin.navReviews', icon: Star },
   { to: '/admin/users', labelKey: 'admin.navUsers', icon: Users },
   { to: '/admin/businesses', labelKey: 'admin.navBusinesses', icon: Building2 },
   { to: '/admin/feedback', labelKey: 'admin.navFeedback', icon: MessageSquare },
+  { to: '/admin/activity', labelKey: 'admin.navActivity', icon: History },
 ];
 
 export default function AdminLayout() {

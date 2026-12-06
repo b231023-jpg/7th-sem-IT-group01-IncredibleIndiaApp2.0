@@ -12,6 +12,9 @@ const reviewSchema = new mongoose.Schema(
     // keyword-based signal, not an AI model, and the UI labels it as such.
     sentiment: { type: String, enum: ['positive', 'neutral', 'negative'], default: 'neutral' },
     sentimentMethod: { type: String, enum: ['keyword-based'], default: 'keyword-based' },
+    // Hidden reviews stay in the database for moderation history but are
+    // excluded from public item pages and rating totals.
+    hidden: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

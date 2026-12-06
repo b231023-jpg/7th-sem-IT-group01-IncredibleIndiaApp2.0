@@ -16,18 +16,27 @@ const protect = asyncHandler(async (req, res, next) => {
     throw new Error('Not authorized, no token provided');
   }
 
+  let user;
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = await User.findById(decoded.id).select('-password');
-    if (!req.user) {
-      res.status(401);
-      throw new Error('Not authorized, user not found');
-    }
-    next();
+    user = await User.findById(decoded.id).select('-password');
   } catch (err) {
     res.status(401);
     throw new Error('Not authorized, token invalid or expired');
   }
+
+  if (!user) {
+    res.status(401);
+    throw new Error('Not authorized, user not found');
+  }
+  // Keep the 403 distinct from an invalid token so the client can show why.
+  if (user.blocked) {
+    res.status(403);
+    throw new Error('This account has been blocked. Contact support if you think this is a mistake.');
+  }
+
+  req.user = user;
+  next();
 });
 
 /**

@@ -22,7 +22,7 @@ async function recalculateRating(itemType, itemId) {
   if (!Model) return;
 
   const [stats] = await Review.aggregate([
-    { $match: { itemType, itemId: new mongoose.Types.ObjectId(itemId) } },
+    { $match: { itemType, itemId: new mongoose.Types.ObjectId(itemId), hidden: { $ne: true } } },
     { $group: { _id: null, avg: { $avg: '$rating' }, count: { $sum: 1 } } },
   ]);
 
@@ -47,12 +47,12 @@ const getReviews = asyncHandler(async (req, res) => {
     throw new Error('itemType and itemId are required');
   }
 
-  const reviews = await Review.find({ itemType, itemId })
+  const reviews = await Review.find({ itemType, itemId, hidden: { $ne: true } })
     .sort({ createdAt: -1 })
     .limit(parseInt(limit, 10) || 20);
 
   const [summary] = await Review.aggregate([
-    { $match: { itemType, itemId: new mongoose.Types.ObjectId(itemId) } },
+    { $match: { itemType, itemId: new mongoose.Types.ObjectId(itemId), hidden: { $ne: true } } },
     { $group: { _id: null, avg: { $avg: '$rating' }, count: { $sum: 1 } } },
   ]);
 
