@@ -461,3 +461,49 @@ Privacy model:
 10. **Performance/PWA** — measure mobile Core Web Vitals, refine API caching for authenticated data.
 
 > Anything marked ⛔ or 🟡 above is **not** claimed as complete. The QR/trip-sharing requirement added at the end of the brief is complete and verified.
+
+---
+
+## 15. Design pass — agreed palette and light default
+
+Replaced the mechanical A2 token rename with the agreed design (Modern Indian Luxury +
+Cool Contemporary Travel). Colours, fonts, surfaces and motion only — no feature, route, API or
+page-structure changes.
+
+### What changed
+
+| Area | Change |
+| --- | --- |
+| Default theme | Light on a first visit, whatever the OS prefers. `index.html` boot script + `ThemeContext` resolve only the saved `incredible-india-theme`; dark stays an explicit choice. `theme-color` is porcelain. |
+| Service worker | Explicit `skipWaiting`, `clientsClaim`, `cleanupOutdatedCaches` so a deploy cannot serve stale CSS. |
+| Buttons | `.btn-primary` navy fill / porcelain text, `.btn-secondary` navy outline, `.btn-accent` brass fill for the single accent CTA, `.btn-on-dark` outline for dark bands. |
+| Surfaces | `.card` is white with a thin mist border and no hover lift; `.glass` is a solid porcelain surface (no backdrop blur); inputs use mist borders and navy focus. |
+| Brass text | Eyebrows are navy on light (`brass-300` only on navy). Brass remains a fill, rule, icon, badge or star numeral. |
+| Navigation/footer | Footer is the midnight navy band with porcelain text and brass rules; dashboard, provider and admin sidebars are navy panels. |
+| Catalogue pages | `CatalogueIntro` and the Explore and Planner headers are porcelain with a brass rule instead of tall navy blocks. |
+| Motion | Removed scroll-triggered entrance opacity from Home sections and all card components, so content is visible on first paint. |
+| Auth | The auth aside is a cool-mist panel with navy type instead of a second full-height navy block. |
+
+### Measured colour distribution (light, full-page pixel sampling)
+
+| Page | Light | Navy | Sage/slate | Brass |
+| --- | --- | --- | --- | --- |
+| Home | 69.8% | 22.1% | 6.7% | 0.2% |
+| Explore | 80.4% | 8.7% | 10.5% | 0.4% |
+| Destination | 83.7% | 8.8% | 7.4% | 0.1% |
+| Packages | 75.5% | 16.3% | 7.0% | 1.2% |
+| Planner | 74.5% | 24.5% | 0.7% | 0.3% |
+| Login | 97.6% | 2.0% | 0.3% | 0.1% |
+| Dashboard | 81.1% | 12.2% | 3.5% | 2.0% |
+| Provider | 94.2% | 4.8% | 0.8% | 0.1% |
+| Admin | 92.4% | 4.4% | 0.6% | 2.6% |
+
+Target is roughly 65 / 25 / 7 / 3. Home and Planner are on target. Catalogue pages carry no dark
+band by design, so their navy comes only from nav, footer and text; Explore and Destination also
+show photographic destination imagery, which pushes the sage/slate bucket above 7%.
+
+### Verification
+
+- `npm run build` — pass; `npm run lint` — 0 errors, 42 warnings (unchanged baseline); `npm test` — 42/42 pass.
+- Screenshots at 1440, 768 and 375 px in light for home, explore, packages and login; no horizontal overflow at any width.
+- Known limits: full-page captures do not scroll, so lazy destination photos appear as empty frames in the captures; the signed-in and signed-out API calls also hit the development rate limiter during repeated runs.

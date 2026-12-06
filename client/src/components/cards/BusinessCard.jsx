@@ -1,18 +1,13 @@
-import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Star, MapPin, BadgeCheck, Phone } from 'lucide-react';
 import Scene from '../visuals/Scene';
 import { sceneForBusiness, imageForBusiness } from '../../utils/scenes';
 
-export default function BusinessCard({ business, index = 0, action = null }) {
+export default function BusinessCard({ business, action = null }) {
   const { t } = useTranslation();
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.4, delay: (index % 6) * 0.05 }}
+    <article
       className="card group overflow-hidden transition-shadow duration-300 hover:shadow-glass hover:shadow-navy-900/10 dark:hover:shadow-black/40"
     >
       <Scene scene={sceneForBusiness(business)} image={imageForBusiness(business)} className="h-44 w-full" />
@@ -34,6 +29,6 @@ export default function BusinessCard({ business, index = 0, action = null }) {
         </div>
         {action && <div className="mt-4 border-t border-black/5 pt-4 dark:border-white/10">{action}</div>}
       </div>
-    </motion.article>
+    </article>
   );
 }

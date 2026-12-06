@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Star, MapPin, Leaf, Bookmark, ArrowUpRight, BadgeCheck, CalendarDays, Accessibility, Sparkles } from 'lucide-react';
 import { formatINR } from '../../utils/constants';
@@ -11,17 +10,13 @@ function primaryCategory(destination) {
   return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : null;
 }
 
-export default function DestinationCard({ destination, onSave, saved, index = 0, size = 'md', reason = '' }) {
+export default function DestinationCard({ destination, onSave, saved, size = 'md', reason = '' }) {
   const { t } = useTranslation();
   const heightClass = size === 'lg' ? 'h-64 sm:h-80' : size === 'sm' ? 'h-36' : 'h-52';
   const category = primaryCategory(destination);
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.45, delay: (index % 6) * 0.06 }}
+    <article
       className="card group overflow-hidden transition-shadow duration-300 hover:shadow-glass hover:shadow-navy-900/10 dark:hover:shadow-black/40"
     >
       <div className="relative">
@@ -68,6 +63,6 @@ export default function DestinationCard({ destination, onSave, saved, index = 0,
           {destination.sustainability?.score && <span className="flex items-center gap-1 text-xs text-sage-700 dark:text-sage-300"><Leaf size={12} aria-hidden="true" /> {destination.sustainability.score}/100</span>}
         </div>
       </Link>
-    </motion.article>
+    </article>
   );
 }

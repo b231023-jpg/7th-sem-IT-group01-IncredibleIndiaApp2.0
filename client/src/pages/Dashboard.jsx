@@ -52,7 +52,7 @@ export default function Dashboard() {
         eyebrow={t('dashboard.eyebrow')}
         title={t('dashboard.welcome', { name: firstName })}
         subtitle={t('dashboard.subtitle')}
-        action={<Link to="/planner" className="btn-primary"><Sparkles size={16} /> {t('dashboard.planCta')}<ArrowRight size={15} className="rtl:rotate-180" /></Link>}
+        action={            <Link to="/planner" className="btn-accent"><Sparkles size={16} /> {t('dashboard.planCta')}<ArrowRight size={15} className="rtl:rotate-180" /></Link>}
       />
 
       <main className="py-2">
@@ -73,14 +73,14 @@ export default function Dashboard() {
             {trips && !upcomingTrip && (
               <div className="mt-5">
                 <p className="text-sm leading-6 text-porcelain/65">{t('dashboard.upcomingEmptyBody')}</p>
-                <Link to="/planner" className="btn-primary mt-5"><Sparkles size={15} /> {t('dashboard.planCta')}</Link>
+                <Link to="/planner" className="btn-accent mt-5"><Sparkles size={15} /> {t('dashboard.planCta')}</Link>
               </div>
             )}
             {upcomingTrip && (
               <div className="mt-5 border-t border-white/10 pt-5">
                 <h3 className="font-display text-xl font-semibold">{upcomingTrip.title}</h3>
                 <p className="mt-2 text-sm text-porcelain/65">{upcomingTrip.destinationName} · {t('dashboard.daysCount', { count: upcomingTrip.itinerary?.length || 0 })} · {formatINR(upcomingTrip.estimatedTotalCostINR)}</p>
-                <Link to={`/trip/${upcomingTrip._id}`} className="btn-secondary mt-5 !border-white/20 !bg-white/10 !text-white hover:!bg-white/15">{t('trips.view')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
+                <Link to={`/trip/${upcomingTrip._id}`} className="btn-on-dark mt-5">{t('trips.view')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
               </div>
             )}
           </section>

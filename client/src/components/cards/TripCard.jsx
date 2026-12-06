@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
 import { Calendar, Users, Wallet, MapPin, ArrowRight, Trash2, Share2 } from 'lucide-react';
 import { formatINR } from '../../utils/constants';
 
@@ -10,18 +9,11 @@ const STATUS_STYLES = {
   cancelled: 'bg-danger-50 text-danger-700 dark:bg-danger-500/10 dark:text-danger-300',
 };
 
-export default function TripCard({ trip, index = 0, onDelete, onShare }) {
+export default function TripCard({ trip, onDelete, onShare }) {
   const { t, i18n } = useTranslation();
-  const reducedMotion = useReducedMotion();
 
   return (
-    <motion.article
-      initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.35, delay: (index % 6) * 0.04 }}
-      className="card p-5 sm:p-6"
-    >
+    <article className="card p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <h2 className="font-display text-xl font-semibold">{trip.title}</h2>
         <span className={`shrink-0 rounded-control px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider ${STATUS_STYLES[trip.status] || 'bg-black/5 text-navy-800 dark:bg-white/10 dark:text-porcelain'}`}>
@@ -58,6 +50,6 @@ export default function TripCard({ trip, index = 0, onDelete, onShare }) {
           </button>
         )}
       </div>
-    </motion.article>
+    </article>
   );
 }

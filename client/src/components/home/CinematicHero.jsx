@@ -140,12 +140,12 @@ export default function CinematicHero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="hero-actions mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
-            <Link to="/planner" className="hero-primary btn-primary !px-7 !py-3.5 !text-base shadow-raise shadow-black/20">
+            <Link to="/planner" className="hero-primary btn-accent !px-7 !py-3.5 !text-base">
               <Sparkles size={16} aria-hidden="true" />
               {t('home.ctaPlan')}
               <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
             </Link>
-            <Link to="/explore" className="hero-secondary btn-ghost !px-7 !py-3.5 !text-base !text-white hover:!bg-white/10">
+            <Link to="/explore" className="hero-secondary btn-on-dark !px-7 !py-3.5 !text-base">
               {t('home.ctaExplore')}
             </Link>
           </motion.div>

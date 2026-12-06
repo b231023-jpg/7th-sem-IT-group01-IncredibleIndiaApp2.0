@@ -124,11 +124,12 @@ export default function Explore() {
 
   return (
     <div className="min-h-[70vh]">
-      <section className="bg-navy-950 py-14 text-white sm:py-20">
+      <section className="border-b border-mist bg-porcelain py-12 dark:border-white/10 dark:bg-navy-950 sm:py-16">
         <div className="page-shell">
-          <p className="eyebrow !text-brass-300">{t('catalogue.eyebrow')}</p>
+          <span className="block h-px w-14 bg-brass-600 dark:bg-brass-400" aria-hidden="true" />
+          <p className="eyebrow mt-5">{t('catalogue.eyebrow')}</p>
           <h1 className="display-title mt-3 max-w-3xl">{t('catalogue.exploreTitle')}</h1>
-          <p className="editorial-copy mt-5 !text-porcelain/70">{t('catalogue.exploreSubtitle')}</p>
+          <p className="editorial-copy mt-5">{t('catalogue.exploreSubtitle')}</p>
         </div>
       </section>
 

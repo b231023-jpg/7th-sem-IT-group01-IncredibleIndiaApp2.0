@@ -18,7 +18,7 @@ cannot be expressed as a CSS class, such as the Razorpay checkout theme or a Lea
 | `mist` | `#dce5e8` | Secondary backgrounds, quiet sections, default border |
 | `brass-500` (champagne) | `#b49a70` | Premium accent: fills, thin rules, icons, focus ring |
 | `brass-300` | `#cfb995` | Brass text/icons **on midnight only** |
-| `brass-700` | `#786749` | Brass small text **on light backgrounds** (4.97:1) |
+| `brass-700` | `#786749` | Brass **icons and star numerals only** on light (4.97:1); never small body/label text |
 | `sage-500` (forest) | `#526d66` | Nature, sustainability, supporting accents |
 | `slate-500` (slate blue) | `#758397` | Secondary accent — large text and icons only |
 | `danger-700`, `danger-50` | `#b91c1c`, `#fef2f2` | Errors, destructive actions |
@@ -66,10 +66,10 @@ the scale above).
 
 - **Palette classes keep the hyphen:** always `family-shade` (`bg-navy-950`, `text-brass-500`, `border-danger-200`). A missing hyphen (`bg-navy950`) is not a generated class and renders nothing.
 - **Inverted contexts are intentional:** navy text on a light surface in dark mode happens only as `dark:bg-porcelain dark:text-navy-950` (primary buttons) and `dark:bg-brass-500 dark:text-navy-900` (logo badge). They are correct and exempt from the contrast audit.
-- **Brass on porcelain never carries small text.** Brass is a fill (with navy text on it), a border,
-  an icon or a thin rule. Small brass text on light backgrounds uses `brass-700`; brass text on
-  midnight uses `brass-300`.
-- **Slate on porcelain is limited to large text and icons.** Small copy uses navy or brass-700.
+- **Brass on porcelain never carries text.** Brass is a fill (with navy text on it), a border, an
+  icon, a thin rule, a small badge or a star numeral. Eyebrow labels are navy, not brass. Brass text
+  is allowed only on midnight (`brass-300`).
+- **Slate on porcelain is limited to large text and icons.** Small copy uses navy or `navy-800/70`.
 - **Muted text floors:** `text-navy-800/70`, `text-navy-900/65`, `text-navy-950/65`,
   `text-porcelain/50`. Anything lower fails AA and must not be added.
 - **Dark mode is derived from midnight navy**, not neutral grey: page `navy-950`, raised surface
@@ -77,6 +77,41 @@ the scale above).
 - Dialogs are native `<dialog>` with a labelled title, focus trap and Escape handling; reduced motion
   is respected globally.
 - Every user-facing string lives in `client/src/i18n/locales/en.json`.
+
+## Theme default
+
+Light is the default on a first visit, whatever the operating system prefers. The boot script in
+`client/index.html` and `ThemeContext.getInitialTheme()` both resolve the saved
+`incredible-india-theme` value only: `light` unless the visitor explicitly saved `dark`. Dark mode
+remains available from the toggle and is built from midnight navy, never neutral grey.
+
+`vite.config.js` sets `skipWaiting`, `clientsClaim` and `cleanupOutdatedCaches` on the Workbox
+service worker so a deploy cannot serve a stale stylesheet.
+
+## Surface rhythm (light)
+
+- Page background: porcelain. Never navy on a light page.
+- Sections alternate porcelain, white and cool mist; cards are white or porcelain with a thin mist
+  border and `shadow-sm`.
+- Midnight navy is limited to the navigation bar (over the hero), the footer, the cinematic hero
+  overlay, one or two dark feature/CTA bands per page, and the dashboard/provider/admin sidebars.
+- Brass is sparing: one accent CTA per view, thin rules, icons, small badges, hover accents.
+- Sage belongs to nature, sustainability and hidden-gem accents; slate to secondary/muted UI.
+- No heavy gradients, no glassmorphism (`backdrop-blur` on surfaces), no oversized pills, no
+  entrance animation. Cards are visible on first paint — they do not wait for an intersection
+  observer.
+
+## Buttons
+
+| Class | Look | Use |
+| --- | --- | --- |
+| `.btn-primary` | navy fill, porcelain text (porcelain fill, navy text in dark) | the normal primary action |
+| `.btn-secondary` | navy outline, transparent | the second action on a light surface |
+| `.btn-accent` | brass fill, navy text | the single brass CTA per view (hero, dashboard) |
+| `.btn-on-dark` | porcelain outline on navy/photo | any secondary action on a dark band |
+| `.btn-ghost` | text only | quiet inline actions |
+
+Navy fills never sit on navy bands; use `.btn-accent` or `.btn-on-dark` there.
 
 ## Contrast notes (WCAG AA)
 

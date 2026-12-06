@@ -24,6 +24,11 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // A new deploy takes control immediately instead of waiting for every
+        // tab to close, so a stale stylesheet can never win after a change.
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
         // App shell (JS/CSS/HTML) is precached, so the app itself loads offline
         // once visited. Data and photos are cached at runtime as the visitor
         // browses, so previously-seen destinations, hotels and plans stay

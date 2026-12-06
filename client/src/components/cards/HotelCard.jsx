@@ -1,20 +1,15 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Star, Leaf, MapPin, ArrowUpRight } from 'lucide-react';
 import { formatINR } from '../../utils/constants';
 import Scene from '../visuals/Scene';
 import { sceneForHotel, imageForHotel } from '../../utils/scenes';
 
-export default function HotelCard({ hotel, index = 0 }) {
+export default function HotelCard({ hotel }) {
   const { t } = useTranslation();
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.4, delay: (index % 6) * 0.05 }}
+    <article
       className="card group overflow-hidden transition-shadow duration-300 hover:shadow-glass hover:shadow-navy-900/10 dark:hover:shadow-black/40"
     >
       <Link to={`/hotels/${hotel._id}`} className="block">
@@ -37,6 +32,6 @@ export default function HotelCard({ hotel, index = 0 }) {
           </div>
         </div>
       </Link>
-    </motion.article>
+    </article>
   );
 }

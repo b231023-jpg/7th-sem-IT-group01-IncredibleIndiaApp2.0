@@ -149,11 +149,12 @@ export default function Planner() {
 
   return (
     <div>
-      <section className="bg-navy-950 py-12 text-white sm:py-16">
+      <section className="border-b border-mist bg-porcelain py-12 dark:border-white/10 dark:bg-navy-950 sm:py-16">
         <div className="page-shell">
-          <p className="eyebrow !text-brass-300">{t('planner.eyebrow')}</p>
+          <span className="block h-px w-14 bg-brass-600 dark:bg-brass-400" aria-hidden="true" />
+          <p className="eyebrow mt-5">{t('planner.eyebrow')}</p>
           <h1 className="display-title mt-3 max-w-3xl">{t('planner.heading')}</h1>
-          <p className="editorial-copy mt-4 max-w-2xl !text-porcelain/70">{t('planner.subtitle')}</p>
+          <p className="editorial-copy mt-4 max-w-2xl">{t('planner.subtitle')}</p>
         </div>
       </section>
 

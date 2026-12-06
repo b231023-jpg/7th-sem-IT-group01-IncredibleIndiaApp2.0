@@ -1,22 +1,17 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { CalendarDays, MapPin, Users } from 'lucide-react';
 import { formatINR } from '../../utils/constants';
 import Scene from '../visuals/Scene';
 import { sceneForDestination, imageForDestination } from '../../utils/scenes';
 
-export default function PackageCard({ pkg, index = 0 }) {
+export default function PackageCard({ pkg }) {
   const { t } = useTranslation();
   const firstDestination = pkg.destinations?.[0];
   const image = pkg.images?.[0] || (firstDestination ? imageForDestination(firstDestination) : null);
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.4, delay: (index % 6) * 0.05 }}
+    <article
       className="card group overflow-hidden"
     >
       <Link to={`/packages/${pkg.slug}`} aria-label={pkg.title}>
@@ -51,6 +46,6 @@ export default function PackageCard({ pkg, index = 0 }) {
           </span>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

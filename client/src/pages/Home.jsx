@@ -246,10 +246,6 @@ function ItineraryPreview() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.5 }}
       className="card overflow-hidden p-0"
     >
       <div className="flex items-center justify-between border-b border-black/5 px-5 py-3 dark:border-white/10">
@@ -280,10 +276,8 @@ function ItineraryPreview() {
       <AnimatePresence mode="wait">
         <motion.div
           key={activeDay}
-          initial={{ opacity: 0, x: 8 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -8 }}
-          transition={{ duration: 0.2 }}
           className="space-y-3 px-5 py-4"
         >
           <div className="flex items-start gap-2.5 text-sm">
@@ -384,10 +378,8 @@ export default function Home() {
             <AnimatePresence>
               {searchFocused && (
                 <motion.div
-                  initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.18 }}
                   className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-card border border-black/10 bg-white p-2 shadow-glass dark:border-white/15 dark:bg-navy-900"
                 >
                   <p className="px-3 py-1.5 text-xs font-medium uppercase tracking-wide text-navy-950/65 dark:text-porcelain/50">
@@ -454,15 +446,11 @@ export default function Home() {
           </p>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {MOODS.map((m, i) => (
+          {MOODS.map((m) => (
             <motion.button
               key={m.tag}
               type="button"
               onClick={() => navigate(`/explore?tag=${m.tag}`)}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.35, delay: i * 0.05 }}
               whileHover={{ y: -3, scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="card flex flex-col items-center gap-2 px-3 py-6 text-center transition-shadow hover:shadow-raise"
@@ -600,7 +588,7 @@ export default function Home() {
       </section>
 
       {/* ============ TRAVEL WITH CONFIDENCE ============ */}
-      <section id="safely" className="bg-white py-16 dark:bg-white/[0.02]">
+      <section id="safely" className="border-y border-mist bg-mist/50 py-16 dark:border-white/10 dark:bg-white/[0.02]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 max-w-2xl">
             <span className="chip">
@@ -614,13 +602,9 @@ export default function Home() {
             </p>
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CONFIDENCE_CARDS.map((c, i) => (
+            {CONFIDENCE_CARDS.map((c) => (
               <motion.div
                 key={c.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: i * 0.06 }}
                 className="card flex flex-col p-5"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-navy-800 text-brass-400 dark:bg-white/10 dark:text-brass-300">
@@ -701,7 +685,6 @@ export default function Home() {
                     <motion.div
                       initial={{ width: 0 }}
                       whileInView={{ width: `${val}%` }}
-                      viewport={{ once: true }}
                       transition={{ duration: 0.8, ease: 'easeOut' }}
                       className="h-full rounded-full bg-sage-500"
                     />
@@ -759,13 +742,9 @@ export default function Home() {
             Illustrative traveler stories from the Incredible India beta.
           </p>
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
-            {TESTIMONIALS.map((t2, i) => (
+            {TESTIMONIALS.map((t2) => (
               <motion.div
                 key={t2.name}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
                 className="rounded-card border border-white/10 bg-white/5 p-6"
               >
                 <Quote size={20} className="text-brass-400" />
@@ -789,10 +768,10 @@ export default function Home() {
           <h2 className="font-display text-3xl font-semibold sm:text-4xl">Your next trip is one plan away</h2>
           <p className="mt-3 text-white/70">Free to plan. No generic checklists. Built for real Indian travel.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/planner" className="btn-primary">
+            <Link to="/planner" className="btn-accent">
               Plan my trip <ArrowRight size={16} />
             </Link>
-            <Link to="/register" className="btn-secondary !bg-white/10 hover:!bg-white/20">
+            <Link to="/register" className="btn-on-dark">
               Create free account
             </Link>
           </div>
@@ -819,10 +798,6 @@ function BudgetPreviewCard() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.5 }}
       className="card p-6"
     >
       <div className="flex items-center justify-between">
@@ -840,7 +815,6 @@ function BudgetPreviewCard() {
               <motion.div
                 initial={{ width: 0 }}
                 whileInView={{ width: `${pct}%` }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.8, ease: 'easeOut' }}
                 className={`h-full rounded-full ${barColor[color]}`}
               />
@@ -855,10 +829,6 @@ function BudgetPreviewCard() {
 function PlannerStep({ icon: Icon, step, title, text }) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: 16 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.4 }}
       className="flex items-start gap-4 rounded-card border border-black/5 bg-white/60 p-4 dark:border-white/10 dark:bg-white/5"
     >
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy-800 text-brass-400 dark:bg-white/10 dark:text-brass-300">

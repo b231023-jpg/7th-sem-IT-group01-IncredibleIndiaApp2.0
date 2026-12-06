@@ -1,12 +1,18 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 
 const ThemeContext = createContext(null);
+const STORAGE_KEY = 'incredible-india-theme';
 
+/**
+ * Light is the default on the first visit, regardless of the OS colour
+ * scheme. Only an explicit saved choice switches the site to dark, so the
+ * visitor always sees the agreed porcelain first impression unless they ask
+ * for dark mode.
+ */
 function getInitialTheme() {
-  const stored = localStorage.getItem('incredible-india-theme');
+  const stored = localStorage.getItem(STORAGE_KEY);
   if (stored === 'light' || stored === 'dark') return stored;
-  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  return systemPrefersDark ? 'dark' : 'light';
+  return 'light';
 }
 
 export function ThemeProvider({ children }) {
@@ -15,7 +21,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
-    localStorage.setItem('incredible-india-theme', theme);
+    localStorage.setItem(STORAGE_KEY, theme);
   }, [theme]);
 
   const toggleTheme = useCallback(() => {

@@ -5,20 +5,21 @@ import { Compass, MapPin } from 'lucide-react';
 export default function Footer() {
   const { t } = useTranslation();
   return (
-    <footer className="mt-24 border-t border-black/10 dark:border-white/10">
+    <footer className="mt-24 bg-navy-950 text-porcelain">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
           <div className="col-span-2">
-            <Link to="/" className="flex items-center gap-2 font-display text-lg font-semibold">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-800 text-brass-400 dark:bg-brass-500 dark:text-navy-900">
+            <Link to="/" className="flex items-center gap-2 font-display text-lg font-semibold text-porcelain">
+              <span className="flex h-8 w-8 items-center justify-center rounded-control bg-brass-500 text-navy-950">
                 <Compass size={16} />
               </span>
-              Incredible <span className="text-brass-700">India</span>
+              Incredible <span className="text-brass-300">India</span>
             </Link>
-            <p className="mt-3 max-w-sm text-sm text-navy-900/65 dark:text-porcelain/60">
+            <p className="mt-3 max-w-sm text-sm leading-6 text-porcelain/65">
               Discover better. Travel smarter. Support local. An AI-powered tourism ecosystem built for India's
               hidden destinations and local communities.
             </p>
+            <span className="mt-5 block h-px w-16 bg-brass-500/70" aria-hidden="true" />
           </div>
           <FooterColumn
             title="Explore"
@@ -40,11 +41,11 @@ export default function Footer() {
             ]}
           />
         </div>
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-black/10 pt-6 text-sm text-navy-900/65 dark:border-white/10 dark:text-porcelain/50 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-sm text-porcelain/60 sm:flex-row sm:items-center">
           <p>&copy; {new Date().getFullYear()} Incredible India.</p>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5">
-              <MapPin size={14} /> Jaipur, Rajasthan
+              <MapPin size={14} className="text-brass-300" /> Jaipur, Rajasthan
             </span>
           </div>
         </div>
@@ -56,11 +57,11 @@ export default function Footer() {
 function FooterColumn({ title, links }) {
   return (
     <div>
-      <h4 className="text-sm font-semibold text-navy-900 dark:text-white">{title}</h4>
+      <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-brass-300">{title}</h4>
       <ul className="mt-3 space-y-2">
         {links.map((link) => (
           <li key={link.to}>
-            <Link to={link.to} className="text-sm text-navy-900/65 hover:text-brass-700 dark:text-porcelain/60 dark:hover:text-brass-300">
+            <Link to={link.to} className="text-sm text-porcelain/70 transition-colors hover:text-porcelain">
               {link.label}
             </Link>
           </li>
