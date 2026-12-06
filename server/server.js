@@ -22,8 +22,7 @@ const liveTravelRoutes = require('./routes/liveTravelRoutes');
 const impactRoutes = require('./routes/impactRoutes');
 const evaluationRoutes = require('./routes/evaluationRoutes');
 const feedbackRoutes = require('./routes/feedbackRoutes');
-
-connectDB();
+const eventRoutes = require('./routes/eventRoutes');
 
 const app = express();
 app.disable('x-powered-by');
@@ -71,14 +70,23 @@ app.use('/api/live', liveTravelRoutes);
 app.use('/api/impact', impactRoutes);
 app.use('/api/ai/evaluation', evaluationRoutes);
 app.use('/api/feedback', feedbackRoutes);
+app.use('/api/events', eventRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`\n🚀 Incredible India server running on http://localhost:${PORT}`);
-  console.log(`   Health check: http://localhost:${PORT}/api/health\n`);
-});
+
+async function start() {
+  await connectDB();
+  app.listen(PORT, () => {
+    console.log(`\n🚀 Incredible India server running on http://localhost:${PORT}`);
+    console.log(`   Health check: http://localhost:${PORT}/api/health\n`);
+  });
+}
+
+if (require.main === module) {
+  start();
+}
 
 module.exports = app;

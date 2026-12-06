@@ -4,6 +4,7 @@ import { Compass, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import DestinationCard from '../components/cards/DestinationCard';
+import IndiaStateMap from '../components/IndiaStateMap';
 import { SkeletonGrid } from '../components/common/Skeleton';
 import EmptyState from '../components/common/EmptyState';
 import ErrorState from '../components/common/ErrorState';
@@ -132,6 +133,14 @@ export default function Explore() {
       </section>
 
       <main className="page-shell -mt-7 pb-20 sm:-mt-9">
+        <div className="relative z-10 mb-6">
+          <IndiaStateMap
+            availableStates={meta.states}
+            selectedState={state}
+            onSelect={(value) => updateParam('state', value)}
+            loading={!meta.states.length && !metaError}
+          />
+        </div>
         <section className="card relative z-10 p-4 sm:p-6" aria-label={t('catalogue.filters')}>
           <form role="search" className="flex flex-col gap-3 sm:flex-row" onSubmit={(event) => event.preventDefault()}>
             <div className="relative flex-1">

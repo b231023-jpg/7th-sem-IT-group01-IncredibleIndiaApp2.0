@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Compass, MapPin } from 'lucide-react';
 
 export default function Footer() {
+  const { t } = useTranslation();
   return (
     <footer className="mt-24 border-t border-black/10 dark:border-white/10">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -24,6 +26,7 @@ export default function Footer() {
               { to: '/explore', label: 'Destinations' },
               { to: '/hotels', label: 'Hotels' },
               { to: '/experiences', label: 'Experiences' },
+              { to: '/events', label: t('nav.events') },
               { to: '/sustainability', label: 'Sustainable Tourism' },
             ]}
           />

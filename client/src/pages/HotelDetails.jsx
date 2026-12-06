@@ -8,6 +8,7 @@ import useAuthStore from '../store/authStore';
 import { formatINR } from '../utils/constants';
 import { SkeletonLine } from '../components/common/Skeleton';
 import ErrorState from '../components/common/ErrorState';
+import ReadAloud from '../components/common/ReadAloud';
 import BookingButton from '../components/common/BookingButton';
 import DetailHero from '../components/common/DetailHero';
 import PhotoGallery from '../components/common/PhotoGallery';
@@ -15,7 +16,7 @@ import ReviewsSection from '../components/ReviewsSection';
 import { sceneForHotel, imageForHotel } from '../utils/scenes';
 
 export default function HotelDetails() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id } = useParams();
   const [hotel, setHotel] = useState(null);
   const [error, setError] = useState(false);
@@ -65,6 +66,15 @@ export default function HotelDetails() {
   const heroImage = actualImages[0] || fallbackImage;
   const badges = [hotel.isEcoFriendly && t('details.ecoFriendly'), hotel.isLocalBusiness && t('details.localBusiness')].filter(Boolean);
   const plannerDestination = hotel.destination?._id || hotel.destination;
+  const activeLanguage = i18n.resolvedLanguage || 'en';
+  const hasLocalizedSummary = Boolean(i18n.getResource(activeLanguage, 'translation', 'speech.hotelSummary'));
+  const speechText = activeLanguage === 'en' || !hasLocalizedSummary
+    ? `${hotel.name}. ${hotel.description || t('details.noDescription')}`
+    : t('speech.hotelSummary', {
+        name: hotel.name,
+        location: hotel.destinationName,
+        price: formatINR(hotel.pricePerNightINR),
+      });
 
   return (
     <div>
@@ -96,6 +106,7 @@ export default function HotelDetails() {
             <section className="mt-8" aria-labelledby="hotel-about">
               <p className="eyebrow">{t('details.aboutStay')}</p>
               <p className="editorial-copy mt-4 !max-w-none whitespace-pre-line">{hotel.description || t('details.noDescription')}</p>
+              <ReadAloud text={speechText} language={hasLocalizedSummary ? activeLanguage : 'en'} className="mt-3" />
             </section>
 
             {hotel.amenities?.length > 0 && (

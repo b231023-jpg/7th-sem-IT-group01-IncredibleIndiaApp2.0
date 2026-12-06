@@ -55,6 +55,7 @@ export default function Navbar() {
     { to: '/explore', label: t('nav.explore') },
     { to: '/planner', label: t('nav.planner') },
     { to: '/experiences', label: t('nav.experiences') },
+    { to: '/events', label: t('nav.events') },
     { to: '/hotels', label: t('nav.hotels') },
     { to: '/about', label: t('nav.about') },
   ];

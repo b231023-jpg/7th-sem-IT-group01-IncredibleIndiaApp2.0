@@ -20,6 +20,7 @@ const Planner = lazy(() => import('./pages/Planner'));
 const Hotels = lazy(() => import('./pages/Hotels'));
 const HotelDetails = lazy(() => import('./pages/HotelDetails'));
 const Experiences = lazy(() => import('./pages/Experiences'));
+const FestivalCalendar = lazy(() => import('./pages/FestivalCalendar'));
 const ExperienceDetails = lazy(() => import('./pages/ExperienceDetails'));
 const Guides = lazy(() => import('./pages/Guides'));
 const Businesses = lazy(() => import('./pages/Businesses'));
@@ -78,6 +79,7 @@ export default function App() {
           <Route path="/hotels" element={<Hotels />} />
           <Route path="/hotels/:id" element={<HotelDetails />} />
           <Route path="/experiences" element={<Experiences />} />
+          <Route path="/events" element={<FestivalCalendar />} />
           <Route path="/experience/:id" element={<ExperienceDetails />} />
           <Route path="/guides" element={<Guides />} />
           <Route path="/businesses" element={<Businesses />} />

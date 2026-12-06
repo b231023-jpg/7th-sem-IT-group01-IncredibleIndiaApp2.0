@@ -8,6 +8,7 @@ import useAuthStore from '../store/authStore';
 import { formatINR } from '../utils/constants';
 import { SkeletonLine } from '../components/common/Skeleton';
 import ErrorState from '../components/common/ErrorState';
+import ReadAloud from '../components/common/ReadAloud';
 import BookingButton from '../components/common/BookingButton';
 import DetailHero from '../components/common/DetailHero';
 import PhotoGallery from '../components/common/PhotoGallery';
@@ -15,7 +16,7 @@ import ReviewsSection from '../components/ReviewsSection';
 import { sceneForExperience, imageForExperience } from '../utils/scenes';
 
 export default function ExperienceDetails() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id } = useParams();
   const [experience, setExperience] = useState(null);
   const [error, setError] = useState(false);
@@ -65,6 +66,17 @@ export default function ExperienceDetails() {
   const heroImage = actualImages[0] || fallbackImage;
   const badges = [experience.category?.replace('-', ' '), experience.hostIsLocal && t('details.localHost')].filter(Boolean);
   const plannerDestination = experience.destination?._id || experience.destination;
+  const activeLanguage = i18n.resolvedLanguage || 'en';
+  const hasLocalizedSummary = Boolean(i18n.getResource(activeLanguage, 'translation', 'speech.experienceSummary'));
+  const speechText = activeLanguage === 'en' || !hasLocalizedSummary
+    ? `${experience.title}. ${experience.description}`
+    : t('speech.experienceSummary', {
+        name: experience.title,
+        duration: experience.durationHours,
+        location: experience.destinationName,
+        host: experience.host,
+        price: formatINR(experience.priceINR),
+      });
 
   return (
     <div>
@@ -96,6 +108,7 @@ export default function ExperienceDetails() {
             <section className="mt-8" aria-labelledby="experience-about">
               <p className="eyebrow">{t('details.aboutExperience')}</p>
               <p className="editorial-copy mt-4 !max-w-none whitespace-pre-line">{experience.description}</p>
+              <ReadAloud text={speechText} language={hasLocalizedSummary ? activeLanguage : 'en'} className="mt-3" />
             </section>
 
             <section className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label={t('details.experienceDetails')}>

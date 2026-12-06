@@ -8,6 +8,7 @@ import useAuthStore from '../store/authStore';
 import { formatINR } from '../utils/constants';
 import { SkeletonLine } from '../components/common/Skeleton';
 import ErrorState from '../components/common/ErrorState';
+import ReadAloud from '../components/common/ReadAloud';
 import DetailHero from '../components/common/DetailHero';
 import PhotoGallery from '../components/common/PhotoGallery';
 import HotelCard from '../components/cards/HotelCard';
@@ -17,7 +18,7 @@ import ReviewsSection from '../components/ReviewsSection';
 import { sceneForDestination, imageForDestination } from '../utils/scenes';
 
 export default function DestinationDetails() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id } = useParams();
   const [destination, setDestination] = useState(null);
   const [hiddenGemAlternative, setHiddenGemAlternative] = useState(null);
@@ -96,6 +97,17 @@ export default function DestinationDetails() {
   }
 
   const heroImage = destination.heroImage || imageForDestination(destination);
+  const activeLanguage = i18n.resolvedLanguage || 'en';
+  const hasLocalizedSummary = Boolean(i18n.getResource(activeLanguage, 'translation', 'speech.destinationSummary'));
+  const speechText = activeLanguage === 'en' || !hasLocalizedSummary
+    ? `${destination.name}. ${destination.description}`
+    : t('speech.destinationSummary', {
+        name: destination.name,
+        state: destination.state,
+        budget: t(`common.${destination.budgetLevel}`),
+        seasons: destination.bestSeason?.map((season) => t(`details.${season}`)).join(', ') || t('catalogue.anySeason'),
+        cost: formatINR(destination.avgCostPerDayINR),
+      });
   const galleryImages = [heroImage, ...(destination.images || []), ...(destination.attractions || []).map((attraction) => attraction.image)].filter(Boolean);
   const badges = [
     destination.isHiddenGem && t('common.hiddenGem'),
@@ -135,6 +147,7 @@ export default function DestinationDetails() {
             <section className="mt-9" aria-labelledby="destination-about">
               <p className="eyebrow">{t('details.aboutDestination')}</p>
               <p className="editorial-copy mt-4 !max-w-none whitespace-pre-line">{destination.description}</p>
+              <ReadAloud text={speechText} language={hasLocalizedSummary ? activeLanguage : 'en'} className="mt-3" />
               {(destination.tags?.length > 0 || destination.interests?.length > 0) && (
                 <div className="mt-5 flex flex-wrap gap-2">
                   {[...new Set([...(destination.tags || []), ...(destination.interests || [])])].map((tag) => <span key={tag} className="chip capitalize">{tag}</span>)}
