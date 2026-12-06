@@ -29,14 +29,41 @@ console error or horizontal overflow at any of the three widths.
 | 2 | Accessibility: font size, contrast, keyboard, focus, labels, dialogs | **PARTIAL** | Global `:focus-visible` ring in `index.css`; gallery `<dialog>` opens, traps focus, closes with Escape and returns focus (browser-verified). Home scan found 0 images without `alt`, 0 unlabeled buttons and 0 unlabeled inputs. **Missing:** font-size control and high-contrast mode (no DOM controls found). Full keyboard traversal audit still outstanding. |
 | 3 | Mobile destination-detail hero fix | **DONE** | `DetailHero.jsx` uses `min-h-[22rem] sm:min-h-[30rem] lg:min-h-[34rem]` with `pt-24`; browser screenshots at 375 and 768 show the title, badges, rating and gallery button fully visible with no overflow or navbar collision. |
 | 4 | Redesign status of provider, admin, auth, about, contact, business, hotel, experience, guides, dashboard | **DONE** | Real screenshots at 375/768/1440 for `/provider`, `/provider/new`, `/provider/inquiries`, `/provider/analytics`, `/admin`, `/admin/users`, `/admin/businesses`, `/login`, `/register`, `/about`, `/contact`, `/businesses`, `/hotels/:id`, `/experience/:id`, `/guides`, `/dashboard`. All use the shared navy/porcelain/brass tokens, Cormorant/Manrope type, cards, responsive grids and empty states. |
-| 5 | External booking links with “you are leaving YatraMitra” notice | **MISSING** | Only Google Maps (`LiveTravelPanel`) and WhatsApp inquiry links exist. Browser scan of a destination page found one `target="_blank"` Maps link, no hotel/tour/train/flight partner links and no leaving notice. |
-| 6 | Destination Leaflet map and photo gallery with lightbox | **PARTIAL** | Gallery is complete and verified: `PhotoGallery.jsx` opens a native dialog, arrow-key navigation works, focus returns on close. Leaflet is not installed and `.leaflet-container` is absent from the destination page. |
+| 5 | External booking links with “you are leaving YatraMitra” notice | **DONE** | **Finished in Phase A:** `utils/externalBookingLinks.js` (IRCTC, MakeMyTrip flights and holidays, Booking.com) rendered by `ExternalBookingLinks.jsx` with a visible leaving notice and `rel="noopener noreferrer"`. Browser-verified: 4 links + notice on a destination page. |
+| 6 | Destination Leaflet map and photo gallery with lightbox | **DONE** | Gallery: `PhotoGallery.jsx` opens a native dialog, arrow-key navigation works, focus returns on close. **Phase A:** `leaflet` added, `DestinationMap.jsx` renders OpenStreetMap tiles with a CSS marker; `.leaflet-container` now present on destination pages (browser-verified). |
 | 7 | Explore filters: state + category + season together | **DONE** | `Explore.jsx` keeps all filters in URL params. Browser test selected `state=Rajasthan`, `category=History`, `season=winter`; URL became `/explore?state=Rajasthan&category=History&season=winter` and 2 matching destination cards rendered. |
-| 8 | Wishlist/saved-item bonus and “Why we suggest this” reasons | **PARTIAL** | `recommendationService.js` already generates real interest/budget/season/hidden-gem reasons, and `/api/ai/recommend` returns them. **Missing:** saved items are not read by the recommender, and `Dashboard.jsx` discards `reasons`, so no reason line is shown. |
+| 8 | Wishlist/saved-item bonus and “Why we suggest this” reasons | **DONE** | `recommendationService.js` generates real interest/budget/season/hidden-gem reasons and now adds a saved-item reason; `/api/ai/recommend` returns them. **Phase A:** `Dashboard.jsx` passes the first reason to `DestinationCard`, which renders “Why we suggest this: …”. Browser-verified. |
 | 9 | Image/video optimisation, lazy loading, code-splitting, PWA/offline | **PARTIAL** | `App.jsx` lazy-loads every route; `vite.config.js` splits vendor chunks and configures `vite-plugin-pwa` with app-shell precache plus API/photo runtime caching. `Scene.jsx`, `PhotoGallery.jsx` and attraction images lazy-load; hero poster is eager with `fetchPriority="high"`. **Missing:** no responsive `srcset`/intrinsic dimensions for all photos, no image compression pipeline, and offline support is limited to previously visited data. |
 | 10 | Hero fallback and poster on slow/mobile connections | **DONE** | `CinematicHero.jsx` uses a mobile/desktop WebP poster, `preload="metadata"`, mobile MP4 vs desktop WebM, a desktop MP4 fallback source, `onError` → poster-only state, reduced-motion opt-in and an explicit “video unavailable” status. |
 
 ---
+
+## Phase A — packages, bookings, guide requests, admin feedback (finished 2026-12-06)
+
+| Requirement | Status | Evidence |
+| --- | --- | --- |
+| Packages list with destination, price band, duration and sort | ✅ | `GET /api/packages`, `Packages.jsx` (URL-synced filters, active-filter chips, empty/error/skeleton). Browser: 8 sample cards at 375/1440 with no overflow. |
+| Package detail with real itinerary | ✅ | `/packages/:slug`, `PackageDetails.jsx`, `PackageCard.jsx`; sample packages are labelled “Sample”. |
+| Package booking with server-computed amount | ✅ | `Booking` model, `bookingController`; POST body prices/status are ignored. Browser + test: 2 travellers × ₹18,000 = ₹36,000, status `pending`. |
+| Pending payment with no keys, “payment not configured” | ✅ | `isPaymentConfigured()` → `payment.status = not_configured`; UI says exactly which env vars to add. Browser: Pay now click shows the message and the booking stays pending (the 501 is the expected not-configured response). |
+| Booking confirmed only after server-verified signature | ✅ | `verifyBookingPayment` checks HMAC and matching order id; invalid signature leaves the booking pending (`bookings.test.js`, browser). |
+| Guide request (request-only, ₹0 fee) | ✅ | `requested → accepted → declined/completed`, provider-owned transitions; browser: request created, provider accepted, then completed. |
+| Provider accept/decline + availability calendar | ✅ | `ProviderBookings.jsx`, `availabilityController`; accepting marks that date unavailable (verified via API + UI). Calendar: 20–21 real days rendered. |
+| My Bookings page | ✅ | `MyBookings.jsx`, `GET /api/bookings/mine`; browser shows the pending booking, cancel flow and payment state. |
+| Admin feedback inbox | ✅ | `AdminFeedback.jsx`, `GET /api/admin/feedback`; browser: inbox lists the submitted feedback, search/status filters, pagination, mark resolved. |
+| Destination Leaflet map (no paid key) | ✅ | `DestinationMap.jsx` (Leaflet + OpenStreetMap tiles, CSS divIcon). Browser: `.leaflet-container` renders on `/destination/amritsar`. |
+| External booking links + “you are leaving” notice | ✅ | `externalBookingLinks.js` (IRCTC, MakeMyTrip flights/holidays, Booking.com), `ExternalBookingLinks.jsx` with the notice and `rel="noopener noreferrer"`. Browser: 4 links + notice. |
+| Saved-item bonus in recommendations | ✅ | `recommendationService` reads the traveller's saved destinations; browser: dashboard shows a “Why we suggest this” reason. |
+| Review sentiment (keyword-based) | ✅ | `sentimentService`, review create/update recalculates it; browser: “Positive” badge with the keyword-based explanation in its title/aria-label. |
+| Admin sentiment filter / review moderation screen | ⛔ | Still missing (Phase B). The badge itself is done. |
+
+Verification for this phase: server `npm test` **24/24**, client `npm run lint` **0 errors** (33 pre-existing
+React-compiler warnings), `npm run build` **passes**, and a Playwright script drove real Chromium at
+**375×812, 768×1024 and 1440×900**. 32 automated checks covered the flows above; the one shown as failed
+(“sentiment badge”) was an assertion bug in that script — the badge text is “Positive” and the
+keyword-based wording lives in its `title`/`aria-label`, which a DOM probe confirmed. The only console
+error was the expected 501 from the not-configured payment click. Verification records it created were
+deleted afterwards.
 
 ## 0. Completed foundation (do not redo)
 
@@ -108,14 +135,14 @@ console error or horizontal overflow at any of the three widths.
 | Traveller stories + photo uploads | ⛔ | No model, upload endpoint, storage, or UI |
 | Image validation/size limits/secure storage | ⛔ | No upload pipeline |
 | Admin moderation before publication | ⛔ | No story moderation |
-| Real local-guide booking workflow | ⛔ | No `Booking` model/APIs/status/history |
-| Availability calendars | ⛔ | Not implemented |
-| Secure payment verification | 🟡 | Razorpay signature verification exists; no booking record is created or confirmed |
+| Real local-guide booking workflow | ✅ | **Phase A:** `Booking` model with `statusHistory`, request-only workflow `requested → accepted/declined → completed/cancelled`, provider-owned transitions, traveller cancel. |
+| Availability calendars | ✅ | **Phase A:** `GuideAvailability` (unique per guide+date), public `GET /api/businesses/:id/availability`, owner-only `PUT`, accept reserves the date. |
+| Secure payment verification | ✅ | **Phase A:** payments are tied to a booking; order amount comes from the booking, the signature is verified before `pending → confirmed`, a failed signature leaves it pending. |
 | No fake booking confirmation | ✅ | UI does not claim a confirmed booking; falls back to WhatsApp inquiry |
-| Tour packages + management | ⛔ | No package model/routes/pages |
-| My Bookings page | ⛔ | No bookings to list |
-| Genuine external hotel/tour links | 🟡 | Google Maps + WhatsApp links only; no hotel/tour booking partners |
-| Clear “leaving Incredible India” notice | ⛔ | Not implemented for external links |
+| Tour packages + management | 🟡 | **Phase A:** `Package` model, `GET /api/packages` (filters/sort/pagination), `GET /api/packages/:idOrSlug`, `Packages.jsx`, `PackageDetails.jsx`, 8 clearly-labelled sample packages. Admin package management is still missing (Phase B). |
+| My Bookings page | ✅ | **Phase A:** `/my-bookings` lists package bookings and guide requests with status, amount and payment/cancel actions. |
+| Genuine external hotel/tour links | ✅ | **Phase A:** IRCTC, MakeMyTrip flights/holidays and Booking.com kept in one auditable constants file. |
+| Clear “leaving Incredible India” notice | ✅ | **Phase A:** the notice is shown above the external links; every link opens in a new tab with `rel="noopener noreferrer"`. |
 | Weather forecast + charts | 🟡 | Open-Meteo current + 3-day data; no charts, daily data unused |
 | Monthly crowd indicators | ⛔ | `popularity` is static catalogue data, not a crowd calendar |
 | Graceful API failure | ✅ | Live panel falls back to seasonal guidance |
@@ -149,13 +176,13 @@ Privacy model:
 | --- | --- | --- |
 | Preserve recommendation logic | ✅ | `recommendationService.js` deterministic scoring |
 | Interest/budget/season/sustainability scoring | ✅ | Implemented and reasoned |
-| Wishlist/saved-item bonus | ⛔ | Saved items are not read by the recommender |
+| Wishlist/saved-item bonus | ✅ | **Phase A:** saved destinations are read by the recommender and produce their own reason. |
 | Genuine recommendation explanations | ✅ | Reasons generated from actual matched fields |
 | Interactive destination map | 🟡 | OSM nearby places list + external Maps link; no embedded destination map |
 | Destination photo gallery + lightbox | ✅ | `PhotoGallery.jsx` with keyboard navigation |
 | Real coordinates/photos correctly associated | 🟡 | Coordinates used for live data; association not fully audited |
 | Explore filters by state/category/season | ✅ | Plus search, hidden gems, trending |
-| Keyword sentiment classification | ⛔ | No sentiment field or admin filter |
+| Keyword sentiment classification | 🟡 | **Phase A:** `sentimentService` stores `sentiment`/`sentimentMethod` and the UI shows a badge. Missing: the admin sentiment filter (Phase B). |
 | Star ratings + reviews | ✅ | Real review CRUD, rating recalculation |
 | Review moderation UI | ⛔ | Admin can delete via API, but no admin review screen |
 
@@ -170,7 +197,7 @@ Privacy model:
 | User management | 🟡 | List only; no role/status actions |
 | Business/provider management | 🟡 | List + approve/suspend only |
 | Review moderation | ⛔ | No admin UI |
-| Feedback inbox | 🟡 | APIs exist; no admin page |
+| Feedback inbox | ✅ | **Phase A:** `/admin/feedback` inbox with status tabs, search, pagination and resolve actions. |
 | Booking management | ⛔ | No bookings |
 | Story moderation | ⛔ | No stories |
 | Charts/statistics | 🟡 | Real counts + user growth + top destinations; no fabricated metrics |
@@ -235,7 +262,7 @@ Privacy model:
 | Requirement | Status | Notes |
 | --- | --- | --- |
 | OpenAPI/Swagger docs + UI | ⛔ | No spec or Swagger UI |
-| Backend tests | 🟡 | **New:** 10 integration tests for sharing/QR/privacy/mass assignment |
+| Backend tests | 🟡 | **Now 24:** 10 sharing/QR/privacy tests plus 14 for packages, bookings, payments, guide requests, availability, feedback validation and review sentiment |
 | Frontend tests | ⛔ | No test runner configured |
 | Auth/permission tests | 🟡 | Share tests cover 401/403 |
 | Booking/payment workflow tests | ⛔ | No booking workflow |
@@ -335,10 +362,10 @@ Privacy model:
 
 1. **Accessibility controls** — font-size control, high-contrast mode, full keyboard/screen-reader audit.
 2. **Remaining 8 languages** — `ne, sa, sd, ks, doi, brx, mni, sat`, with RTL for `sd`/`ks`, Noto Meiytei Mayek/Ol Chiki, and UI translation coverage.
-3. **Booking domain** — `Booking` model, availability, statuses, history, My Bookings, admin booking management, payment-to-booking linkage.
+3. **Admin booking management** — bookings, requests and calendars are done; an admin view with booking status changes and CSV export is still missing.
 4. **Travel tools** — group budget splitter, packing checklist, drag-and-drop itinerary with persistence.
 5. **Safety services** — OSM hospitals/police/ATMs + state-specific emergency contacts from authoritative sources.
-6. **Reviews/admin** — keyword sentiment, admin review moderation, feedback inbox UI, destination/package management, activity log.
+6. **Reviews/admin** — sentiment badge and feedback inbox are done; admin review moderation (with a sentiment filter), destination/package management and an activity log remain.
 7. **Security** — business mass-assignment, review item existence, booking ownership, dependency audit, upload security when uploads exist.
 8. **Engineering** — OpenAPI/Swagger, frontend/E2E tests, Dockerfiles/Compose, deployment verification.
 9. **Data quality** — per-photo licence/attribution records, annual festival update workflow, crowd estimates labelled as estimates.

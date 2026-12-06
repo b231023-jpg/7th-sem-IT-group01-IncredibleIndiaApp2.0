@@ -14,6 +14,8 @@ import PhotoGallery from '../components/common/PhotoGallery';
 import HotelCard from '../components/cards/HotelCard';
 import ExperienceCard from '../components/cards/ExperienceCard';
 import LiveTravelPanel from '../components/LiveTravelPanel';
+import DestinationMap from '../components/destination/DestinationMap';
+import ExternalBookingLinks from '../components/destination/ExternalBookingLinks';
 import ReviewsSection from '../components/ReviewsSection';
 import { sceneForDestination, imageForDestination } from '../utils/scenes';
 
@@ -189,6 +191,17 @@ export default function DestinationDetails() {
               </section>
             )}
 
+            {Number.isFinite(destination.latitude) && Number.isFinite(destination.longitude) && (
+              <div className="mt-12">
+                <DestinationMap
+                  name={destination.name}
+                  state={destination.state}
+                  latitude={destination.latitude}
+                  longitude={destination.longitude}
+                />
+              </div>
+            )}
+
             {hotels.length > 0 && (
               <section className="mt-12" aria-labelledby="stays-title">
                 <div className="flex items-center justify-between gap-4">
@@ -212,6 +225,10 @@ export default function DestinationDetails() {
                 </div>
               </section>
             )}
+
+            <div className="mt-12">
+              <ExternalBookingLinks destinationName={destination.name} />
+            </div>
 
             <ReviewsSection itemType="destination" itemId={destination._id} />
           </div>

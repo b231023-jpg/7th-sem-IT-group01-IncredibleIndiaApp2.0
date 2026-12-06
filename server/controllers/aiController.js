@@ -1,5 +1,6 @@
 const asyncHandler = require('express-async-handler');
 const Destination = require('../models/Destination');
+const SavedItem = require('../models/SavedItem');
 const {
   recommendDestinations,
   generateItinerary,
@@ -83,9 +84,24 @@ const recommend = asyncHandler(async (req, res) => {
   const safeInterests = Array.isArray(interests) ? interests.slice(0, 8).map(String).filter(Boolean) : [];
   const safeLimit = clamp(parseInt(limit, 10) || 8, 1, 20);
   const destinations = await Destination.find({});
+
+  // A small saved-item bonus is only possible when the caller is signed in.
+  // The route uses optionalProtect, so anonymous recommendations still work.
+  let savedIds = [];
+  if (req.user) {
+    const saved = await SavedItem.find({ user: req.user._id, itemType: 'destination' }).select('itemId');
+    savedIds = saved.map((item) => item.itemId.toString());
+  }
+
   const ranked = recommendDestinations(
     destinations,
-    { interests: safeInterests, budgetTier, season: typeof season === 'string' ? season.slice(0, 30) : undefined, preferPopular: Boolean(preferPopular) },
+    {
+      interests: safeInterests,
+      budgetTier,
+      season: typeof season === 'string' ? season.slice(0, 30) : undefined,
+      preferPopular: Boolean(preferPopular),
+      savedIds,
+    },
     safeLimit
   );
 

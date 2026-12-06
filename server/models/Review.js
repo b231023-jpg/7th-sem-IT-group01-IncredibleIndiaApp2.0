@@ -8,6 +8,10 @@ const reviewSchema = new mongoose.Schema(
     itemId: { type: mongoose.Schema.Types.ObjectId, required: true },
     rating: { type: Number, min: 1, max: 5, required: true },
     comment: { type: String, required: true, maxlength: 1000, trim: true },
+    // Derived from the star rating plus a small keyword list. This is a
+    // keyword-based signal, not an AI model, and the UI labels it as such.
+    sentiment: { type: String, enum: ['positive', 'neutral', 'negative'], default: 'neutral' },
+    sentimentMethod: { type: String, enum: ['keyword-based'], default: 'keyword-based' },
   },
   { timestamps: true }
 );

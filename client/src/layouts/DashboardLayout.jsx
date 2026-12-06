@@ -1,12 +1,13 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { LayoutDashboard, MapPin, Bookmark, User } from 'lucide-react';
+import { LayoutDashboard, MapPin, Bookmark, User, Ticket } from 'lucide-react';
 import Navbar from '../components/layout/Navbar';
 import AIChatWidget from '../components/ai/AIChatWidget';
 
 const links = [
   { to: '/dashboard', labelKey: 'dashboard.navOverview', icon: LayoutDashboard, end: true },
   { to: '/my-trips', labelKey: 'nav.myTrips', icon: MapPin },
+  { to: '/my-bookings', labelKey: 'nav.myBookings', icon: Ticket },
   { to: '/saved', labelKey: 'nav.saved', icon: Bookmark },
   { to: '/profile', labelKey: 'nav.profile', icon: User },
 ];

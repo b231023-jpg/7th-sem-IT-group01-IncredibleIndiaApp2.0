@@ -4,7 +4,7 @@ import { Star, MapPin, BadgeCheck, Phone } from 'lucide-react';
 import Scene from '../visuals/Scene';
 import { sceneForBusiness, imageForBusiness } from '../../utils/scenes';
 
-export default function BusinessCard({ business, index = 0 }) {
+export default function BusinessCard({ business, index = 0, action = null }) {
   const { t } = useTranslation();
 
   return (
@@ -32,6 +32,7 @@ export default function BusinessCard({ business, index = 0 }) {
           <span className="flex items-center gap-1.5"><MapPin size={12} aria-hidden="true" /> {business.destinationName}</span>
           {business.contact?.phone && <span className="flex items-center gap-1.5"><Phone size={12} aria-hidden="true" /> {business.contact.phone}</span>}
         </div>
+        {action && <div className="mt-4 border-t border-black/5 pt-4 dark:border-white/10">{action}</div>}
       </div>
     </motion.article>
   );

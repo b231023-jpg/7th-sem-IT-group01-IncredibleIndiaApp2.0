@@ -3,12 +3,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Star, Trash2, Pencil, MessageSquare } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import api from '../services/api';
 import useAuthStore from '../store/authStore';
 import EmptyState from './common/EmptyState';
 import { SkeletonLine } from './common/Skeleton';
 
 function StarInput({ value, onChange }) {
+  const { t } = useTranslation();
   const [hover, setHover] = useState(0);
   return (
     <div className="flex gap-1">
@@ -19,7 +21,7 @@ function StarInput({ value, onChange }) {
           onClick={() => onChange(n)}
           onMouseEnter={() => setHover(n)}
           onMouseLeave={() => setHover(0)}
-          aria-label={`Rate ${n} star${n > 1 ? 's' : ''}`}
+          aria-label={t('reviews.rateStars', { count: n })}
           className="p-0.5"
         >
           <Star
@@ -43,6 +45,7 @@ function StarInput({ value, onChange }) {
  * that makes ratings genuinely user-generated rather than fixed seed data.
  */
 export default function ReviewsSection({ itemType, itemId }) {
+  const { t } = useTranslation();
   const { user, isAuthenticated } = useAuthStore();
   const [reviews, setReviews] = useState(null);
   const [summary, setSummary] = useState({ averageRating: null, totalReviews: 0 });
@@ -72,23 +75,23 @@ export default function ReviewsSection({ itemType, itemId }) {
   async function handleSubmit(e) {
     e.preventDefault();
     if (!form.rating) {
-      toast.error('Please select a star rating');
+      toast.error(t('reviews.selectRating'));
       return;
     }
     setSubmitting(true);
     try {
       if (editingId) {
         await api.put(`/reviews/${editingId}`, form);
-        toast.success('Review updated');
+        toast.success(t('reviews.updated'));
       } else {
         await api.post('/reviews', { itemType, itemId, ...form });
-        toast.success('Review posted');
+        toast.success(t('reviews.posted'));
       }
       setForm({ rating: 0, comment: '' });
       setEditingId(null);
       load();
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Could not save review');
+      toast.error(err.response?.data?.message || t('reviews.saveError'));
     } finally {
       setSubmitting(false);
     }
@@ -101,13 +104,13 @@ export default function ReviewsSection({ itemType, itemId }) {
   }
 
   async function handleDelete(id) {
-    if (!window.confirm('Delete this review?')) return;
+    if (!window.confirm(t('reviews.deleteConfirm'))) return;
     try {
       await api.delete(`/reviews/${id}`);
-      toast.success('Review deleted');
+      toast.success(t('reviews.deleted'));
       load();
     } catch {
-      toast.error('Could not delete review');
+      toast.error(t('reviews.deleteError'));
     }
   }
 
@@ -115,10 +118,10 @@ export default function ReviewsSection({ itemType, itemId }) {
     <div className="mt-12">
       <div className="mb-6 flex items-center justify-between">
         <h2 className="font-display text-xl font-semibold">
-          Reviews
+          {t('reviews.title')}
           {summary.totalReviews > 0 && (
             <span className="ms-2 text-sm font-normal text-brand-900/50 dark:text-stone-50/50">
-              {summary.averageRating} ★ · {summary.totalReviews} review{summary.totalReviews !== 1 ? 's' : ''}
+              {t('reviews.summary', { rating: summary.averageRating, count: summary.totalReviews })}
             </span>
           )}
         </h2>
@@ -126,25 +129,25 @@ export default function ReviewsSection({ itemType, itemId }) {
 
       {isAuthenticated() && !myReview && !editingId && (
         <form id="reviews-form" onSubmit={handleSubmit} className="card mb-6 space-y-3 p-5">
-          <p className="text-sm font-medium">Write a review</p>
+          <p className="text-sm font-medium">{t('reviews.writeTitle')}</p>
           <StarInput value={form.rating} onChange={(rating) => setForm((f) => ({ ...f, rating }))} />
           <textarea
             value={form.comment}
             onChange={(e) => setForm((f) => ({ ...f, comment: e.target.value }))}
-            placeholder="Share your experience..."
+            placeholder={t('reviews.placeholder')}
             rows={3}
             required
             className="input resize-none"
           />
           <button type="submit" disabled={submitting} className="btn-primary !py-2 text-sm">
-            {submitting ? 'Posting...' : 'Post review'}
+            {submitting ? t('reviews.posting') : t('reviews.post')}
           </button>
         </form>
       )}
 
       {isAuthenticated() && editingId && (
         <form id="reviews-form" onSubmit={handleSubmit} className="card mb-6 space-y-3 border-saffron-400 p-5">
-          <p className="text-sm font-medium">Edit your review</p>
+          <p className="text-sm font-medium">{t('reviews.editTitle')}</p>
           <StarInput value={form.rating} onChange={(rating) => setForm((f) => ({ ...f, rating }))} />
           <textarea
             value={form.comment}
@@ -155,7 +158,7 @@ export default function ReviewsSection({ itemType, itemId }) {
           />
           <div className="flex gap-2">
             <button type="submit" disabled={submitting} className="btn-primary !py-2 text-sm">
-              {submitting ? 'Saving...' : 'Save changes'}
+              {submitting ? t('reviews.saving') : t('reviews.save')}
             </button>
             <button
               type="button"
@@ -165,7 +168,7 @@ export default function ReviewsSection({ itemType, itemId }) {
               }}
               className="btn-ghost !py-2 text-sm"
             >
-              Cancel
+              {t('common.cancel')}
             </button>
           </div>
         </form>
@@ -173,14 +176,14 @@ export default function ReviewsSection({ itemType, itemId }) {
 
       {!isAuthenticated() && (
         <div className="card mb-6 flex items-center justify-between p-4 text-sm">
-          <span className="text-brand-900/60 dark:text-stone-50/60">Have you been here? Share your experience.</span>
+          <span className="text-brand-900/60 dark:text-stone-50/60">{t('reviews.loginPrompt')}</span>
           <Link to="/login" className="font-medium text-saffron-600 hover:underline dark:text-saffron-300">
-            Log in to review
+            {t('reviews.loginCta')}
           </Link>
         </div>
       )}
 
-      {error && <p className="text-sm text-red-500">Couldn't load reviews.</p>}
+      {error && <p className="text-sm text-red-500">{t('reviews.loadError')}</p>}
       {!error && !reviews && (
         <div className="space-y-3">
           <SkeletonLine className="h-16" />
@@ -188,7 +191,7 @@ export default function ReviewsSection({ itemType, itemId }) {
         </div>
       )}
       {!error && reviews && reviews.length === 0 && (
-        <EmptyState icon={MessageSquare} title="No reviews yet" description="Be the first to share your experience." />
+        <EmptyState icon={MessageSquare} title={t('reviews.emptyTitle')} description={t('reviews.emptyBody')} />
       )}
 
       <div className="space-y-3">
@@ -215,14 +218,29 @@ export default function ReviewsSection({ itemType, itemId }) {
                     <span className="ms-1 text-xs text-brand-900/40 dark:text-stone-50/40">
                       {new Date(r.createdAt).toLocaleDateString('en-IN')}
                     </span>
+                    {r.sentiment && (
+                      <span
+                        title={t('reviews.keywordBasis')}
+                        aria-label={t('reviews.keywordBadge', { sentiment: t(`reviews.sentiment.${r.sentiment}`) })}
+                        className={`ms-2 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                          r.sentiment === 'positive'
+                            ? 'bg-sage-100 text-sage-800 dark:bg-sage-500/20 dark:text-sage-100'
+                            : r.sentiment === 'negative'
+                              ? 'bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-200'
+                              : 'bg-mist text-navy-900 dark:bg-white/10 dark:text-porcelain'
+                        }`}
+                      >
+                        {t(`reviews.sentiment.${r.sentiment}`)}
+                      </span>
+                    )}
                   </div>
                 </div>
                 {r.user === user?._id && (
                   <div className="flex gap-1">
-                    <button type="button" onClick={() => startEdit(r)} aria-label="Edit review" className="rounded-full p-1.5 hover:bg-black/5 dark:hover:bg-white/10">
+                    <button type="button" onClick={() => startEdit(r)} aria-label={t('reviews.editLabel')} className="rounded-full p-1.5 hover:bg-black/5 dark:hover:bg-white/10">
                       <Pencil size={13} />
                     </button>
-                    <button type="button" onClick={() => handleDelete(r._id)} aria-label="Delete review" className="rounded-full p-1.5 text-red-500 hover:bg-red-500/10">
+                    <button type="button" onClick={() => handleDelete(r._id)} aria-label={t('reviews.deleteLabel')} className="rounded-full p-1.5 text-red-500 hover:bg-red-500/10">
                       <Trash2 size={13} />
                     </button>
                   </div>

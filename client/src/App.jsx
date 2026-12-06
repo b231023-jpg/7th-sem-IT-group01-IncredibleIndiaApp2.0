@@ -23,6 +23,8 @@ const Experiences = lazy(() => import('./pages/Experiences'));
 const FestivalCalendar = lazy(() => import('./pages/FestivalCalendar'));
 const ExperienceDetails = lazy(() => import('./pages/ExperienceDetails'));
 const Guides = lazy(() => import('./pages/Guides'));
+const Packages = lazy(() => import('./pages/Packages'));
+const PackageDetails = lazy(() => import('./pages/PackageDetails'));
 const Businesses = lazy(() => import('./pages/Businesses'));
 const Sustainability = lazy(() => import('./pages/Sustainability'));
 const Safety = lazy(() => import('./pages/Safety'));
@@ -39,17 +41,20 @@ const MyTrips = lazy(() => import('./pages/MyTrips'));
 const TripDetails = lazy(() => import('./pages/TripDetails'));
 const SharedTrip = lazy(() => import('./pages/SharedTrip'));
 const Saved = lazy(() => import('./pages/Saved'));
+const MyBookings = lazy(() => import('./pages/MyBookings'));
 const Profile = lazy(() => import('./pages/Profile'));
 
 const MyListings = lazy(() => import('./pages/provider/MyListings'));
 const AddListing = lazy(() => import('./pages/provider/AddListing'));
 const Inquiries = lazy(() => import('./pages/provider/Inquiries'));
+const ProviderBookings = lazy(() => import('./pages/provider/ProviderBookings'));
 const Analytics = lazy(() => import('./pages/provider/Analytics'));
 const EditListing = lazy(() => import('./pages/provider/EditListing'));
 
 const AdminOverview = lazy(() => import('./pages/admin/AdminOverview'));
 const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'));
 const AdminBusinesses = lazy(() => import('./pages/admin/AdminBusinesses'));
+const AdminFeedback = lazy(() => import('./pages/admin/AdminFeedback'));
 
 function RouteFallback() {
   return (
@@ -80,6 +85,8 @@ export default function App() {
           <Route path="/hotels" element={<Hotels />} />
           <Route path="/hotels/:id" element={<HotelDetails />} />
           <Route path="/experiences" element={<Experiences />} />
+          <Route path="/packages" element={<Packages />} />
+          <Route path="/packages/:slug" element={<PackageDetails />} />
           <Route path="/events" element={<FestivalCalendar />} />
           <Route path="/experience/:id" element={<ExperienceDetails />} />
           <Route path="/guides" element={<Guides />} />
@@ -119,6 +126,7 @@ export default function App() {
         >
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/my-trips" element={<MyTrips />} />
+          <Route path="/my-bookings" element={<MyBookings />} />
           <Route path="/saved" element={<Saved />} />
           <Route path="/profile" element={<Profile />} />
         </Route>
@@ -134,6 +142,7 @@ export default function App() {
           <Route path="/provider" element={<MyListings />} />
           <Route path="/provider/new" element={<AddListing />} />
           <Route path="/provider/inquiries" element={<Inquiries />} />
+          <Route path="/provider/bookings" element={<ProviderBookings />} />
           <Route path="/provider/analytics" element={<Analytics />} />
           <Route path="/provider/edit/:id" element={<EditListing />} />
         </Route>
@@ -149,6 +158,7 @@ export default function App() {
           <Route path="/admin" element={<AdminOverview />} />
           <Route path="/admin/users" element={<AdminUsers />} />
           <Route path="/admin/businesses" element={<AdminBusinesses />} />
+          <Route path="/admin/feedback" element={<AdminFeedback />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

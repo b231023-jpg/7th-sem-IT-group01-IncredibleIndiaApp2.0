@@ -47,7 +47,9 @@
     "dashboard": "Dashboard",
     "myTrips": "My Trips",
     "saved": "Saved",
-    "profile": "Profile"
+    "profile": "Profile",
+    "packages": "Packages",
+    "myBookings": "My bookings"
   },
   "home": {
     "heroEyebrow": "Thoughtful journeys across India",
@@ -167,7 +169,11 @@
     "availableCount_one": "{{count}} region has curated destinations",
     "availableCount_other": "{{count}} regions have curated destinations",
     "loading": "Loading destination regions...",
-    "disclaimer": "For destination discovery, not navigation or legal boundary use."
+    "disclaimer": "For destination discovery, not navigation or legal boundary use.",
+    "destinationMapTitle": "Where it is",
+    "destinationMapNote": "Approximate location on OpenStreetMap. Use an official map for navigation.",
+    "destinationMapLabel": "Map showing the approximate location of {{name}}",
+    "openInOsm": "Open in OpenStreetMap"
   },
   "speech": {
     "listen": "Listen to summary",
@@ -299,10 +305,22 @@
     "generatedByUnknown": "AI",
     "tripSavedNotification": "Your {{destination}} itinerary is saved in My Trips.",
     "budgetTiers": {
-      "budget": { "label": "Budget", "hint": "Hostels, local meals and public transport" },
-      "moderate": { "label": "Moderate", "hint": "Three-star stays with a mix of local experiences" },
-      "premium": { "label": "Premium", "hint": "Four-star stays and curated experiences" },
-      "luxury": { "label": "Luxury", "hint": "Five-star stays, private guides and transport" }
+      "budget": {
+        "label": "Budget",
+        "hint": "Hostels, local meals and public transport"
+      },
+      "moderate": {
+        "label": "Moderate",
+        "hint": "Three-star stays with a mix of local experiences"
+      },
+      "premium": {
+        "label": "Premium",
+        "hint": "Four-star stays and curated experiences"
+      },
+      "luxury": {
+        "label": "Luxury",
+        "hint": "Five-star stays, private guides and transport"
+      }
     },
     "travelStyles": {
       "solo": "Solo",
@@ -407,6 +425,7 @@
     "estimated": "estimated"
   },
   "share": {
+    "eyebrow": "Trip privacy",
     "title": "Share this trip",
     "subtitle": "Create a link and a downloadable QR code for {{title}}.",
     "loading": "Loading sharing settings...",
@@ -486,7 +505,8 @@
     "recommendationsTitle": "Places you may love",
     "exploreMore": "Explore more",
     "accountNav": "Traveller dashboard",
-    "navOverview": "Overview"
+    "navOverview": "Overview",
+    "whySuggested": "Why we suggest this:"
   },
   "compare": {
     "title": "Comparing {{type}}",
@@ -536,13 +556,34 @@
     "formTitle": "Profile and preferences",
     "formSubtitle": "These details help shape recommendations and your planning experience.",
     "badges": {
-      "first-trip": { "label": "First Journey", "description": "Planned your first trip with Incredible India." },
-      "explorer": { "label": "Explorer", "description": "Planned three or more trips." },
-      "hidden-gem-hunter": { "label": "Hidden Gem Explorer", "description": "Planned a trip to or saved a hidden-gem destination." },
-      "sustainability-champion": { "label": "Sustainability Champion", "description": "Your planned and saved destinations average a sustainability score of 80 or more." },
-      "budget-master": { "label": "Budget Master", "description": "Planned a trip using the budget tier." },
-      "curator": { "label": "Curator", "description": "Saved five or more places to your list." },
-      "ai-pioneer": { "label": "AI Pioneer", "description": "Generated an itinerary enriched by the external AI planner." }
+      "first-trip": {
+        "label": "First Journey",
+        "description": "Planned your first trip with Incredible India."
+      },
+      "explorer": {
+        "label": "Explorer",
+        "description": "Planned three or more trips."
+      },
+      "hidden-gem-hunter": {
+        "label": "Hidden Gem Explorer",
+        "description": "Planned a trip to or saved a hidden-gem destination."
+      },
+      "sustainability-champion": {
+        "label": "Sustainability Champion",
+        "description": "Your planned and saved destinations average a sustainability score of 80 or more."
+      },
+      "budget-master": {
+        "label": "Budget Master",
+        "description": "Planned a trip using the budget tier."
+      },
+      "curator": {
+        "label": "Curator",
+        "description": "Saved five or more places to your list."
+      },
+      "ai-pioneer": {
+        "label": "AI Pioneer",
+        "description": "Generated an itinerary enriched by the external AI planner."
+      }
     }
   },
   "saved": {
@@ -630,7 +671,35 @@
     "inquiriesLoadError": "We couldn't load traveller inquiries right now.",
     "emptyInquiriesTitle": "No inquiries yet",
     "emptyInquiriesBody": "When travellers contact your public listings, their messages will appear here.",
-    "inquiryFor": "Regarding {{business}}"
+    "inquiryFor": "Regarding {{business}}",
+    "navBookings": "Bookings",
+    "bookings": {
+      "eyebrow": "Guide requests",
+      "title": "Bookings & availability",
+      "subtitle": "Accept or decline guide requests and keep your calendar accurate. Accepted dates are reserved automatically.",
+      "loadError": "We couldn't load guide requests right now.",
+      "requestsTitle": "Guide requests",
+      "emptyTitle": "No guide requests yet",
+      "emptyBody": "New traveller requests will appear here.",
+      "noGuidesTitle": "No guide listings yet",
+      "noGuidesBody": "Add a guide listing from your workspace to receive booking requests and manage availability.",
+      "guideFallback": "Guide",
+      "travellerFallback": "Traveller",
+      "accept": "Accept",
+      "decline": "Decline",
+      "markCompleted": "Mark completed",
+      "closedNote": "Closed",
+      "statusUpdated": "Booking updated.",
+      "statusError": "We couldn't update this booking.",
+      "availabilityTitle": "Availability calendar",
+      "availabilityNote": "Toggle a day to mark it available or unavailable. The next 30 days are shown.",
+      "guideLabel": "Guide listing",
+      "feeNote": "Listed fee: {{amount}} per traveller per day",
+      "availabilityError": "We couldn't load or update the calendar.",
+      "markUnavailable": "Mark {{date}} unavailable",
+      "markAvailable": "Mark {{date}} available",
+      "availabilityLegend": "Green = available, red = unavailable. Accepted bookings reserve the date automatically."
+    }
   },
   "businessTypes": {
     "guide": "Local guide",
@@ -700,7 +769,36 @@
     "approve": "Approve",
     "suspend": "Suspend",
     "statusUpdated": "Listing marked as {{status}}",
-    "statusError": "Could not update this listing's status"
+    "statusError": "Could not update this listing's status",
+    "navFeedback": "Feedback",
+    "feedback": {
+      "eyebrow": "Traveller feedback",
+      "title": "Feedback inbox",
+      "subtitle": "Read messages from the contact form and mark each one as read or resolved.",
+      "filters": {
+        "all": "All",
+        "new": "New",
+        "read": "Read",
+        "resolved": "Resolved"
+      },
+      "status": {
+        "new": "New",
+        "read": "Read",
+        "resolved": "Resolved"
+      },
+      "searchLabel": "Search feedback",
+      "searchPlaceholder": "Name, email or message",
+      "emptyTitle": "No feedback here",
+      "emptyBody": "Messages that match this filter will appear in this inbox.",
+      "loadError": "We couldn't load feedback right now.",
+      "markRead": "Mark read",
+      "markResolved": "Mark resolved",
+      "updated": "Feedback updated.",
+      "updateError": "We couldn't update this feedback.",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {{page}} of {{pages}}"
+    }
   },
   "auth": {
     "email": "Email",
@@ -810,12 +908,12 @@
     "dispatchBody": "In a real emergency, call the numbers below directly rather than relying on an app.",
     "numbersTitle": "National emergency numbers",
     "numbers": {
-      "112": "National emergency number",
       "100": "Police",
-      "108": "Ambulance",
       "101": "Fire",
-      "1363": "Tourist helpline",
-      "1091": "Women helpline"
+      "108": "Ambulance",
+      "112": "National emergency number",
+      "1091": "Women helpline",
+      "1363": "Tourist helpline"
     },
     "tipsTitle": "Safety tips",
     "tips": [
@@ -856,10 +954,22 @@
     "recallAt5": "Recall@5",
     "f1At5": "F1@5",
     "tips": [
-      { "title": "Carry a reusable bottle", "body": "Refill stations are increasingly common near heritage sites and national parks." },
-      { "title": "Book local, not just cheap", "body": "Choosing a homestay or local guide keeps more of your spend in the community." },
-      { "title": "Prefer rail and shared transport", "body": "Rail and shared transport generally reduce per-traveller emissions versus private cars." },
-      { "title": "Visit off-peak", "body": "Shoulder-season travel eases pressure on fragile sites and often costs less." }
+      {
+        "title": "Carry a reusable bottle",
+        "body": "Refill stations are increasingly common near heritage sites and national parks."
+      },
+      {
+        "title": "Book local, not just cheap",
+        "body": "Choosing a homestay or local guide keeps more of your spend in the community."
+      },
+      {
+        "title": "Prefer rail and shared transport",
+        "body": "Rail and shared transport generally reduce per-traveller emissions versus private cars."
+      },
+      {
+        "title": "Visit off-peak",
+        "body": "Shoulder-season travel eases pressure on fragile sites and often costs less."
+      }
     ],
     "loadError": "Could not load sustainable options.",
     "destinationsTitle": "Less-crowded destinations to consider",
@@ -870,5 +980,176 @@
     "body": "This page does not exist. Return home or continue exploring destinations.",
     "home": "Back to home",
     "explore": "Explore destinations"
+  },
+  "external": {
+    "title": "Book travel externally",
+    "leavingNotice": "You are leaving Incredible India. These links open partner websites in a new tab; their prices, availability and policies are not controlled by us.",
+    "thisDestination": "this destination",
+    "disclaimer": "We do not receive or verify bookings made on external sites. Check cancellation terms and licences directly with the provider.",
+    "trainsLabel": "Trains",
+    "trainsBody": "Search Indian Railways services on IRCTC.",
+    "flightsLabel": "Flights",
+    "flightsBody": "Compare domestic flight options.",
+    "staysLabel": "Stays",
+    "staysBody": "Search hotels and homestays.",
+    "toursLabel": "Tours",
+    "toursBody": "Browse organised holiday packages."
+  },
+  "packages": {
+    "eyebrow": "Curated journeys",
+    "title": "Tour packages",
+    "subtitle": "Multi-day journeys that link destinations, stays and local guides. Sample packages are clearly labelled and are not live operator inventory.",
+    "filters": "Filters",
+    "results": "{{count}} packages",
+    "results_one": "{{count}} package",
+    "results_other": "{{count}} packages",
+    "destination": "Destination",
+    "anyDestination": "Any destination",
+    "price": "Price",
+    "anyPrice": "Any price",
+    "priceUnder25": "Under ₹25,000",
+    "price25to40": "₹25,000–₹40,000",
+    "priceAbove40": "Above ₹40,000",
+    "duration": "Duration",
+    "anyDuration": "Any duration",
+    "durationShort": "Up to 4 days",
+    "durationMedium": "5–6 days",
+    "durationLong": "7 days or more",
+    "sortBy": "Sort by",
+    "sortRecommended": "Recommended",
+    "sortPriceLow": "Price: low to high",
+    "sortPriceHigh": "Price: high to low",
+    "sortDuration": "Shortest first",
+    "sortNewest": "Newest",
+    "activeFilters": "Active filters",
+    "clearAll": "Clear all",
+    "emptyTitle": "No packages match these filters",
+    "emptyBody": "Try a wider price or duration range, or clear the filters to see every package.",
+    "loadError": "We couldn't load packages right now.",
+    "days": "{{count}} days",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "perPerson": "per traveller",
+    "viewDetails": "View details",
+    "sample": "Sample",
+    "sampleNotice": "This is a sample itinerary and price created for demonstration. It is not a live operator contract, availability or final quote. Confirm details directly with a licensed operator before booking.",
+    "detailEyebrow": "Tour package",
+    "visualFallback": "Illustrated view",
+    "backToPackages": "Back to packages",
+    "aboutPackage": "About this journey",
+    "destinationsTitle": "Destinations on this journey",
+    "itineraryTitle": "Day-by-day itinerary",
+    "stay": "Stay: {{stay}}",
+    "meals": "Meals: {{meals}}",
+    "fromPrice": "From",
+    "destinations": "Destinations",
+    "travellers": "Travellers",
+    "upTo30": "Up to 30",
+    "bookCta": "Book this package",
+    "serverPriceNote": "The final amount is calculated on the server from the package price and traveller count. Nothing is charged until payment is configured and verified."
+  },
+  "bookings": {
+    "eyebrow": "Bookings",
+    "myTitle": "My bookings",
+    "mySubtitle": "Package bookings and guide requests linked to your account. Payment status is only confirmed after server verification.",
+    "loadError": "We couldn't load your bookings right now.",
+    "emptyTitle": "No bookings yet",
+    "emptyBody": "When you book a package or send a guide request, it will appear here.",
+    "packageType": "Package",
+    "guideType": "Guide request",
+    "travelers": "Travellers",
+    "travelersCount": "{{count}} travellers",
+    "travelersCount_one": "{{count}} traveller",
+    "travelersCount_other": "{{count}} travellers",
+    "travelDate": "Travel date",
+    "amount": "Amount",
+    "perPerson": "{{amount}} per traveller",
+    "submit": "Create booking",
+    "submitting": "Creating booking...",
+    "createdPending": "Booking created. It stays pending until payment is confirmed.",
+    "createError": "We couldn't create this booking.",
+    "savedTitle": "Booking saved",
+    "pendingStatus": "Booking pending",
+    "pendingBody": "Your booking is saved. It is not confirmed until payment is verified by the server.",
+    "paymentReady": "This booking is ready for payment.",
+    "paymentNotConfigured": "Online payment is not configured on this server yet. Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET to server/.env and restart the server. Your booking stays pending until then.",
+    "payNow": "Pay now",
+    "startingPayment": "Starting payment...",
+    "paymentConfirmed": "Payment verified. Your booking is confirmed.",
+    "paymentVerifyError": "We couldn't verify this payment. Your booking is still pending.",
+    "paymentCancelled": "Payment was cancelled. Your booking is still pending.",
+    "paymentStartError": "We couldn't start the payment.",
+    "checkoutUnavailable": "The payment checkout could not be loaded. Check your connection and try again.",
+    "serverPriceNote": "Amount calculated by the server from the listed price.",
+    "viewMine": "View my bookings",
+    "loginRequired": "Log in to create a booking and keep it in your account.",
+    "noteLabel": "Note for the provider (optional)",
+    "notePlaceholder": "Languages, accessibility needs, arrival time...",
+    "awaitingPayment": "Awaiting payment",
+    "cancel": "Cancel booking",
+    "cancelling": "Cancelling...",
+    "cancelConfirm": "Cancel your booking for {{name}}?",
+    "cancelledToast": "Booking cancelled.",
+    "cancelError": "We couldn't cancel this booking.",
+    "completedNote": "Completed",
+    "guidePaymentNote": "Guide fees are settled directly with the guide unless the provider has set an online fee.",
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "cancelled": "Cancelled",
+      "requested": "Requested",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "completed": "Completed"
+    }
+  },
+  "guideBooking": {
+    "cta": "Request a guide",
+    "eyebrow": "Guide request",
+    "submit": "Send request",
+    "requestSent": "Guide request sent.",
+    "requestedStatus": "Request sent",
+    "requestedBody": "The guide will accept or decline your request. No payment is taken until the provider confirms.",
+    "unitFee": "{{amount}} per traveller per day",
+    "feeOnRequest": "Fee on request",
+    "feeNote": "Estimated guide fee: {{amount}}. This is settled directly with the guide unless online payment is enabled.",
+    "unavailableDates": "The guide is unavailable on: {{dates}}. Choose another date."
+  },
+  "reviews": {
+    "title": "Traveller reviews",
+    "summary": "{{rating}} ★ · {{count}} review",
+    "summary_one": "{{rating}} ★ · {{count}} review",
+    "summary_other": "{{rating}} ★ · {{count}} reviews",
+    "writeTitle": "Write a review",
+    "editTitle": "Edit your review",
+    "placeholder": "Share what stood out, what to expect and anything another traveller should know.",
+    "post": "Post review",
+    "posting": "Posting...",
+    "save": "Save changes",
+    "saving": "Saving...",
+    "posted": "Your review was posted",
+    "updated": "Your review was updated",
+    "saveError": "We couldn't save your review",
+    "deleted": "Review deleted",
+    "deleteError": "We couldn't delete this review",
+    "deleteConfirm": "Delete this review? This cannot be undone.",
+    "editLabel": "Edit your review",
+    "deleteLabel": "Delete your review",
+    "rateStars": "Rate {{count}} star",
+    "rateStars_one": "Rate {{count}} star",
+    "rateStars_other": "Rate {{count}} stars",
+    "selectRating": "Please choose a star rating first",
+    "loginPrompt": "Have you been here? Share your experience with other travellers.",
+    "loginCta": "Log in to write a review",
+    "loadError": "We couldn't load reviews right now.",
+    "emptyTitle": "No reviews yet",
+    "emptyBody": "Be the first traveller to share an experience here.",
+    "keywordBasis": "Keyword-based signal from the star rating and review text, not an AI model.",
+    "keywordBadge": "{{sentiment}} sentiment (keyword-based)",
+    "sentiment": {
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "negative": "Negative"
+    }
   }
 }

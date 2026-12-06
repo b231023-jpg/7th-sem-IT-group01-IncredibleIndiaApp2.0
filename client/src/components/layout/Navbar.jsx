@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Compass, LayoutDashboard, MapPin, Bookmark, User, LogOut } from 'lucide-react';
+import { Menu, X, Compass, LayoutDashboard, MapPin, Bookmark, User, LogOut, Ticket } from 'lucide-react';
 import ThemeToggle from '../common/ThemeToggle';
 import LanguageSelector from '../common/LanguageSelector';
 import useAuthStore from '../../store/authStore';
@@ -53,6 +53,7 @@ export default function Navbar() {
   const links = [
     { to: '/', label: t('nav.home') },
     { to: '/explore', label: t('nav.explore') },
+    { to: '/packages', label: t('nav.packages') },
     { to: '/planner', label: t('nav.planner') },
     { to: '/experiences', label: t('nav.experiences') },
     { to: '/events', label: t('nav.events') },
@@ -140,6 +141,7 @@ export default function Navbar() {
                   >
                     <ProfileLink to="/dashboard" icon={LayoutDashboard} label={t('nav.dashboard')} onClick={() => setProfileOpen(false)} />
                     <ProfileLink to="/my-trips" icon={MapPin} label={t('nav.myTrips')} onClick={() => setProfileOpen(false)} />
+                    <ProfileLink to="/my-bookings" icon={Ticket} label={t('nav.myBookings')} onClick={() => setProfileOpen(false)} />
                     <ProfileLink to="/saved" icon={Bookmark} label={t('nav.saved')} onClick={() => setProfileOpen(false)} />
                     <ProfileLink to="/profile" icon={User} label={t('nav.profile')} onClick={() => setProfileOpen(false)} />
                     {(user?.role === 'admin') && (
@@ -210,6 +212,9 @@ export default function Navbar() {
                   </NavLink>
                   <NavLink to="/my-trips" onClick={() => setMobileOpen(false)} className="rounded-control px-3 py-2.5 text-sm hover:bg-black/5 dark:hover:bg-white/5">
                     {t('nav.myTrips')}
+                  </NavLink>
+                  <NavLink to="/my-bookings" onClick={() => setMobileOpen(false)} className="rounded-control px-3 py-2.5 text-sm hover:bg-black/5 dark:hover:bg-white/5">
+                    {t('nav.myBookings')}
                   </NavLink>
                   <button
                     type="button"

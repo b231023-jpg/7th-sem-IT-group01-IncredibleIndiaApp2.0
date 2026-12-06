@@ -32,7 +32,7 @@ export default function Dashboard() {
       ]);
       setTrips(tripsRes.data.data);
       setSaved(savedRes.data.data);
-      setRecommended(recRes.data.data.map((recommendation) => recommendation.destination));
+      setRecommended(recRes.data.data);
     } catch {
       setError(true);
     }
@@ -105,7 +105,18 @@ export default function Dashboard() {
             <Link to="/explore" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-sage-700 hover:underline dark:text-sage-200">{t('dashboard.exploreMore')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
           </div>
           {!error && !recommended && <SkeletonGrid count={3} className="lg:grid-cols-3" />}
-          {!error && recommended && <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{recommended.map((destination, index) => <DestinationCard key={destination._id} destination={destination} index={index} />)}</div>}
+          {!error && recommended && (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {recommended.map((recommendation, index) => (
+                <DestinationCard
+                  key={recommendation.destination._id}
+                  destination={recommendation.destination}
+                  reason={recommendation.reasons?.[0]}
+                  index={index}
+                />
+              ))}
+            </div>
+          )}
         </section>
       </main>
     </div>

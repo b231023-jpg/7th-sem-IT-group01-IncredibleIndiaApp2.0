@@ -1,12 +1,13 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { LayoutDashboard, PlusCircle, Inbox, BarChart3 } from 'lucide-react';
+import { LayoutDashboard, PlusCircle, Inbox, BarChart3, CalendarCheck } from 'lucide-react';
 import Navbar from '../components/layout/Navbar';
 
 const links = [
   { to: '/provider', labelKey: 'provider.navListings', icon: LayoutDashboard, end: true },
   { to: '/provider/new', labelKey: 'provider.navAdd', icon: PlusCircle },
   { to: '/provider/inquiries', labelKey: 'provider.navInquiries', icon: Inbox },
+  { to: '/provider/bookings', labelKey: 'provider.navBookings', icon: CalendarCheck },
   { to: '/provider/analytics', labelKey: 'provider.navAnalytics', icon: BarChart3 },
 ];
 

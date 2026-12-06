@@ -5,6 +5,7 @@ const Destination = require('../models/Destination');
 const Hotel = require('../models/Hotel');
 const Experience = require('../models/Experience');
 const Business = require('../models/Business');
+const { classifySentiment } = require('../services/sentimentService');
 
 const MODEL_MAP = { destination: Destination, hotel: Hotel, experience: Experience, business: Business };
 
@@ -92,6 +93,8 @@ const createReview = asyncHandler(async (req, res) => {
     itemId,
     rating,
     comment,
+    sentiment: classifySentiment(rating, comment),
+    sentimentMethod: 'keyword-based',
   });
 
   await recalculateRating(itemType, itemId);
@@ -114,6 +117,8 @@ const updateReview = asyncHandler(async (req, res) => {
 
   if (req.body.rating !== undefined) review.rating = req.body.rating;
   if (req.body.comment !== undefined) review.comment = req.body.comment;
+  review.sentiment = classifySentiment(review.rating, review.comment);
+  review.sentimentMethod = 'keyword-based';
   await review.save();
 
   await recalculateRating(review.itemType, review.itemId);

@@ -51,6 +51,12 @@ function scoreDestination(destination, prefs) {
     score += destination.sustainability.score * 0.08;
   }
 
+  // Saved-item bonus: a small nudge, never enough to override a poor fit.
+  if ((prefs.savedIds || []).includes(String(destination._id))) {
+    score += 8;
+    reasons.push('You saved this destination earlier');
+  }
+
   // Over-tourism dampening + hidden gem promotion
   if (destination.popularity > 80 && !prefs.preferPopular) {
     score -= 8;

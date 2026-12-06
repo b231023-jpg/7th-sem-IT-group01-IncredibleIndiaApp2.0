@@ -18,6 +18,9 @@ const businessSchema = new mongoose.Schema(
       email: String,
     },
     languagesSpoken: [{ type: String }],
+    // Optional guide fee per traveller per day in INR. 0 means "enquire for a
+    // quote"; guide bookings then remain request-only with no online payment.
+    guideFeeINR: { type: Number, min: 0, default: 0 },
     rating: { type: Number, min: 0, max: 5, default: 4.5 },
     reviewCount: { type: Number, default: 0 },
     verified: { type: Boolean, default: false },
