@@ -331,13 +331,13 @@ Privacy model:
 | Requirement | Status | Notes |
 | --- | --- | --- |
 | Trip mass-assignment fixed | ✅ | **Fixed in this pass**: strict field whitelist on create/update |
-| Business mass-assignment | ⛔ | `Object.assign(business, req.body)` still allows owner/status/rating changes |
+| Business mass-assignment | ✅ | Create/update accept only content fields (`name, type, destination, destinationName, description, images, contact, languagesSpoken, guideFeeINR`); owner, status, verified, rating, reviewCount and analytics are server-controlled |
 | JWT auth/authorisation | ✅ | Bearer + cookie, verification, role checks |
 | RBAC | 🟡 | Admin/provider guards exist; provider ownership checks partial |
 | Payment order/verification integrity | 🟡 | Amount read from DB, signature verified; no booking/payment state machine |
 | Input validation/sanitisation | 🟡 | Mongoose validation + some manual checks; not centralised |
 | File upload security | ➖ | No upload feature |
-| Review ownership/existence validation | 🟡 | Ownership enforced; item existence not checked before create |
+| Review ownership/existence validation | ✅ | Ownership enforced; create now validates the target id and requires the destination/hotel/experience/business to exist, plus a 1–5 rating |
 | Booking ownership/access | ⛔ | No booking model |
 | Protected admin APIs | ✅ | Router-level `protect + authorize('admin')` |
 | Production error handling | 🟡 | Stack hidden in production; no structured error codes |
@@ -455,7 +455,7 @@ Privacy model:
 4. **Travel tools** — group budget splitter, packing checklist, drag-and-drop itinerary with persistence.
 5. **Safety services** — OSM hospitals/police/ATMs + state-specific emergency contacts from authoritative sources.
 6. **Reviews/admin** — sentiment badge and feedback inbox are done; admin review moderation (with a sentiment filter), destination/package management and an activity log remain.
-7. **Security** — business mass-assignment, review item existence, booking ownership, dependency audit, upload security when uploads exist.
+7. **Security** — business mass-assignment and review item existence are fixed; booking ownership, dependency audit and upload security (when uploads exist) remain.
 8. **Engineering** — OpenAPI/Swagger, frontend/E2E tests, Dockerfiles/Compose, deployment verification.
 9. **Data quality** — per-photo licence/attribution records, annual festival update workflow, crowd estimates labelled as estimates.
 10. **Performance/PWA** — measure mobile Core Web Vitals, refine API caching for authenticated data.
@@ -531,3 +531,25 @@ The two ⛔ items from section 8 are implemented.
 - Browser: menu opens from the header and the drawer, text size switches to 20px root and survives a reload, high contrast computes a white body and `rgb(107,122,139)` card border, Escape closes the panel and returns focus.
 - Layout: 0 horizontal overflow at 1440, 1280, 1024, 768 and 375 with the largest text size and high contrast on.
 - MongoDB 8.2 service confirmed running (`ping: 1`) and `/api/health` returns success before verification.
+
+---
+
+## 17. Phase E — server-side field ownership (finished 2026-12-06)
+
+Closes the mass-assignment hole in section 9 and the unchecked review target.
+
+### What changed
+
+| Area | Change |
+| --- | --- |
+| Listing create | `POST /api/businesses` now writes only `name, type, destination, destinationName, description, images, contact, languagesSpoken, guideFeeINR`. `owner` is the caller, `status` is always `pending`, `verified` is false and counters start at zero, whatever the body says. |
+| Listing update | `PUT /api/businesses/:id` applies the same allowlist, so an owner cannot grant themselves `approved`, `verified`, a rating or inflated analytics. Ownership check is unchanged. |
+| Destination reference | Create and update reject a missing or malformed `destination` with 400 instead of storing a dangling reference. |
+| Review create | `POST /api/reviews` validates `itemId` and requires the referenced destination/hotel/experience/business to exist (404 otherwise), and rejects ratings outside 1–5 (400). |
+| Tests | New `server/test/security.test.js` (6 tests) covers forged owner/status/verified/rating/analytics on create and update, cross-provider edits (403), unknown destinations (400) and invalid review targets/ratings. Suite is now 48 tests. |
+
+### Verification
+
+- `node --test test/security.test.js` — 6/6 pass; full `npm test` — 48/48 pass.
+- Browser: provider signs in, edits a listing in `/provider/:id/edit`, saves; the description changed while `status`, `rating` and `verified` stayed as they were. The test edit was reverted in the dev database afterwards.
+- `npm run build` pass; `npm run lint` 0 errors, 43 warnings (unchanged).

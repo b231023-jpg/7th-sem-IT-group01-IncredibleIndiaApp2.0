@@ -1,5 +1,44 @@
 const asyncHandler = require('express-async-handler');
+const mongoose = require('mongoose');
 const Business = require('../models/Business');
+const Destination = require('../models/Destination');
+
+// Providers may only write the listing's own content. Ownership, moderation
+// status, verification and rating/review/analytics counters are decided by
+// the server, never by the request body.
+const BUSINESS_FIELDS = [
+  'name',
+  'type',
+  'destination',
+  'destinationName',
+  'description',
+  'images',
+  'contact',
+  'languagesSpoken',
+  'guideFeeINR',
+];
+
+function pickBusinessFields(body = {}) {
+  const picked = {};
+  for (const field of BUSINESS_FIELDS) {
+    if (body[field] !== undefined) picked[field] = body[field];
+  }
+  if (picked.contact !== undefined) {
+    const contact = picked.contact || {};
+    picked.contact = {
+      phone: contact.phone ? String(contact.phone) : '',
+      email: contact.email ? String(contact.email) : '',
+    };
+  }
+  return picked;
+}
+
+async function destinationExists(destinationId) {
+  if (!destinationId) return true;
+  if (!mongoose.isValidObjectId(destinationId)) return false;
+  const destination = await Destination.findById(destinationId).select('_id');
+  return Boolean(destination);
+}
 
 // @desc    Get businesses with filters
 // @route   GET /api/businesses
@@ -35,7 +74,17 @@ const getBusinessById = asyncHandler(async (req, res) => {
 // @route   POST /api/businesses
 // @access  Private (provider)
 const createBusiness = asyncHandler(async (req, res) => {
-  const business = await Business.create({ ...req.body, owner: req.user._id, status: 'pending' });
+  if (!(await destinationExists(req.body.destination))) {
+    res.status(400);
+    throw new Error('Destination not found');
+  }
+  const business = await Business.create({
+    ...pickBusinessFields(req.body),
+    owner: req.user._id,
+    status: 'pending',
+    verified: false,
+    reviewCount: 0,
+  });
   res.status(201).json({ success: true, data: business });
 });
 
@@ -60,7 +109,12 @@ const updateBusiness = asyncHandler(async (req, res) => {
     res.status(403);
     throw new Error('Not authorized to edit this listing');
   }
-  Object.assign(business, req.body);
+  const updates = pickBusinessFields(req.body);
+  if (updates.destination && !(await destinationExists(updates.destination))) {
+    res.status(400);
+    throw new Error('Destination not found');
+  }
+  Object.assign(business, updates);
   await business.save();
   res.json({ success: true, data: business });
 });

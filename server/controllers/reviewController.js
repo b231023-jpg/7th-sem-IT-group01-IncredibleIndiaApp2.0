@@ -79,6 +79,20 @@ const createReview = asyncHandler(async (req, res) => {
     res.status(400);
     throw new Error('Invalid itemType');
   }
+  const ratingValue = Number(rating);
+  if (!Number.isFinite(ratingValue) || ratingValue < 1 || ratingValue > 5) {
+    res.status(400);
+    throw new Error('rating must be between 1 and 5');
+  }
+  if (!mongoose.isValidObjectId(itemId)) {
+    res.status(400);
+    throw new Error('Invalid itemId');
+  }
+  const target = await MODEL_MAP[itemType].findById(itemId).select('_id');
+  if (!target) {
+    res.status(404);
+    throw new Error('Reviewed item not found');
+  }
 
   const existing = await Review.findOne({ user: req.user._id, itemType, itemId });
   if (existing) {
@@ -91,7 +105,7 @@ const createReview = asyncHandler(async (req, res) => {
     userName: req.user.name,
     itemType,
     itemId,
-    rating,
+    rating: ratingValue,
     comment,
     sentiment: classifySentiment(rating, comment),
     sentimentMethod: 'keyword-based',
