@@ -13,7 +13,7 @@ export default function BusinessCard({ business, index = 0, action = null }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.4, delay: (index % 6) * 0.05 }}
-      className="card group overflow-hidden transition-shadow duration-300 hover:shadow-glass hover:shadow-navy900/10 dark:hover:shadow-black/40"
+      className="card group overflow-hidden transition-shadow duration-300 hover:shadow-glass hover:shadow-navy-900/10 dark:hover:shadow-black/40"
     >
       <Scene scene={sceneForBusiness(business)} image={imageForBusiness(business)} className="h-44 w-full" />
       <div className="p-5">

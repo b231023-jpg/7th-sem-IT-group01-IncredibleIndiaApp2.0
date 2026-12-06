@@ -210,7 +210,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
         )}
 
         {loadError && !loading && (
-          <div role="alert" className="rounded-control border border-danger300/60 bg-danger50 p-4 text-sm text-danger800 dark:border-danger400/30 dark:bg-danger500/10 dark:text-danger200">
+          <div role="alert" className="rounded-control border border-danger-300/60 bg-danger-50 p-4 text-sm text-danger-800 dark:border-danger-400/30 dark:bg-danger-500/10 dark:text-danger-200">
             <p>{t('share.loadError')}</p>
             <button
               type="button"
@@ -243,7 +243,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                   type="button"
                   onClick={handleDisable}
                   disabled={pending}
-                  className="btn-ghost !min-h-0 !px-3 !py-2 text-xs text-danger600 dark:text-danger300"
+                  className="btn-ghost !min-h-0 !px-3 !py-2 text-xs text-danger-700 dark:text-danger-300"
                 >
                   {t('share.disable')}
                 </button>
@@ -306,7 +306,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                   role="note"
                   className={`rounded-control p-3 text-xs leading-5 ${
                     privateShare
-                      ? 'bg-warning50 text-warning900 dark:bg-warning500/10 dark:text-warning200'
+                      ? 'bg-warning-50 text-warning-900 dark:bg-warning-500/10 dark:text-warning-200'
                       : 'bg-sage-50 text-sage-800 dark:bg-sage-500/10 dark:text-sage-200'
                   }`}
                 >
@@ -340,7 +340,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                   <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
                     <div className="flex h-44 w-44 shrink-0 items-center justify-center rounded-control bg-white p-2">
                       {qrError ? (
-                        <span className="px-3 text-center text-xs text-danger700">{t('share.qrError')}</span>
+                        <span className="px-3 text-center text-xs text-danger-700">{t('share.qrError')}</span>
                       ) : qrUrl ? (
                         <img src={qrUrl} alt={t('share.qrTitle')} width={160} height={160} className="h-40 w-40" />
                       ) : (

@@ -12,7 +12,7 @@ import CatalogueIntro from '../../components/common/CatalogueIntro';
 const STATUS_STYLE = {
   approved: { icon: CheckCircle2, className: 'bg-sage-100 text-sage-800 dark:bg-sage-500/15 dark:text-sage-200' },
   pending: { icon: Clock, className: 'bg-brass-100 text-brass-800 dark:bg-brass-500/15 dark:text-brass-200' },
-  suspended: { icon: Ban, className: 'bg-danger50 text-danger700 dark:bg-danger500/10 dark:text-danger300' },
+  suspended: { icon: Ban, className: 'bg-danger-50 text-danger-700 dark:bg-danger-500/10 dark:text-danger-300' },
 };
 
 export default function MyListings() {
@@ -61,7 +61,7 @@ export default function MyListings() {
                   <div className="flex items-start justify-between gap-3"><div className="min-w-0"><h2 className="font-display text-xl font-semibold">{business.name}</h2><p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/50">{t(`businessTypes.${business.type}`)} · {business.destinationName}</p></div><span className={`inline-flex shrink-0 items-center gap-1 rounded-control px-2 py-1 text-[10px] font-semibold uppercase tracking-wider ${status.className}`}><StatusIcon size={11} /> {t(`businessStatus.${business.status}`)}</span></div>
                   <p className="mt-4 line-clamp-3 text-sm leading-6 text-navy-800/65 dark:text-porcelain/65">{business.description}</p>
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-navy-800/70 dark:text-porcelain/50"><span className="inline-flex items-center gap-1"><Star size={12} className="fill-brass-500 text-brass-700" /> {business.rating?.toFixed(1)} ({t('provider.reviews', { count: business.reviewCount || 0 })})</span><span>{t('provider.views', { count: business.analytics?.views || 0 })} · {t('provider.inquiriesCount', { count: business.analytics?.inquiriesCount || 0 })}</span></div>
-                  <div className="mt-5 flex gap-2 border-t border-black/[0.07] pt-4 dark:border-white/10"><Link to={`/provider/edit/${business._id}`} className="btn-ghost !px-3 !py-2 flex-1 text-sm"><Pencil size={13} /> {t('common.edit')}</Link><button type="button" onClick={() => handleDelete(business._id, business.name)} aria-label={`${t('common.delete')}: ${business.name}`} className="btn-ghost !px-3 !py-2 text-sm text-danger600 dark:text-danger300"><Trash2 size={13} /> {t('common.delete')}</button></div>
+                  <div className="mt-5 flex gap-2 border-t border-black/[0.07] pt-4 dark:border-white/10"><Link to={`/provider/edit/${business._id}`} className="btn-ghost !px-3 !py-2 flex-1 text-sm"><Pencil size={13} /> {t('common.edit')}</Link><button type="button" onClick={() => handleDelete(business._id, business.name)} aria-label={`${t('common.delete')}: ${business.name}`} className="btn-ghost !px-3 !py-2 text-sm text-danger-700 dark:text-danger-300"><Trash2 size={13} /> {t('common.delete')}</button></div>
                 </article>
               );
             })}

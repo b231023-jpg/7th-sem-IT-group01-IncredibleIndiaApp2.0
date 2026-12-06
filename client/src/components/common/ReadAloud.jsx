@@ -33,7 +33,7 @@ export default function ReadAloud({ text, language, className = '' }) {
         </button>
       )}
       {status === 'error' && (
-        <button type="button" onClick={speak} className="btn-ghost !min-h-[44px] !px-3 !py-2 text-xs text-danger700 dark:text-danger300">
+        <button type="button" onClick={speak} className="btn-ghost !min-h-[44px] !px-3 !py-2 text-xs text-danger-700 dark:text-danger-300">
           {t('speech.retry')}
         </button>
       )}

@@ -64,6 +64,8 @@ the scale above).
 
 ## Usage rules
 
+- **Palette classes keep the hyphen:** always `family-shade` (`bg-navy-950`, `text-brass-500`, `border-danger-200`). A missing hyphen (`bg-navy950`) is not a generated class and renders nothing.
+- **Inverted contexts are intentional:** navy text on a light surface in dark mode happens only as `dark:bg-porcelain dark:text-navy-950` (primary buttons) and `dark:bg-brass-500 dark:text-navy-900` (logo badge). They are correct and exempt from the contrast audit.
 - **Brass on porcelain never carries small text.** Brass is a fill (with navy text on it), a border,
   an icon or a thin rule. Small brass text on light backgrounds uses `brass-700`; brass text on
   midnight uses `brass-300`.

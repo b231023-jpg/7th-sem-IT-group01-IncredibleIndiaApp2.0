@@ -34,7 +34,7 @@ export default function LiveTravelPanel({ destination }) {
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${destination.name}, ${destination.state}`)}`;
   return <div className="card p-5">
     <div className="flex items-center justify-between gap-3">
-      <h3 className="flex items-center gap-2 font-semibold"><CloudSun size={17} className="text-brass500"/> Live travel data</h3>
+      <h3 className="flex items-center gap-2 font-semibold"><CloudSun size={17} className="text-brass-700"/> Live travel data</h3>
       <button type="button" onClick={load} disabled={loading} className="btn-ghost !p-2" title="Refresh live data"><RefreshCw size={15} className={loading ? 'animate-spin' : ''}/></button>
     </div>
     {live?.nearbyPlaces?.places?.length > 0 && <div className="mt-4"><p className="text-xs font-semibold uppercase tracking-wide opacity-60">Nearby live map places</p><div className="mt-2 flex flex-wrap gap-2">{live.nearbyPlaces.places.slice(0,5).map(p => <span key={`${p.name}-${p.lat}`} className="chip !px-2 !py-1 capitalize">{p.name}</span>)}</div></div>}
@@ -46,7 +46,7 @@ export default function LiveTravelPanel({ destination }) {
       <button type="button" onClick={getRoute} disabled={routeLoading} className="btn-secondary"><Navigation size={15}/>{routeLoading ? 'Calculating…' : 'Live route from me'}</button>
       <a className="btn-ghost" href={mapsUrl} target="_blank" rel="noreferrer"><ExternalLink size={15}/> Maps</a>
     </div>
-    {route && <div className="mt-3 flex items-center gap-3 rounded-control bg-sage50 p-3 text-sm dark:bg-sage500/10"><Car size={16}/><span><strong>{route.distanceKm} km</strong> · approx. <strong>{route.durationMinutes} min</strong> driving</span></div>}
+    {route && <div className="mt-3 flex items-center gap-3 rounded-control bg-sage-50 p-3 text-sm dark:bg-sage-500/10"><Car size={16}/><span><strong>{route.distanceKm} km</strong> · approx. <strong>{route.durationMinutes} min</strong> driving</span></div>}
     <p className="mt-3 text-[11px] opacity-50">Live weather: Open-Meteo · map places: OpenStreetMap/Overpass · routing: OSRM. Travel times are estimates, not guarantees.</p>
   </div>;
 }

@@ -28,8 +28,8 @@ function StarInput({ value, onChange }) {
             size={22}
             className={
               (hover || value) >= n
-                ? 'fill-brass400 text-brass400'
-                : 'fill-transparent text-navy900/25 dark:text-porcelain/50'
+                ? 'fill-brass-400 text-brass-400'
+                : 'fill-transparent text-navy-900/65 dark:text-porcelain/50'
             }
           />
         </button>
@@ -120,7 +120,7 @@ export default function ReviewsSection({ itemType, itemId }) {
         <h2 className="font-display text-xl font-semibold">
           {t('reviews.title')}
           {summary.totalReviews > 0 && (
-            <span className="ms-2 text-sm font-normal text-navy900/50 dark:text-porcelain/50">
+            <span className="ms-2 text-sm font-normal text-navy-900/65 dark:text-porcelain/50">
               {t('reviews.summary', { rating: summary.averageRating, count: summary.totalReviews })}
             </span>
           )}
@@ -146,7 +146,7 @@ export default function ReviewsSection({ itemType, itemId }) {
       )}
 
       {isAuthenticated() && editingId && (
-        <form id="reviews-form" onSubmit={handleSubmit} className="card mb-6 space-y-3 border-brass400 p-5">
+        <form id="reviews-form" onSubmit={handleSubmit} className="card mb-6 space-y-3 border-brass-400 p-5">
           <p className="text-sm font-medium">{t('reviews.editTitle')}</p>
           <StarInput value={form.rating} onChange={(rating) => setForm((f) => ({ ...f, rating }))} />
           <textarea
@@ -176,14 +176,14 @@ export default function ReviewsSection({ itemType, itemId }) {
 
       {!isAuthenticated() && (
         <div className="card mb-6 flex items-center justify-between p-4 text-sm">
-          <span className="text-navy900/60 dark:text-porcelain/60">{t('reviews.loginPrompt')}</span>
-          <Link to="/login" className="font-medium text-brass600 hover:underline dark:text-brass300">
+          <span className="text-navy-900/65 dark:text-porcelain/60">{t('reviews.loginPrompt')}</span>
+          <Link to="/login" className="font-medium text-brass-700 hover:underline dark:text-brass-300">
             {t('reviews.loginCta')}
           </Link>
         </div>
       )}
 
-      {error && <p className="text-sm text-danger500">{t('reviews.loadError')}</p>}
+      {error && <p className="text-sm text-danger-700">{t('reviews.loadError')}</p>}
       {!error && !reviews && (
         <div className="space-y-3">
           <SkeletonLine className="h-16" />
@@ -212,10 +212,10 @@ export default function ReviewsSection({ itemType, itemId }) {
                       <Star
                         key={n}
                         size={13}
-                        className={n <= r.rating ? 'fill-brass400 text-brass400' : 'fill-transparent text-navy900/20 dark:text-porcelain/50'}
+                        className={n <= r.rating ? 'fill-brass-400 text-brass-400' : 'fill-transparent text-navy-900/65 dark:text-porcelain/50'}
                       />
                     ))}
-                    <span className="ms-1 text-xs text-navy900/40 dark:text-porcelain/50">
+                    <span className="ms-1 text-xs text-navy-900/65 dark:text-porcelain/50">
                       {new Date(r.createdAt).toLocaleDateString('en-IN')}
                     </span>
                     {r.sentiment && (
@@ -226,7 +226,7 @@ export default function ReviewsSection({ itemType, itemId }) {
                           r.sentiment === 'positive'
                             ? 'bg-sage-100 text-sage-800 dark:bg-sage-500/20 dark:text-sage-100'
                             : r.sentiment === 'negative'
-                              ? 'bg-danger100 text-danger800 dark:bg-danger500/15 dark:text-danger200'
+                              ? 'bg-danger-100 text-danger-800 dark:bg-danger-500/15 dark:text-danger-200'
                               : 'bg-mist text-navy-900 dark:bg-white/10 dark:text-porcelain'
                         }`}
                       >
@@ -240,13 +240,13 @@ export default function ReviewsSection({ itemType, itemId }) {
                     <button type="button" onClick={() => startEdit(r)} aria-label={t('reviews.editLabel')} className="rounded-full p-1.5 hover:bg-black/5 dark:hover:bg-white/10">
                       <Pencil size={13} />
                     </button>
-                    <button type="button" onClick={() => handleDelete(r._id)} aria-label={t('reviews.deleteLabel')} className="rounded-full p-1.5 text-danger500 hover:bg-danger500/10">
+                    <button type="button" onClick={() => handleDelete(r._id)} aria-label={t('reviews.deleteLabel')} className="rounded-full p-1.5 text-danger-700 hover:bg-danger-500/10">
                       <Trash2 size={13} />
                     </button>
                   </div>
                 )}
               </div>
-              <p className="mt-2 text-sm text-navy900/75 dark:text-porcelain/75">{r.comment}</p>
+              <p className="mt-2 text-sm text-navy-900/75 dark:text-porcelain/75">{r.comment}</p>
             </motion.div>
           ))}
         </AnimatePresence>

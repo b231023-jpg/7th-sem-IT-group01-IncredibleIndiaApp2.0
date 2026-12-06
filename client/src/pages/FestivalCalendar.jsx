@@ -156,7 +156,7 @@ export default function FestivalCalendar() {
             </label>
             <button type="button" onClick={clearFilters} className="btn-secondary min-h-[44px]">{t('events.clearFilters')}</button>
           </div>
-          {metaError && <p className="mt-3 text-sm text-danger600 dark:text-danger300">{t('events.filterLoadError')}</p>}
+          {metaError && <p className="mt-3 text-sm text-danger-700 dark:text-danger-300">{t('events.filterLoadError')}</p>}
         </section>
 
         <section className="mt-8 overflow-hidden rounded-card border border-black/[0.07] bg-white dark:border-white/10 dark:bg-white/[0.04]" aria-label={t('events.calendarLabel', { month: monthLabel })}>

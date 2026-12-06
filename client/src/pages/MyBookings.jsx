@@ -16,8 +16,8 @@ const STATUS_STYLES = {
   confirmed: 'bg-sage-100 text-sage-800 dark:bg-sage-500/20 dark:text-sage-100',
   accepted: 'bg-sage-100 text-sage-800 dark:bg-sage-500/20 dark:text-sage-100',
   completed: 'bg-mist text-navy-950 dark:bg-white/10 dark:text-porcelain',
-  cancelled: 'bg-danger100 text-danger800 dark:bg-danger500/15 dark:text-danger200',
-  declined: 'bg-danger100 text-danger800 dark:bg-danger500/15 dark:text-danger200',
+  cancelled: 'bg-danger-100 text-danger-800 dark:bg-danger-500/15 dark:text-danger-200',
+  declined: 'bg-danger-100 text-danger-800 dark:bg-danger-500/15 dark:text-danger-200',
 };
 
 export default function MyBookings() {
@@ -119,7 +119,7 @@ export default function MyBookings() {
                       type="button"
                       onClick={() => cancel(booking)}
                       disabled={cancellingId === booking._id}
-                      className="btn-ghost !py-2 text-sm text-danger700 dark:text-danger300"
+                      className="btn-ghost !py-2 text-sm text-danger-700 dark:text-danger-300"
                     >
                       <XCircle size={15} aria-hidden="true" /> {cancellingId === booking._id ? t('bookings.cancelling') : t('bookings.cancel')}
                     </button>

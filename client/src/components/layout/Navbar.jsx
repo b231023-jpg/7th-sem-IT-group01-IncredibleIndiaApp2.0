@@ -44,10 +44,10 @@ export default function Navbar() {
   const navLinkClass = ({ isActive }) =>
     `relative px-1 py-2 text-sm font-medium transition-colors ${
       isActive
-        ? overHero ? 'text-white' : 'text-brass600 dark:text-brass300'
+        ? overHero ? 'text-white' : 'text-brass-700 dark:text-brass-300'
         : overHero
           ? 'text-white/80 hover:text-white'
-          : 'text-navy800/80 dark:text-porcelain/80 hover:text-navy900 dark:hover:text-white'
+          : 'text-navy-800/80 dark:text-porcelain/80 hover:text-navy-900 dark:hover:text-white'
     }`;
 
   const links = [
@@ -78,13 +78,13 @@ export default function Navbar() {
         <Link
           to="/"
           className={`flex items-center gap-2 font-display text-lg font-semibold transition-colors ${
-            overHero ? 'text-white' : 'text-navy900 dark:text-white'
+            overHero ? 'text-white' : 'text-navy-900 dark:text-white'
           }`}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy800 text-brass400 dark:bg-brass500 dark:text-navy900">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-800 text-brass-400 dark:bg-brass-500 dark:text-navy-900">
             <Compass size={18} />
           </span>
-          Incredible <span className="text-brass500">India</span>
+          Incredible <span className={overHero ? 'text-brass-300' : 'text-brass-700'}>India</span>
         </Link>
 
         <div className="hidden items-center gap-6 lg:flex">
@@ -97,7 +97,7 @@ export default function Navbar() {
                     <motion.span
                       layoutId="nav-underline"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className={`absolute -bottom-0.5 left-0 right-0 h-0.5 rounded-full ${overHero ? 'bg-white' : 'bg-brass500'}`}
+                      className={`absolute -bottom-0.5 left-0 right-0 h-0.5 rounded-full ${overHero ? 'bg-white' : 'bg-brass-500'}`}
                     />
                   )}
                 </>
@@ -124,7 +124,7 @@ export default function Navbar() {
                     : 'border-black/10 hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/5'
                 }`}
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brass500 text-sm font-semibold text-navy900">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brass-500 text-sm font-semibold text-navy-900">
                   {user?.name?.[0]?.toUpperCase() || 'U'}
                 </span>
                 <span className="text-sm font-medium">{user?.name?.split(' ')[0]}</span>
@@ -153,7 +153,7 @@ export default function Navbar() {
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="flex w-full items-center gap-2 rounded-control px-3 py-2 text-start text-sm text-danger500 hover:bg-danger500/10"
+                      className="flex w-full items-center gap-2 rounded-control px-3 py-2 text-start text-sm text-danger-700 hover:bg-danger-500/10"
                     >
                       <LogOut size={15} /> {t('nav.logout')}
                     </button>
@@ -166,7 +166,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className={`lg:hidden transition-colors ${overHero ? 'text-white' : 'text-navy900 dark:text-white'}`}
+          className={`lg:hidden transition-colors ${overHero ? 'text-white' : 'text-navy-900 dark:text-white'}`}
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
@@ -222,7 +222,7 @@ export default function Navbar() {
                       setMobileOpen(false);
                       handleLogout();
                     }}
-                    className="rounded-control px-3 py-2.5 text-start text-sm text-danger500 hover:bg-danger500/10"
+                    className="rounded-control px-3 py-2.5 text-start text-sm text-danger-700 hover:bg-danger-500/10"
                   >
                     {t('nav.logout')}
                   </button>

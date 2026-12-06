@@ -216,7 +216,7 @@ export default function Explore() {
               </label>
             </div>
           )}
-          {metaError && <p className="mt-3 text-xs text-danger600 dark:text-danger300">{t('catalogue.filterLoadError')}</p>}
+          {metaError && <p className="mt-3 text-xs text-danger-700 dark:text-danger-300">{t('catalogue.filterLoadError')}</p>}
 
           {activeFilters.length > 0 && (
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-black/10 pt-4 dark:border-white/10">

@@ -7,7 +7,7 @@ import { formatINR } from '../../utils/constants';
 const STATUS_STYLES = {
   upcoming: 'bg-mist text-navy-900 dark:bg-white/10 dark:text-porcelain',
   completed: 'bg-sage-100 text-sage-800 dark:bg-sage-500/15 dark:text-sage-200',
-  cancelled: 'bg-danger50 text-danger700 dark:bg-danger500/10 dark:text-danger300',
+  cancelled: 'bg-danger-50 text-danger-700 dark:bg-danger-500/10 dark:text-danger-300',
 };
 
 export default function TripCard({ trip, index = 0, onDelete, onShare }) {
@@ -53,7 +53,7 @@ export default function TripCard({ trip, index = 0, onDelete, onShare }) {
           </button>
         )}
         {onDelete && (
-          <button type="button" onClick={() => onDelete(trip._id)} className="btn-ghost !px-4 !py-2 text-sm text-danger600 dark:text-danger300" aria-label={`${t('common.delete')}: ${trip.title}`}>
+          <button type="button" onClick={() => onDelete(trip._id)} className="btn-ghost !px-4 !py-2 text-sm text-danger-700 dark:text-danger-300" aria-label={`${t('common.delete')}: ${trip.title}`}>
             <Trash2 size={14} /> {t('common.delete')}
           </button>
         )}

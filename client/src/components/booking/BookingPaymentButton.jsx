@@ -92,7 +92,7 @@ export default function BookingPaymentButton({ booking, onPaid, className = 'btn
       <button type="button" onClick={pay} disabled={loading} className={className}>
         {loading ? t('bookings.startingPayment') : t('bookings.payNow')}
       </button>
-      {message && <p className="mt-2 text-xs leading-5 text-danger700 dark:text-danger300">{message}</p>}
+      {message && <p className="mt-2 text-xs leading-5 text-danger-700 dark:text-danger-300">{message}</p>}
     </div>
   );
 }

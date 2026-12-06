@@ -31,7 +31,7 @@ export default function OfflineIndicator() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -40, opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="sticky top-0 z-50 flex items-center justify-center gap-2 bg-navy900 px-4 py-2 text-center text-xs font-medium text-white"
+          className="sticky top-0 z-50 flex items-center justify-center gap-2 bg-navy-900 px-4 py-2 text-center text-xs font-medium text-white"
           role="status"
         >
           <WifiOff size={13} /> You're offline — pages and data you've already viewed are still available.

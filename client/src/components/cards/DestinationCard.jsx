@@ -22,7 +22,7 @@ export default function DestinationCard({ destination, onSave, saved, index = 0,
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.45, delay: (index % 6) * 0.06 }}
-      className="card group overflow-hidden transition-shadow duration-300 hover:shadow-glass hover:shadow-navy900/10 dark:hover:shadow-black/40"
+      className="card group overflow-hidden transition-shadow duration-300 hover:shadow-glass hover:shadow-navy-900/10 dark:hover:shadow-black/40"
     >
       <div className="relative">
         <Link to={`/destination/${destination.slug || destination._id}`} className="block" aria-label={destination.name}>

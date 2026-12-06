@@ -88,7 +88,7 @@ export default function Saved() {
                   <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
                     {item.itemType === 'destination' && <button type="button" aria-pressed={compareIds.includes(item._id)} onClick={() => setCompareIds((current) => current.includes(item._id) ? current.filter((id) => id !== item._id) : current.length < 3 ? [...current, item._id] : current)} className={`rounded-control border px-3 py-2 text-xs font-medium ${compareIds.includes(item._id) ? 'border-sage-600 bg-sage-600 text-white' : 'border-black/10 dark:border-white/10'}`}>{t('saved.compare')}</button>}
                     <Link to={TYPE_ROUTES[item.itemType](item.itemId)} aria-label={t('saved.viewItem', { name: item.itemName })} className="btn-ghost !px-3 !py-2 text-sm">{t('saved.view')}<ArrowRight size={13} className="rtl:rotate-180" /></Link>
-                    <button type="button" onClick={() => handleRemove(item._id)} aria-label={t('saved.removeItem', { name: item.itemName })} className="btn-ghost !p-2 text-danger600 dark:text-danger300"><Trash2 size={15} /></button>
+                    <button type="button" onClick={() => handleRemove(item._id)} aria-label={t('saved.removeItem', { name: item.itemName })} className="btn-ghost !p-2 text-danger-700 dark:text-danger-300"><Trash2 size={15} /></button>
                   </div>
                 </article>
               ))}

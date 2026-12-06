@@ -214,7 +214,7 @@ export default function BookingDialog({ open, onClose, mode, item }) {
               />
             </label>
 
-            {error && <p className="text-sm text-danger700 dark:text-danger300" role="alert">{error}</p>}
+            {error && <p className="text-sm text-danger-700 dark:text-danger-300" role="alert">{error}</p>}
 
             <div className="flex flex-wrap gap-2">
               <button type="submit" disabled={submitting} className="btn-primary">

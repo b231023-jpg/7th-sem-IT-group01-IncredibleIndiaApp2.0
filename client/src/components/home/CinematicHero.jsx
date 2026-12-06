@@ -76,7 +76,7 @@ export default function CinematicHero() {
     <section
       id="discover"
       style={{ marginTop: 'calc(var(--navbar-height, 68px) * -1)' }}
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-navy950"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-navy-950"
     >
       <div className="absolute inset-0">
         <img
@@ -112,9 +112,9 @@ export default function CinematicHero() {
           <source src={primarySource} type={primaryType} />
           <source src={fallbackSource} type="video/mp4" />
         </video>
-        <div className="pointer-events-none absolute inset-0 bg-navy950/30 sm:bg-transparent" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy950/90 via-navy950/55 to-navy950/45 sm:via-navy950/45 sm:to-navy950/10" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy950/90 via-transparent to-black/45" />
+        <div className="pointer-events-none absolute inset-0 bg-navy-950/30 sm:bg-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/55 to-navy-950/45 sm:via-navy-950/45 sm:to-navy-950/10" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-black/45" />
       </div>
 
       <div className="hero-content relative mx-auto w-full max-w-7xl px-4 pb-32 pt-28 sm:px-6 sm:pb-28 lg:px-8 lg:pb-24">

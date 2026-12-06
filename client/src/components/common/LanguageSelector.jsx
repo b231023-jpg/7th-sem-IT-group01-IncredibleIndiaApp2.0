@@ -29,7 +29,7 @@ export default function LanguageSelector({ overHero = false }) {
         aria-expanded={open}
         aria-label={t('language.selectLanguage')}
         className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-sm transition-colors ${
-          overHero ? 'text-white hover:bg-white/10' : 'text-navy800 hover:bg-black/5 dark:text-porcelain dark:hover:bg-white/5'
+          overHero ? 'text-white hover:bg-white/10' : 'text-navy-800 hover:bg-black/5 dark:text-porcelain dark:hover:bg-white/5'
         }`}
       >
         <Globe size={16} />
@@ -59,9 +59,9 @@ export default function LanguageSelector({ overHero = false }) {
                 >
                   <span className="flex flex-col items-start leading-tight">
                     <span>{lang.native}</span>
-                    <span className="text-xs text-navy900/40 dark:text-porcelain/50">{lang.label}</span>
+                    <span className="text-xs text-navy-900/65 dark:text-porcelain/50">{lang.label}</span>
                   </span>
-                  {lang.code === current.code && <Check size={14} className="text-brass500" />}
+                  {lang.code === current.code && <Check size={14} className="text-brass-700" />}
                 </button>
               </li>
             ))}
