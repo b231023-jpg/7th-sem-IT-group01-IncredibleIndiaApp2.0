@@ -15,6 +15,29 @@ inspecting the actual code and routes, not on UI presence alone.
 
 ---
 
+## Step 0 verification (2026-12-06)
+
+Verified with code inspection plus a real Chromium browser (Playwright driving the
+installed Chrome) at **375×812, 768×1024 and 1440×900**. Every listed page was
+loaded, measured for horizontal overflow and screenshotted; public gallery,
+Explore filter, voice and navigation behaviour was exercised. No page produced a
+console error or horizontal overflow at any of the three widths.
+
+| # | Requirement | Status | Evidence |
+| --- | --- | --- | --- |
+| 1 | Language-aware voice input | **PARTIAL** | `client/src/hooks/useVoiceInput.js` sets `recognition.lang`; `Planner.jsx` maps the selected UI locale (`VOICE_LOCALES`) and only renders the mic when `SpeechRecognition` exists. Browser check: `SpeechRecognition` present, mic button labelled “Search by voice”. Not complete: mapping covers only the current 15 locales, and there is no per-language voice-availability check or mic on other search surfaces. Real microphone input was not available in the headless test. |
+| 2 | Accessibility: font size, contrast, keyboard, focus, labels, dialogs | **PARTIAL** | Global `:focus-visible` ring in `index.css`; gallery `<dialog>` opens, traps focus, closes with Escape and returns focus (browser-verified). Home scan found 0 images without `alt`, 0 unlabeled buttons and 0 unlabeled inputs. **Missing:** font-size control and high-contrast mode (no DOM controls found). Full keyboard traversal audit still outstanding. |
+| 3 | Mobile destination-detail hero fix | **DONE** | `DetailHero.jsx` uses `min-h-[22rem] sm:min-h-[30rem] lg:min-h-[34rem]` with `pt-24`; browser screenshots at 375 and 768 show the title, badges, rating and gallery button fully visible with no overflow or navbar collision. |
+| 4 | Redesign status of provider, admin, auth, about, contact, business, hotel, experience, guides, dashboard | **DONE** | Real screenshots at 375/768/1440 for `/provider`, `/provider/new`, `/provider/inquiries`, `/provider/analytics`, `/admin`, `/admin/users`, `/admin/businesses`, `/login`, `/register`, `/about`, `/contact`, `/businesses`, `/hotels/:id`, `/experience/:id`, `/guides`, `/dashboard`. All use the shared navy/porcelain/brass tokens, Cormorant/Manrope type, cards, responsive grids and empty states. |
+| 5 | External booking links with “you are leaving YatraMitra” notice | **MISSING** | Only Google Maps (`LiveTravelPanel`) and WhatsApp inquiry links exist. Browser scan of a destination page found one `target="_blank"` Maps link, no hotel/tour/train/flight partner links and no leaving notice. |
+| 6 | Destination Leaflet map and photo gallery with lightbox | **PARTIAL** | Gallery is complete and verified: `PhotoGallery.jsx` opens a native dialog, arrow-key navigation works, focus returns on close. Leaflet is not installed and `.leaflet-container` is absent from the destination page. |
+| 7 | Explore filters: state + category + season together | **DONE** | `Explore.jsx` keeps all filters in URL params. Browser test selected `state=Rajasthan`, `category=History`, `season=winter`; URL became `/explore?state=Rajasthan&category=History&season=winter` and 2 matching destination cards rendered. |
+| 8 | Wishlist/saved-item bonus and “Why we suggest this” reasons | **PARTIAL** | `recommendationService.js` already generates real interest/budget/season/hidden-gem reasons, and `/api/ai/recommend` returns them. **Missing:** saved items are not read by the recommender, and `Dashboard.jsx` discards `reasons`, so no reason line is shown. |
+| 9 | Image/video optimisation, lazy loading, code-splitting, PWA/offline | **PARTIAL** | `App.jsx` lazy-loads every route; `vite.config.js` splits vendor chunks and configures `vite-plugin-pwa` with app-shell precache plus API/photo runtime caching. `Scene.jsx`, `PhotoGallery.jsx` and attraction images lazy-load; hero poster is eager with `fetchPriority="high"`. **Missing:** no responsive `srcset`/intrinsic dimensions for all photos, no image compression pipeline, and offline support is limited to previously visited data. |
+| 10 | Hero fallback and poster on slow/mobile connections | **DONE** | `CinematicHero.jsx` uses a mobile/desktop WebP poster, `preload="metadata"`, mobile MP4 vs desktop WebM, a desktop MP4 fallback source, `onError` → poster-only state, reduced-motion opt-in and an explicit “video unavailable” status. |
+
+---
+
 ## 0. Completed foundation (do not redo)
 
 | Item | Status | Evidence |
