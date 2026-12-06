@@ -7,6 +7,8 @@ import { formatINR } from '../utils/constants';
 import { SkeletonLine } from '../components/common/Skeleton';
 import ErrorState from '../components/common/ErrorState';
 import ItineraryTimeline from '../components/trip/ItineraryTimeline';
+import BudgetSplitter from '../components/trip/BudgetSplitter';
+import PackingChecklist from '../components/trip/PackingChecklist';
 import ShareTripDialog from '../components/trip/ShareTripDialog';
 
 export default function TripDetails() {
@@ -80,7 +82,11 @@ export default function TripDetails() {
         </div>
       </section>
 
-      <ItineraryTimeline trip={trip} />
+      <ItineraryTimeline trip={trip} editable onReordered={(nextTrip) => setTrip(nextTrip)} />
+
+      <BudgetSplitter tripId={trip._id} />
+
+      <PackingChecklist tripId={trip._id} initialItems={trip.packingList || []} />
 
       <ShareTripDialog
         trip={trip}

@@ -13,6 +13,33 @@ const dayPlanSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const participantSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true, maxlength: 60 },
+  },
+  { timestamps: false }
+);
+
+const expenseSchema = new mongoose.Schema(
+  {
+    description: { type: String, required: true, trim: true, maxlength: 120 },
+    amountINR: { type: Number, required: true, min: 0, max: 10000000 },
+    // Reference to a participant subdocument id; the API validates it.
+    paidBy: { type: mongoose.Schema.Types.ObjectId, required: true },
+    // Empty means "split across every participant".
+    sharedWith: [{ type: mongoose.Schema.Types.ObjectId }],
+  },
+  { timestamps: true }
+);
+
+const packingItemSchema = new mongoose.Schema(
+  {
+    label: { type: String, required: true, trim: true, maxlength: 80 },
+    checked: { type: Boolean, default: false },
+  },
+  { timestamps: false }
+);
+
 const tripSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
@@ -29,6 +56,11 @@ const tripSchema = new mongoose.Schema(
     itinerary: [dayPlanSchema],
     status: { type: String, enum: ['upcoming', 'completed', 'cancelled'], default: 'upcoming' },
     safetyNotes: { type: String, default: '' },
+    // Planning tools. Order of itinerary is the array order below; `day` is
+    // kept in sync by the reorder endpoint so both always agree.
+    participants: [participantSchema],
+    expenses: [expenseSchema],
+    packingList: [packingItemSchema],
     generatedBy: { type: String, enum: ['local-engine', 'external-ai'], default: 'local-engine' },
     // Trip sharing. A share link is only live while shareEnabled is true.
     // shareVisibility controls whether anyone with the link can open it

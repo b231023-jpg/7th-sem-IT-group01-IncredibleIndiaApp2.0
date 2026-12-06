@@ -71,6 +71,35 @@ and four charts rendered real seeded numbers.
 
 ---
 
+## Phase C — traveller planning tools (finished 2026-12-06)
+
+| Area | Endpoint(s) | Behaviour |
+| --- | --- | --- |
+| Budget splitter | `GET /api/trips/:id/budget`, `PUT …/participants`, `POST …/expenses`, `DELETE …/expenses/:expenseId` | 1–20 named participants (unique, 60 chars); expenses 0–1e7 with a payer and per-expense split set (empty = everyone); id reuse keeps surviving people's expenses; removing a person drops their expenses; balances and ≤ n−1 greedy transfers, rounded to paisa. |
+| Packing checklist | `PUT /api/trips/:id/packing` | Up to 100 items, trimmed, de-duplicated and checked state kept; suggestions are a general list, not a safety guarantee (stated in the UI). |
+| Itinerary order | `PUT /api/trips/:id/itinerary/order` | `order` must be a permutation of the current day numbers; days are reordered and renumbered 1..n, stored in array order so a refresh keeps it; also read by the public share page. |
+
+All routes are owner-only (`403` for other signed-in users) and covered by 7 new tests in `server/test/tripTools.test.js`
+(permissions, participant validation, split maths and transfers, expense validation/deletion, participant removal,
+packing validation/persistence, reorder validation/renumbering/persistence and the shared payload).
+
+UI: new `BudgetSplitter` and `PackingChecklist` cards and an editable `ItineraryTimeline` on `/trip/:id`, with a native
+confirm-free optimistic save that rolls back on failure, toasts, loading/error states and 44 `tripTools.*` strings.
+
+Verified: server `npm test` **42/42** (35 previous + 7 new); `npm run build` and `npm run lint` (0 errors, 42 warnings —
+the new ones are the same `set-state-in-effect` compiler note). In Chromium at **375/768/1440** the trip page had
+**0 horizontal overflow, 0 console errors** and rendered both cards at every width. Real flows: added Asha and Ravi,
+logged Hotel ₹3,000, saw “Asha is owed ₹1,500 / Ravi owes ₹1,500 / Ravi → Asha ₹1,500”; added the suggested packing
+list and checked one item (progress “1 of 10 packed”) with 1 checked item in MongoDB; reordered with the keyboard buttons
+and by a real HTML5 drag, and the new order survived a reload and matched the stored itinerary. Test trips were deleted
+from the dev database afterwards.
+
+Limits: drag was verified in desktop Chromium; touch users rely on the move buttons (an accessible alternative that the
+component documents). Budget totals are not a payment ledger and nothing is transferred — the screen only suggests who
+should pay whom.
+
+---
+
 ## Phase A2 — design consistency (finished 2026-12-06)
 
 Visual-only pass; no page structure or behaviour was changed.
@@ -165,10 +194,10 @@ deleted afterwards.
 | Map of nearby hospitals/police/ATMs | ⛔ | No OSM safety-services query, map, or directions |
 | State-specific emergency contacts | ⛔ | Only national numbers + generic checklist (`Safety.jsx`) |
 | National vs state emergency numbers clearly separated | 🟡 | National numbers separated; no state data exists |
-| Group budget splitter | ⛔ | No participants, expenses, balances, or settlements |
-| Packing checklist per trip | ⛔ | Only a browser-local general safety checklist exists |
-| Drag-and-drop itinerary reordering | ⛔ | No drag library, reorder UI, or persistence |
-| Itinerary order survives refresh | ⛔ | Depends on reordering feature |
+| Group budget splitter | ✅ | **Phase C:** trip participants, expenses with a payer and equal split, per-person balances and greedy settlement transfers (`GET /api/trips/:id/budget`, `PUT …/participants`, `POST/DELETE …/expenses`). Browser-verified ₹1,500 owed → suggested transfer. |
+| Packing checklist per trip | ✅ | **Phase C:** saved per-trip list with suggestions, check/uncheck, add/remove and progress; persists through `PUT /api/trips/:id/packing`. Browser-verified 1 of 10 packed after reload. |
+| Drag-and-drop itinerary reordering | ✅ | **Phase C:** native HTML5 drag on desktop plus labelled move up/down buttons for keyboard/touch; saves through `PUT /api/trips/:id/itinerary/order`. |
+| Itinerary order survives refresh | ✅ | **Phase C:** verified by dragging day 1 onto day 3 (`Alpha → Bravo, Charlie, Alpha`), reloading, and reading the same order from MongoDB. |
 
 ---
 
