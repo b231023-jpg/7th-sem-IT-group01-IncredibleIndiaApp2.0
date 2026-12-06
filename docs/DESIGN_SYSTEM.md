@@ -1,0 +1,104 @@
+# Incredible India — Design System
+
+Direction: **modern Indian luxury with a cool contemporary travel feel** — premium, calm, editorial.
+This file is the source of truth for colour, type, radius, shadow and contrast. Every new screen
+must use these tokens and fonts from the start.
+
+## Colour tokens
+
+Defined in `client/tailwind.config.js`; the base values are mirrored as CSS variables in
+`client/src/index.css` and as a JS mirror in `client/src/utils/palette.js` (only for values that
+cannot be expressed as a CSS class, such as the Razorpay checkout theme or a Leaflet marker).
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| `navy-950` (midnight) | `#111c2e` | Primary dark surface, navigation, footers, dark-mode page |
+| `navy-900` / `navy-800` | `#152239` / `#1a2a40` | Raised dark surfaces, dark headings |
+| `porcelain` | `#f5f4ef` | Main page background, light text on midnight |
+| `mist` | `#dce5e8` | Secondary backgrounds, quiet sections, default border |
+| `brass-500` (champagne) | `#b49a70` | Premium accent: fills, thin rules, icons, focus ring |
+| `brass-300` | `#cfb995` | Brass text/icons **on midnight only** |
+| `brass-700` | `#786749` | Brass small text **on light backgrounds** (4.97:1) |
+| `sage-500` (forest) | `#526d66` | Nature, sustainability, supporting accents |
+| `slate-500` (slate blue) | `#758397` | Secondary accent — large text and icons only |
+| `danger-700`, `danger-50` | `#b91c1c`, `#fef2f2` | Errors, destructive actions |
+| `warning-900`, `warning-50` | `#78350f`, `#fffbeb` | Caution, private/unavailable notices |
+
+Intended visible-page distribution: **~65% porcelain and light neutrals, ~25% midnight navy,
+~7% sage + slate, ~3% brass**.
+
+Status colours are semantic (`danger`, `warning`) — never `red-*` or `amber-*` in components.
+The legacy aliases (`brand-*`, `saffron-*`, `jade-*`, `stone-*`) were removed from the Tailwind
+config; nothing uses them any more.
+
+## Typography
+
+| Role | Font | Notes |
+| --- | --- | --- |
+| Headings, page titles, card titles, quotes | **Cormorant Garamond** (`font-display`) | Weights 400–700; `text-wrap: balance` on h1–h4 |
+| Body, UI, buttons, menus, labels, tables | **Manrope** (`font-sans`) | Weights 400–800; body is `antialiased` |
+
+Both are loaded in `client/index.html` with `display=swap` and preconnect. The stacks include
+Noto fallbacks for the scripts already supported (Bengali, Devanagari, Gujarati, Gurmukhi, Kannada,
+Malayalam, Odia, Tamil, Telugu, Nastaliq Urdu). Phase F adds the remaining scripts and loads their
+Noto families on demand. Do not introduce a third typeface.
+
+## Radius scale
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `rounded-control` | 0.875rem | Buttons, inputs, chips, small cards, dialog rows |
+| `rounded-card` | 1.5rem | Cards, panels, dialogs, media frames |
+| `rounded-full` | — | Avatars, icon buttons, pills, counters only |
+
+## Shadow scale
+
+| Token | Use |
+| --- | --- |
+| `shadow-sm` | Resting cards and controls |
+| `shadow-raise` / `shadow-raise-dark` | Hover elevation only |
+| `shadow-glass` / `shadow-glass-dark` | Dialogs and floating panels |
+
+No `shadow-md`, `shadow-lg`, `shadow-xl` or `shadow-2xl` in components (build-time only through
+the scale above).
+
+## Usage rules
+
+- **Brass on porcelain never carries small text.** Brass is a fill (with navy text on it), a border,
+  an icon or a thin rule. Small brass text on light backgrounds uses `brass-700`; brass text on
+  midnight uses `brass-300`.
+- **Slate on porcelain is limited to large text and icons.** Small copy uses navy or brass-700.
+- **Muted text floors:** `text-navy-800/70`, `text-navy-900/65`, `text-navy-950/65`,
+  `text-porcelain/50`. Anything lower fails AA and must not be added.
+- **Dark mode is derived from midnight navy**, not neutral grey: page `navy-950`, raised surface
+  `white/[0.04]`, border `white/10`, body text `porcelain`.
+- Dialogs are native `<dialog>` with a labelled title, focus trap and Escape handling; reduced motion
+  is respected globally.
+- Every user-facing string lives in `client/src/i18n/locales/en.json`.
+
+## Contrast notes (WCAG AA)
+
+| Pair | Ratio | Allowed |
+| --- | --- | --- |
+| porcelain on navy-950 | 15.5:1 | any text |
+| navy-800/70 on porcelain | 5.25:1 | small text |
+| navy-900/65 on porcelain | 4.85:1 | small text |
+| navy-950/65 on porcelain | 5.14:1 | small text |
+| brass-300 on navy-950 | 8.97:1 | any text |
+| brass-500 on navy-950 | 6.34:1 | any text |
+| brass-700 on porcelain | 4.97:1 | small text |
+| sage-700 on porcelain | 8.86:1 | any text |
+| slate-600 on porcelain | 4.85:1 | small text |
+| danger-700 on danger-50 | 5.91:1 | any text |
+| danger-300 on navy-950 | 9.00:1 | any text |
+| warning-900 on warning-50 | 8.75:1 | any text |
+
+`slate-500` on porcelain is **3.5:1** and is therefore limited to large text and icons. It is not
+allowed for small copy.
+
+## Illustration palette (intentional exception)
+
+`client/src/components/visuals/Scene.jsx` contains a hand-authored travel-poster palette (deep
+greens, lake blues, fort browns) for the illustrated destination fallback. These are artwork, not UI
+tokens, and are intentionally outside the token set; the shared brass sun glow uses `palette.js`.
+If the illustrations are ever retouched, keep them in the same muted, low-saturation family.

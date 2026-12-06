@@ -5,6 +5,7 @@ import { CreditCard, MessageCircle } from 'lucide-react';
 import api from '../../services/api';
 import useAuthStore from '../../store/authStore';
 import { formatINR, buildWhatsAppLink } from '../../utils/constants';
+import { PALETTE } from '../../utils/palette';
 
 /**
  * Books an experience/hotel via Razorpay checkout if the backend has
@@ -58,7 +59,7 @@ export default function BookingButton({ itemType, itemId, itemName, amountINR, c
         description: itemName,
         order_id: order.orderId,
         prefill: { name: user?.name, email: user?.email },
-        theme: { color: '#b49a70' },
+        theme: { color: PALETTE.brass[500] },
         handler: async (response) => {
           try {
             await api.post('/payments/verify', {

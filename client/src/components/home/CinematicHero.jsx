@@ -76,7 +76,7 @@ export default function CinematicHero() {
     <section
       id="discover"
       style={{ marginTop: 'calc(var(--navbar-height, 68px) * -1)' }}
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-brand-950"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-navy950"
     >
       <div className="absolute inset-0">
         <img
@@ -112,9 +112,9 @@ export default function CinematicHero() {
           <source src={primarySource} type={primaryType} />
           <source src={fallbackSource} type="video/mp4" />
         </video>
-        <div className="pointer-events-none absolute inset-0 bg-brand-950/30 sm:bg-transparent" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brand-950/90 via-brand-950/55 to-brand-950/45 sm:via-brand-950/45 sm:to-brand-950/10" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-950/90 via-transparent to-black/45" />
+        <div className="pointer-events-none absolute inset-0 bg-navy950/30 sm:bg-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy950/90 via-navy950/55 to-navy950/45 sm:via-navy950/45 sm:to-navy950/10" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy950/90 via-transparent to-black/45" />
       </div>
 
       <div className="hero-content relative mx-auto w-full max-w-7xl px-4 pb-32 pt-28 sm:px-6 sm:pb-28 lg:px-8 lg:pb-24">
@@ -140,7 +140,7 @@ export default function CinematicHero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="hero-actions mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
-            <Link to="/planner" className="hero-primary btn-primary !px-7 !py-3.5 !text-base shadow-lg shadow-black/20">
+            <Link to="/planner" className="hero-primary btn-primary !px-7 !py-3.5 !text-base shadow-raise shadow-black/20">
               <Sparkles size={16} aria-hidden="true" />
               {t('home.ctaPlan')}
               <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />

@@ -59,7 +59,7 @@ const AdminFeedback = lazy(() => import('./pages/admin/AdminFeedback'));
 function RouteFallback() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center">
-      <Spinner size={28} className="text-brass-600 dark:text-brass-300" />
+      <Spinner size={28} className="text-brass-700 dark:text-brass-300" />
     </div>
   );
 }

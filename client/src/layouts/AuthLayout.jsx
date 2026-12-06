@@ -40,7 +40,7 @@ export default function AuthLayout() {
           <div className="rounded-card border border-black/[0.07] bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/[0.04] sm:p-8">
             <Outlet />
           </div>
-          <p className="mt-6 text-center text-xs leading-5 text-navy-800/50 dark:text-porcelain/50">{t('auth.layoutFooter')}</p>
+          <p className="mt-6 text-center text-xs leading-5 text-navy-800/70 dark:text-porcelain/50">{t('auth.layoutFooter')}</p>
         </div>
       </main>
     </div>

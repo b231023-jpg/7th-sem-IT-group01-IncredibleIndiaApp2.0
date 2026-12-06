@@ -11,7 +11,7 @@ export default function EmptyState({ icon: Icon, title, description, action }) {
     >
       {Icon && <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-control bg-mist text-sage-700 dark:bg-white/10 dark:text-sage-200"><Icon size={25} /></div>}
       <h3 className="font-display text-xl font-semibold">{title}</h3>
-      {description && <p className="mt-2 max-w-sm text-sm leading-6 text-navy-800/60 dark:text-porcelain/60">{description}</p>}
+      {description && <p className="mt-2 max-w-sm text-sm leading-6 text-navy-800/70 dark:text-porcelain/60">{description}</p>}
       {action && <div className="mt-6">{action}</div>}
     </motion.div>
   );

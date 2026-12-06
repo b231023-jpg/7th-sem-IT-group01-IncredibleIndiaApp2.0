@@ -179,7 +179,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
         if (event.target === dialogRef.current) closeDialog();
       }}
       aria-labelledby="share-trip-title"
-      className="m-auto w-[min(94vw,34rem)] max-h-[90vh] overflow-y-auto rounded-card border border-black/10 bg-porcelain p-0 text-navy-950 shadow-2xl backdrop:bg-navy-950/60 dark:border-white/10 dark:bg-navy-900 dark:text-porcelain"
+      className="m-auto w-[min(94vw,34rem)] max-h-[90vh] overflow-y-auto rounded-card border border-black/10 bg-porcelain p-0 text-navy-950 shadow-glass backdrop:bg-navy-950/60 dark:border-white/10 dark:bg-navy-900 dark:text-porcelain"
     >
       <div className="flex items-start justify-between gap-4 border-b border-black/10 p-5 sm:p-6 dark:border-white/10">
         <div>
@@ -210,7 +210,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
         )}
 
         {loadError && !loading && (
-          <div role="alert" className="rounded-control border border-red-300/60 bg-red-50 p-4 text-sm text-red-800 dark:border-red-400/30 dark:bg-red-500/10 dark:text-red-200">
+          <div role="alert" className="rounded-control border border-danger300/60 bg-danger50 p-4 text-sm text-danger800 dark:border-danger400/30 dark:bg-danger500/10 dark:text-danger200">
             <p>{t('share.loadError')}</p>
             <button
               type="button"
@@ -235,7 +235,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
               <p className="flex items-center gap-2 text-sm font-semibold">
                 {share.enabled
                   ? <Check size={16} className="text-sage-600 dark:text-sage-300" aria-hidden="true" />
-                  : <Lock size={16} className="text-navy-800/50 dark:text-porcelain/50" aria-hidden="true" />}
+                  : <Lock size={16} className="text-navy-800/70 dark:text-porcelain/50" aria-hidden="true" />}
                 {share.enabled ? t('share.enabled') : t('share.disabled')}
               </p>
               {share.enabled ? (
@@ -243,7 +243,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                   type="button"
                   onClick={handleDisable}
                   disabled={pending}
-                  className="btn-ghost !min-h-0 !px-3 !py-2 text-xs text-red-600 dark:text-red-300"
+                  className="btn-ghost !min-h-0 !px-3 !py-2 text-xs text-danger600 dark:text-danger300"
                 >
                   {t('share.disable')}
                 </button>
@@ -277,7 +277,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                       />
                       <span>
                         <span className="font-medium">{t('share.linkOption')}</span>
-                        <span className="mt-0.5 block text-xs leading-5 text-navy-800/60 dark:text-porcelain/60">
+                        <span className="mt-0.5 block text-xs leading-5 text-navy-800/70 dark:text-porcelain/60">
                           {t('share.linkOptionHint')}
                         </span>
                       </span>
@@ -294,7 +294,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                       />
                       <span>
                         <span className="font-medium">{t('share.privateOption')}</span>
-                        <span className="mt-0.5 block text-xs leading-5 text-navy-800/60 dark:text-porcelain/60">
+                        <span className="mt-0.5 block text-xs leading-5 text-navy-800/70 dark:text-porcelain/60">
                           {t('share.privateOptionHint')}
                         </span>
                       </span>
@@ -306,7 +306,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                   role="note"
                   className={`rounded-control p-3 text-xs leading-5 ${
                     privateShare
-                      ? 'bg-amber-50 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200'
+                      ? 'bg-warning50 text-warning900 dark:bg-warning500/10 dark:text-warning200'
                       : 'bg-sage-50 text-sage-800 dark:bg-sage-500/10 dark:text-sage-200'
                   }`}
                 >
@@ -335,16 +335,16 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                     <QrCode size={17} className="text-brass-700 dark:text-brass-300" aria-hidden="true" />
                     <h3 className="font-display text-lg font-semibold">{t('share.qrTitle')}</h3>
                   </div>
-                  <p className="mt-1 text-xs text-navy-800/60 dark:text-porcelain/60">{t('share.qrHint')}</p>
+                  <p className="mt-1 text-xs text-navy-800/70 dark:text-porcelain/60">{t('share.qrHint')}</p>
 
                   <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
                     <div className="flex h-44 w-44 shrink-0 items-center justify-center rounded-control bg-white p-2">
                       {qrError ? (
-                        <span className="px-3 text-center text-xs text-red-700">{t('share.qrError')}</span>
+                        <span className="px-3 text-center text-xs text-danger700">{t('share.qrError')}</span>
                       ) : qrUrl ? (
                         <img src={qrUrl} alt={t('share.qrTitle')} width={160} height={160} className="h-40 w-40" />
                       ) : (
-                        <span className="flex items-center gap-2 px-3 text-center text-xs text-navy-800/60">
+                        <span className="flex items-center gap-2 px-3 text-center text-xs text-navy-800/70">
                           <Loader2 size={14} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
                           {t('share.qrGenerating')}
                         </span>
@@ -367,7 +367,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                       >
                         <RefreshCw size={14} aria-hidden="true" /> {t('share.regenerate')}
                       </button>
-                      <p className="flex items-start gap-1.5 text-[11px] leading-4 text-navy-800/55 dark:text-porcelain/55">
+                      <p className="flex items-start gap-1.5 text-[11px] leading-4 text-navy-800/70 dark:text-porcelain/55">
                         <Link2 size={12} className="mt-0.5 shrink-0" aria-hidden="true" />
                         {t('share.privacyNote')}
                       </p>

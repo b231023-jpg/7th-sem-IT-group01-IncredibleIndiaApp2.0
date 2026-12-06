@@ -22,7 +22,7 @@ export default function DestinationCard({ destination, onSave, saved, index = 0,
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.45, delay: (index % 6) * 0.06 }}
-      className="card group overflow-hidden transition-shadow duration-300 hover:shadow-xl hover:shadow-brand-900/10 dark:hover:shadow-black/40"
+      className="card group overflow-hidden transition-shadow duration-300 hover:shadow-glass hover:shadow-navy900/10 dark:hover:shadow-black/40"
     >
       <div className="relative">
         <Link to={`/destination/${destination.slug || destination._id}`} className="block" aria-label={destination.name}>
@@ -55,8 +55,8 @@ export default function DestinationCard({ destination, onSave, saved, index = 0,
           <h3 className="font-display text-xl font-semibold leading-snug">{destination.name}</h3>
           <span className="flex shrink-0 items-center gap-1 text-sm text-brass-700 dark:text-brass-300"><Star size={13} fill="currentColor" aria-hidden="true" /> {destination.rating?.toFixed(1)}</span>
         </div>
-        <p className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-navy-900/60 dark:text-porcelain/60"><MapPin size={12} aria-hidden="true" /> {destination.state}{category && <><span aria-hidden="true">·</span> {category}</>}</p>
-        {destination.bestSeason?.length > 0 && <p className="mt-2 flex items-center gap-1.5 text-[11px] text-navy-900/55 dark:text-porcelain/55"><CalendarDays size={11} aria-hidden="true" /> {t('cards.bestIn', { seasons: destination.bestSeason.slice(0, 2).join(', ') })}</p>}
+        <p className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-navy-900/65 dark:text-porcelain/60"><MapPin size={12} aria-hidden="true" /> {destination.state}{category && <><span aria-hidden="true">·</span> {category}</>}</p>
+        {destination.bestSeason?.length > 0 && <p className="mt-2 flex items-center gap-1.5 text-[11px] text-navy-900/65 dark:text-porcelain/55"><CalendarDays size={11} aria-hidden="true" /> {t('cards.bestIn', { seasons: destination.bestSeason.slice(0, 2).join(', ') })}</p>}
         {reason && (
           <p className="mt-3 flex items-start gap-1.5 rounded-control bg-sage-50 p-2 text-[11px] leading-5 text-sage-800 dark:bg-sage-500/10 dark:text-sage-100">
             <Sparkles size={12} className="mt-0.5 shrink-0" aria-hidden="true" />

@@ -20,7 +20,7 @@ export default function ItineraryTimeline({ trip }) {
               {t('itinerary.day', { day: day.day })}
             </h2>
             {day.estimatedDistanceKm !== undefined && (
-              <span className="text-xs text-navy-800/50 dark:text-porcelain/50">
+              <span className="text-xs text-navy-800/70 dark:text-porcelain/50">
                 ~{day.estimatedDistanceKm} km
               </span>
             )}

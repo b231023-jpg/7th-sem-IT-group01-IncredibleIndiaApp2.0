@@ -38,6 +38,30 @@ console error or horizontal overflow at any of the three widths.
 
 ---
 
+## Phase A2 — design consistency (finished 2026-12-06)
+
+Visual-only pass; no page structure or behaviour was changed.
+
+| Task | Result |
+| --- | --- |
+| Legacy tokens removed | `brand-*`, `saffron-*`, `jade-*`, `stone-*` are gone from the Tailwind config and from all 30 files that used them. |
+| Token replacements | **311** class replacements across 30 files: 286 colour classes (`brand→navy` 83, `saffron→brass` 59, `jade→sage` 21, `stone→porcelain/mist` 41, `red→danger` 78, `amber→warning` 4), 6 radius, 19 shadow. 0 leftovers. |
+| Status tokens | `danger` and `warning` palettes added; no raw `red-*`/`amber-*` classes remain. |
+| Single radius scale | `rounded-card` (1.5rem) and `rounded-control` (0.875rem) only; `rounded-full` for avatars, icon buttons and pills. |
+| Single shadow scale | `shadow-sm` (rest), `shadow-raise` (hover), `shadow-glass` (dialogs/panels) plus dark variants; no `shadow-md/lg/xl/2xl` left. |
+| Fonts | Cormorant Garamond headings, Manrope body/UI across all pages; Noto fallbacks retained; loaded with `display=swap`. |
+| JS-only colour values | 5 UI hexes replaced with `client/src/utils/palette.js` (Razorpay theme ×2, Leaflet marker ×2, scene sun glow). The remaining illustration palette in `Scene.jsx` is intentional artwork, documented. |
+| Contrast fixes | **136** muted-text classes raised to AA across 47 files (`navy-800` → `/70`, `navy-900/950` → `/65`, `porcelain` → `/50`, `brass-600→700`, `slate-500→600`). Audit after fix: **0 failing pairs** (`docs/DESIGN_SYSTEM.md` has the ratio table). |
+| Responsive check | 9 pages × 375/768/1440: **0 horizontal overflow, 0 console errors** after the change (and before it). |
+| Before/after screenshots | 27 pairs compared pixel by pixel: no size/structure change; non-home pages **0.24–1.73%** changed pixels. Home's first viewport is the cinematic video, so its 89–92% diff is media (every row changes), not layout. |
+| Documentation | `docs/DESIGN_SYSTEM.md` added: palette, status tokens, fonts, radii, shadows, usage rules and contrast notes. |
+
+Checked with `npm run build` and `npm run lint` (0 errors, 33 pre-existing warnings). One dev-server restart was
+needed because the long-running Vite process still had the previous Tailwind config cached; that was not a code fault.
+The rendered look was verified through the screenshots' DOM metrics and pixel diff, not by eye.
+
+---
+
 ## Phase A — packages, bookings, guide requests, admin feedback (finished 2026-12-06)
 
 | Requirement | Status | Evidence |

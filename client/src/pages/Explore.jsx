@@ -144,7 +144,7 @@ export default function Explore() {
         <section className="card relative z-10 p-4 sm:p-6" aria-label={t('catalogue.filters')}>
           <form role="search" className="flex flex-col gap-3 sm:flex-row" onSubmit={(event) => event.preventDefault()}>
             <div className="relative flex-1">
-              <Search size={17} className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-navy-950/45 dark:text-porcelain/45" aria-hidden="true" />
+              <Search size={17} className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-navy-950/65 dark:text-porcelain/50" aria-hidden="true" />
               <input
                 type="search"
                 value={searchInput}
@@ -216,7 +216,7 @@ export default function Explore() {
               </label>
             </div>
           )}
-          {metaError && <p className="mt-3 text-xs text-red-600 dark:text-red-300">{t('catalogue.filterLoadError')}</p>}
+          {metaError && <p className="mt-3 text-xs text-danger600 dark:text-danger300">{t('catalogue.filterLoadError')}</p>}
 
           {activeFilters.length > 0 && (
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-black/10 pt-4 dark:border-white/10">
@@ -234,7 +234,7 @@ export default function Explore() {
         <section className="mt-9" aria-live="polite">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 className="font-display text-2xl font-semibold">{t('nav.explore')}</h2>
-            {!error && destinations && <p className="text-sm text-navy-800/60 dark:text-porcelain/60">{t('catalogue.resultsCount', { count: destinations.length })}</p>}
+            {!error && destinations && <p className="text-sm text-navy-800/70 dark:text-porcelain/60">{t('catalogue.resultsCount', { count: destinations.length })}</p>}
           </div>
           <div className="mt-5">
             {error && <ErrorState message={t('catalogue.loadError')} onRetry={load} />}

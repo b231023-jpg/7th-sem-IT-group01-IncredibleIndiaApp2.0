@@ -102,7 +102,7 @@ export default function PackageDetails() {
                       <h3 className="font-display text-xl font-semibold">{day.title}</h3>
                     </div>
                     {day.description && <p className="mt-3 text-sm leading-6 text-navy-900/65 dark:text-porcelain/65">{day.description}</p>}
-                    <div className="mt-3 flex flex-wrap gap-4 text-xs text-navy-900/55 dark:text-porcelain/55">
+                    <div className="mt-3 flex flex-wrap gap-4 text-xs text-navy-900/65 dark:text-porcelain/55">
                       {day.stay && <span>{t('packages.stay', { stay: day.stay })}</span>}
                       {day.meals && <span>{t('packages.meals', { meals: day.meals })}</span>}
                     </div>
@@ -116,7 +116,7 @@ export default function PackageDetails() {
             <section className="card p-6">
               <p className="eyebrow">{t('packages.fromPrice')}</p>
               <p className="mt-2 font-display text-4xl font-semibold">{formatINR(pkg.priceINR)}</p>
-              <p className="mt-1 text-xs text-navy-900/55 dark:text-porcelain/55">{t('packages.perPerson')}</p>
+              <p className="mt-1 text-xs text-navy-900/65 dark:text-porcelain/55">{t('packages.perPerson')}</p>
               <dl className="mt-5 space-y-3 border-t border-black/5 pt-5 text-sm dark:border-white/10">
                 <div className="flex items-center justify-between gap-3"><dt className="flex items-center gap-1.5 opacity-60"><CalendarDays size={14} aria-hidden="true" /> {t('packages.duration')}</dt><dd className="font-semibold">{t('packages.days', { count: pkg.durationDays })}</dd></div>
                 <div className="flex items-center justify-between gap-3"><dt className="flex items-center gap-1.5 opacity-60"><MapPin size={14} aria-hidden="true" /> {t('packages.destinations')}</dt><dd className="text-end font-semibold">{pkg.destinations?.length || 0}</dd></div>
@@ -125,7 +125,7 @@ export default function PackageDetails() {
               <button type="button" onClick={() => setBookingOpen(true)} className="btn-primary mt-6 w-full">
                 <CheckCircle2 size={16} aria-hidden="true" /> {t('packages.bookCta')}
               </button>
-              <p className="mt-3 text-xs leading-5 text-navy-900/50 dark:text-porcelain/50">{t('packages.serverPriceNote')}</p>
+              <p className="mt-3 text-xs leading-5 text-navy-900/65 dark:text-porcelain/50">{t('packages.serverPriceNote')}</p>
             </section>
           </aside>
         </div>

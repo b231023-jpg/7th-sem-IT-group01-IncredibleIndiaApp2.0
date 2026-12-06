@@ -2,6 +2,7 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
+import { PALETTE } from '../../utils/palette';
 
 function loadRazorpayScript() {
   if (window.Razorpay) return Promise.resolve(true);
@@ -56,7 +57,7 @@ export default function BookingPaymentButton({ booking, onPaid, className = 'btn
           name: booking.userName || '',
           email: booking.userEmail || '',
         },
-        theme: { color: '#b49a70' },
+        theme: { color: PALETTE.brass[500] },
         handler: async (response) => {
           try {
             const verified = await api.post(`/bookings/${booking._id}/verify-payment`, {
@@ -91,7 +92,7 @@ export default function BookingPaymentButton({ booking, onPaid, className = 'btn
       <button type="button" onClick={pay} disabled={loading} className={className}>
         {loading ? t('bookings.startingPayment') : t('bookings.payNow')}
       </button>
-      {message && <p className="mt-2 text-xs leading-5 text-red-700 dark:text-red-300">{message}</p>}
+      {message && <p className="mt-2 text-xs leading-5 text-danger700 dark:text-danger300">{message}</p>}
     </div>
   );
 }

@@ -78,7 +78,7 @@ export default function CompareModal({ items, onClose }) {
       aria-labelledby="compare-title"
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClick={(event) => { if (event.target === dialogRef.current) onClose(); }}
-      className="m-auto max-h-[85vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-card border border-black/10 bg-white p-5 text-navy-950 shadow-2xl backdrop:bg-black/50 dark:border-white/15 dark:bg-navy-950 dark:text-porcelain sm:p-7"
+      className="m-auto max-h-[85vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-card border border-black/10 bg-white p-5 text-navy-950 shadow-glass backdrop:bg-black/50 dark:border-white/15 dark:bg-navy-950 dark:text-porcelain sm:p-7"
     >
       <div className="mb-5 flex items-center justify-between gap-4">
         <h2 id="compare-title" className="font-display text-xl font-semibold sm:text-2xl">{t('compare.title', { type: t(`saved.types.${itemType}`).toLowerCase() })}</h2>
@@ -91,7 +91,7 @@ export default function CompareModal({ items, onClose }) {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[500px] text-start text-sm">
             <thead><tr><th className="w-32 pb-3 pe-3"><span className="sr-only">{t('compare.attribute')}</span></th>{details.map((item) => <th key={item._id} scope="col" className="pb-3 pe-3 text-start font-display text-base font-semibold">{item.name || item.title}</th>)}</tr></thead>
-            <tbody>{buildAttrs(details[0], t).map(([key], rowIndex) => <tr key={key} className="border-t border-black/[0.07] dark:border-white/10"><th scope="row" className="py-3 pe-3 text-start text-xs font-medium text-navy-800/55 dark:text-porcelain/55">{t(`compare.attributes.${key}`)}</th>{details.map((item) => <td key={item._id} className="py-3 pe-3">{buildAttrs(item, t)[rowIndex][1]}</td>)}</tr>)}</tbody>
+            <tbody>{buildAttrs(details[0], t).map(([key], rowIndex) => <tr key={key} className="border-t border-black/[0.07] dark:border-white/10"><th scope="row" className="py-3 pe-3 text-start text-xs font-medium text-navy-800/70 dark:text-porcelain/55">{t(`compare.attributes.${key}`)}</th>{details.map((item) => <td key={item._id} className="py-3 pe-3">{buildAttrs(item, t)[rowIndex][1]}</td>)}</tr>)}</tbody>
           </table>
         </div>
       )}

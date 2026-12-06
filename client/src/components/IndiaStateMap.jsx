@@ -84,10 +84,10 @@ export default function IndiaStateMap({ availableStates = [], selectedState = ''
               ))}
             </select>
           </div>
-          <p className="mt-3 text-xs leading-5 text-navy-800/55 dark:text-porcelain/55">
+          <p className="mt-3 text-xs leading-5 text-navy-800/70 dark:text-porcelain/55">
             {loading ? t('map.loading') : t('map.availableCount', { count: availableStates.length })}
           </p>
-          <p className="mt-4 text-[11px] leading-5 text-navy-800/50 dark:text-porcelain/50">
+          <p className="mt-4 text-[11px] leading-5 text-navy-800/70 dark:text-porcelain/50">
             {t('map.disclaimer')}{' '}
             <a href={INDIA_MAP_ATTRIBUTION.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">{INDIA_MAP_ATTRIBUTION.source}</a>
             {' · '}

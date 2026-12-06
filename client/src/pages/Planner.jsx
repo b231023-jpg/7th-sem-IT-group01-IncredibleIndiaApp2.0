@@ -170,7 +170,7 @@ export default function Planner() {
             {STEP_KEYS.map((key, index) => (
               <div key={key} className="flex flex-col gap-2" aria-current={index + 1 === step ? 'step' : undefined}>
                 <div className={`h-1 w-full ${index + 1 <= step ? 'bg-brass-500' : 'bg-black/10 dark:bg-white/15'}`} />
-                <span className={`hidden text-[11px] sm:block ${index + 1 === step ? 'font-semibold text-navy-950 dark:text-porcelain' : 'text-navy-800/45 dark:text-porcelain/45'}`}>
+                <span className={`hidden text-[11px] sm:block ${index + 1 === step ? 'font-semibold text-navy-950 dark:text-porcelain' : 'text-navy-800/70 dark:text-porcelain/50'}`}>
                   {t(`planner.${key}`)}
                 </span>
               </div>
@@ -185,7 +185,7 @@ export default function Planner() {
                 <StepWrapper key="1">
                   <h2 className="font-display text-2xl font-semibold">{t('planner.destinationQuestion')}</h2>
                   <div className="relative mt-5">
-                    <Search size={16} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-navy-800/40 dark:text-porcelain/40" aria-hidden="true" />
+                    <Search size={16} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-navy-800/70 dark:text-porcelain/50" aria-hidden="true" />
                     <input
                       value={destSearch}
                       onChange={(event) => setDestSearch(event.target.value)}
@@ -193,7 +193,7 @@ export default function Planner() {
                       className={`input !ps-9 ${voiceSupported ? '!pe-11' : ''}`}
                     />
                     {voiceSupported && (
-                      <button type="button" onClick={startListening} aria-label={t('planner.voiceSearch')} title={t('planner.voiceSearch')} className={`absolute end-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-control ${listening ? 'bg-sage-700 text-white' : 'text-navy-800/50 hover:bg-black/5 dark:text-porcelain/60 dark:hover:bg-white/10'}`}><Mic size={15} /></button>
+                      <button type="button" onClick={startListening} aria-label={t('planner.voiceSearch')} title={t('planner.voiceSearch')} className={`absolute end-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-control ${listening ? 'bg-sage-700 text-white' : 'text-navy-800/70 hover:bg-black/5 dark:text-porcelain/60 dark:hover:bg-white/10'}`}><Mic size={15} /></button>
                     )}
                   </div>
                   <div className="mt-4 grid max-h-80 grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2">
@@ -214,7 +214,7 @@ export default function Planner() {
                       >
                         <span>
                           <span className="font-medium">{destination.name}</span>
-                          <span className="block text-xs text-navy-800/50 dark:text-porcelain/50">{destination.state}</span>
+                          <span className="block text-xs text-navy-800/70 dark:text-porcelain/50">{destination.state}</span>
                         </span>
                         {destination.isHiddenGem && <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-brass-700 dark:text-brass-300">{t('common.hiddenGem')}</span>}
                       </button>
@@ -268,7 +268,7 @@ export default function Planner() {
                         }`}
                       >
                         <p className="flex items-center gap-1.5 font-semibold"><Wallet size={14} aria-hidden="true" /> {t(`planner.budgetTiers.${tier.value}.label`)}</p>
-                        <p className="mt-1 text-xs leading-5 text-navy-800/55 dark:text-porcelain/55">{t(`planner.budgetTiers.${tier.value}.hint`)}</p>
+                        <p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/55">{t(`planner.budgetTiers.${tier.value}.hint`)}</p>
                       </button>
                     ))}
                   </div>
@@ -278,7 +278,7 @@ export default function Planner() {
               {step === 5 && (
                 <StepWrapper key="5">
                   <h2 className="font-display text-2xl font-semibold">{t('planner.interestsQuestion')}</h2>
-                  <p className="mt-1 text-sm text-navy-800/55 dark:text-porcelain/55">{t('planner.interestsHint')}</p>
+                  <p className="mt-1 text-sm text-navy-800/70 dark:text-porcelain/55">{t('planner.interestsHint')}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {INTERESTS.map((interest) => {
                       const active = form.interests.includes(interest);
@@ -395,12 +395,12 @@ function PlannerSummary({ form }) {
       <dl className="mt-4 space-y-4">
         {rows.map((row) => row.value ? (
           <div key={row.label}>
-            <dt className="text-[11px] font-semibold uppercase tracking-wider text-navy-800/45 dark:text-porcelain/45">{row.label}</dt>
+            <dt className="text-[11px] font-semibold uppercase tracking-wider text-navy-800/70 dark:text-porcelain/50">{row.label}</dt>
             <dd className="mt-1 text-sm font-medium">{row.value}</dd>
           </div>
         ) : null)}
       </dl>
-      {rows.every((row) => !row.value) && <p className="text-sm text-navy-800/55 dark:text-porcelain/55">{t('planner.summaryEmpty')}</p>}
+      {rows.every((row) => !row.value) && <p className="text-sm text-navy-800/70 dark:text-porcelain/55">{t('planner.summaryEmpty')}</p>}
     </aside>
   );
 }
@@ -418,7 +418,7 @@ function GeneratingScreen() {
         <Compass size={28} />
       </motion.div>
       <h2 className="font-display text-2xl font-semibold">{t('planner.generatingTitle')}</h2>
-      <p className="mt-2 max-w-md text-sm leading-6 text-navy-800/55 dark:text-porcelain/55">{t('planner.generatingBody')}</p>
+      <p className="mt-2 max-w-md text-sm leading-6 text-navy-800/70 dark:text-porcelain/55">{t('planner.generatingBody')}</p>
     </div>
   );
 }
@@ -430,7 +430,7 @@ function GeneratedItinerary({ trip, onSave, onRegenerate, onNewTrip, saving }) {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sage-700 dark:text-sage-300"><Sparkles size={13} /> {t('planner.personalized')}</span>
-          <p className="mt-2 text-xs text-navy-800/55 dark:text-porcelain/55">
+          <p className="mt-2 text-xs text-navy-800/70 dark:text-porcelain/55">
             {trip.generatedBy && trip.generatedBy !== 'local-engine'
               ? t('planner.generatedBy', { provider: AI_PROVIDER_LABELS[trip.generatedBy] || t('planner.generatedByUnknown') })
               : t('planner.planningEngine')}
@@ -465,7 +465,7 @@ function GeneratedItinerary({ trip, onSave, onRegenerate, onNewTrip, saving }) {
                 </div>
               ))}
             </div>
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-navy-800/55 dark:text-porcelain/55">
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-navy-800/70 dark:text-porcelain/55">
               <span>{t('planner.suggestedStay')}: {day.suggestedHotel}</span>
               <span>~{t('planner.distance', { distance: day.estimatedDistanceKm })}</span>
             </div>

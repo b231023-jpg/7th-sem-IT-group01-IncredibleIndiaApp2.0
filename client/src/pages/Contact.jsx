@@ -66,7 +66,7 @@ export default function Contact() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
                   <h2 className="font-display text-2xl font-semibold">{t('contact.formTitle')}</h2>
-                  <p className="mt-1 text-sm text-navy-800/60 dark:text-porcelain/60">{t('contact.formSubtitle')}</p>
+                  <p className="mt-1 text-sm text-navy-800/70 dark:text-porcelain/60">{t('contact.formSubtitle')}</p>
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
@@ -87,7 +87,7 @@ export default function Contact() {
                 <div>
                   <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium">{t('contact.message')}</label>
                   <textarea id="contact-message" name="message" required minLength={10} maxLength={3000} rows={6} value={form.message} onChange={handleChange} className="input resize-y" placeholder={t('contact.messagePlaceholder')} />
-                  <p className="mt-1.5 text-end text-xs text-navy-800/45 dark:text-porcelain/45">{form.message.length}/3000</p>
+                  <p className="mt-1.5 text-end text-xs text-navy-800/70 dark:text-porcelain/50">{form.message.length}/3000</p>
                 </div>
                 <button type="submit" disabled={submitting} className="btn-primary w-full sm:w-auto"><Send size={15} />{submitting ? t('contact.sending') : t('contact.send')}</button>
               </form>

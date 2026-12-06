@@ -112,8 +112,8 @@ export default function ExperienceDetails() {
             </section>
 
             <section className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label={t('details.experienceDetails')}>
-              <div className="card !p-5"><Clock size={18} className="text-brass-600" aria-hidden="true" /><p className="mt-3 text-xs uppercase tracking-wider opacity-55">{t('details.duration')}</p><p className="mt-1 font-display text-xl font-semibold">{experience.durationHours} {t('details.hours')}</p></div>
-              <div className="card !p-5"><Users size={18} className="text-brass-600" aria-hidden="true" /><p className="mt-3 text-xs uppercase tracking-wider opacity-55">{t('details.groupSize')}</p><p className="mt-1 font-display text-xl font-semibold">{experience.groupSize}</p></div>
+              <div className="card !p-5"><Clock size={18} className="text-brass-700" aria-hidden="true" /><p className="mt-3 text-xs uppercase tracking-wider opacity-55">{t('details.duration')}</p><p className="mt-1 font-display text-xl font-semibold">{experience.durationHours} {t('details.hours')}</p></div>
+              <div className="card !p-5"><Users size={18} className="text-brass-700" aria-hidden="true" /><p className="mt-3 text-xs uppercase tracking-wider opacity-55">{t('details.groupSize')}</p><p className="mt-1 font-display text-xl font-semibold">{experience.groupSize}</p></div>
               <div className="card !p-5"><BadgeCheck size={18} className="text-sage-500" aria-hidden="true" /><p className="mt-3 text-xs uppercase tracking-wider opacity-55">{t('details.host')}</p><p className="mt-1 font-display text-xl font-semibold">{experience.host}</p></div>
             </section>
 

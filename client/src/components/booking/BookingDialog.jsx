@@ -88,7 +88,7 @@ export default function BookingDialog({ open, onClose, mode, item }) {
   return (
     <dialog
       ref={dialogRef}
-      className="m-auto w-[min(94vw,34rem)] rounded-card border border-black/10 bg-porcelain p-0 text-navy-950 shadow-2xl backdrop:bg-navy-950/70 dark:border-white/10 dark:bg-navy-950 dark:text-porcelain"
+      className="m-auto w-[min(94vw,34rem)] rounded-card border border-black/10 bg-porcelain p-0 text-navy-950 shadow-glass backdrop:bg-navy-950/70 dark:border-white/10 dark:bg-navy-950 dark:text-porcelain"
       aria-labelledby="booking-dialog-title"
       onCancel={(event) => { event.preventDefault(); close(); }}
       onClose={close}
@@ -148,7 +148,7 @@ export default function BookingDialog({ open, onClose, mode, item }) {
             )}
 
             {isGuide && created.amountINR > 0 && (
-              <p className="text-xs leading-5 text-navy-900/60 dark:text-porcelain/60">
+              <p className="text-xs leading-5 text-navy-900/65 dark:text-porcelain/60">
                 {t('guideBooking.feeNote', { amount: formatINR(created.amountINR) })}
               </p>
             )}
@@ -214,7 +214,7 @@ export default function BookingDialog({ open, onClose, mode, item }) {
               />
             </label>
 
-            {error && <p className="text-sm text-red-700 dark:text-red-300" role="alert">{error}</p>}
+            {error && <p className="text-sm text-danger700 dark:text-danger300" role="alert">{error}</p>}
 
             <div className="flex flex-wrap gap-2">
               <button type="submit" disabled={submitting} className="btn-primary">

@@ -10,12 +10,12 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
           <div className="col-span-2">
             <Link to="/" className="flex items-center gap-2 font-display text-lg font-semibold">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-800 text-saffron-400 dark:bg-saffron-500 dark:text-brand-900">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy800 text-brass400 dark:bg-brass500 dark:text-navy900">
                 <Compass size={16} />
               </span>
-              Incredible <span className="text-saffron-500">India</span>
+              Incredible <span className="text-brass500">India</span>
             </Link>
-            <p className="mt-3 max-w-sm text-sm text-brand-900/60 dark:text-stone-50/60">
+            <p className="mt-3 max-w-sm text-sm text-navy900/60 dark:text-porcelain/60">
               Discover better. Travel smarter. Support local. An AI-powered tourism ecosystem built for India's
               hidden destinations and local communities.
             </p>
@@ -40,7 +40,7 @@ export default function Footer() {
             ]}
           />
         </div>
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-black/10 pt-6 text-sm text-brand-900/50 dark:border-white/10 dark:text-stone-50/50 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-black/10 pt-6 text-sm text-navy900/50 dark:border-white/10 dark:text-porcelain/50 sm:flex-row sm:items-center">
           <p>&copy; {new Date().getFullYear()} Incredible India.</p>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5">
@@ -56,11 +56,11 @@ export default function Footer() {
 function FooterColumn({ title, links }) {
   return (
     <div>
-      <h4 className="text-sm font-semibold text-brand-900 dark:text-white">{title}</h4>
+      <h4 className="text-sm font-semibold text-navy900 dark:text-white">{title}</h4>
       <ul className="mt-3 space-y-2">
         {links.map((link) => (
           <li key={link.to}>
-            <Link to={link.to} className="text-sm text-brand-900/60 hover:text-saffron-600 dark:text-stone-50/60 dark:hover:text-saffron-300">
+            <Link to={link.to} className="text-sm text-navy900/60 hover:text-brass600 dark:text-porcelain/60 dark:hover:text-brass300">
               {link.label}
             </Link>
           </li>

@@ -59,7 +59,7 @@ export default function AdminFeedback() {
       <div className="mb-6">
         <p className="eyebrow">{t('admin.feedback.eyebrow')}</p>
         <h1 className="mt-2 font-display text-3xl font-semibold">{t('admin.feedback.title')}</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-navy-900/60 dark:text-porcelain/60">{t('admin.feedback.subtitle')}</p>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-navy-900/65 dark:text-porcelain/60">{t('admin.feedback.subtitle')}</p>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -103,7 +103,7 @@ export default function AdminFeedback() {
                     <span className="rounded-full bg-mist px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider dark:bg-white/10">{item.topic}</span>
                     <span className="rounded-full bg-brass-100 px-2.5 py-1 text-[11px] font-semibold dark:bg-brass-500/20">{t(`admin.feedback.status.${item.status}`)}</span>
                   </div>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-navy-900/55 dark:text-porcelain/55">
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-navy-900/65 dark:text-porcelain/55">
                     <Mail size={12} aria-hidden="true" /> <a href={`mailto:${item.email}`} className="underline underline-offset-2">{item.email}</a>
                     <span aria-hidden="true">·</span> {new Date(item.createdAt).toLocaleDateString()}
                   </p>
@@ -133,7 +133,7 @@ export default function AdminFeedback() {
           <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={page <= 1} className="btn-ghost !py-2 text-sm">
             {t('admin.feedback.previous')}
           </button>
-          <span className="text-xs text-navy-900/55 dark:text-porcelain/55">
+          <span className="text-xs text-navy-900/65 dark:text-porcelain/55">
             {t('admin.feedback.pageOf', { page: pagination.page, pages: pagination.pages })}
           </span>
           <button type="button" onClick={() => setPage((current) => Math.min(pagination.pages, current + 1))} disabled={page >= pagination.pages} className="btn-ghost !py-2 text-sm">

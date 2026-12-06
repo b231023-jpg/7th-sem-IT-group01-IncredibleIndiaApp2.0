@@ -18,12 +18,12 @@ export default function ThemeToggle({ className = '', overHero = false }) {
       <motion.span
         layout
         transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-        className={`absolute top-1 flex h-7 w-7 items-center justify-center rounded-full shadow-md ${
-          overHero ? 'bg-white' : 'bg-white dark:bg-brand-800'
+        className={`absolute top-1 flex h-7 w-7 items-center justify-center rounded-full shadow-sm ${
+          overHero ? 'bg-white' : 'bg-white dark:bg-navy800'
         }`}
         style={{ left: isDark ? 'calc(100% - 1.75rem - 0.25rem)' : '0.25rem' }}
       >
-        {isDark ? <Moon size={14} className={overHero ? 'text-navy-950' : 'text-saffron-300'} /> : <Sun size={14} className={overHero ? 'text-navy-950' : 'text-saffron-500'} />}
+        {isDark ? <Moon size={14} className={overHero ? 'text-navy-950' : 'text-brass300'} /> : <Sun size={14} className={overHero ? 'text-navy-950' : 'text-brass500'} />}
       </motion.span>
     </button>
   );

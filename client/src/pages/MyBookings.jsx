@@ -16,8 +16,8 @@ const STATUS_STYLES = {
   confirmed: 'bg-sage-100 text-sage-800 dark:bg-sage-500/20 dark:text-sage-100',
   accepted: 'bg-sage-100 text-sage-800 dark:bg-sage-500/20 dark:text-sage-100',
   completed: 'bg-mist text-navy-950 dark:bg-white/10 dark:text-porcelain',
-  cancelled: 'bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-200',
-  declined: 'bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-200',
+  cancelled: 'bg-danger100 text-danger800 dark:bg-danger500/15 dark:text-danger200',
+  declined: 'bg-danger100 text-danger800 dark:bg-danger500/15 dark:text-danger200',
 };
 
 export default function MyBookings() {
@@ -63,7 +63,7 @@ export default function MyBookings() {
       <div className="mb-6">
         <p className="eyebrow">{t('bookings.eyebrow')}</p>
         <h1 className="mt-2 font-display text-3xl font-semibold">{t('bookings.myTitle')}</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-navy-900/60 dark:text-porcelain/60">{t('bookings.mySubtitle')}</p>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-navy-900/65 dark:text-porcelain/60">{t('bookings.mySubtitle')}</p>
       </div>
 
       {error && <ErrorState message={t('bookings.loadError')} onRetry={load} />}
@@ -88,7 +88,7 @@ export default function MyBookings() {
                   <h2 className="mt-1 font-display text-xl font-semibold">
                     {booking.package?.slug ? <Link to={`/packages/${booking.package.slug}`} className="hover:underline">{booking.itemName}</Link> : booking.itemName}
                   </h2>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-navy-900/60 dark:text-porcelain/60">
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-navy-900/65 dark:text-porcelain/60">
                     <span className="flex items-center gap-1"><CalendarDays size={12} aria-hidden="true" /> {String(booking.travelDate).slice(0, 10)}</span>
                     <span className="flex items-center gap-1"><Users size={12} aria-hidden="true" /> {t('bookings.travelersCount', { count: booking.travelers })}</span>
                     {booking.business?.destinationName && <span className="flex items-center gap-1"><MapPin size={12} aria-hidden="true" /> {booking.business.destinationName}</span>}
@@ -102,7 +102,7 @@ export default function MyBookings() {
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-black/5 pt-4 dark:border-white/10">
                 <div>
                   <p className="font-display text-xl font-semibold">{booking.type === 'guide' && booking.amountINR === 0 ? t('guideBooking.feeOnRequest') : formatINR(booking.amountINR)}</p>
-                  <p className="text-[11px] text-navy-900/50 dark:text-porcelain/50">
+                  <p className="text-[11px] text-navy-900/65 dark:text-porcelain/50">
                     {booking.type === 'guide' ? t('bookings.guidePaymentNote') : t('bookings.serverPriceNote')}
                   </p>
                 </div>
@@ -119,7 +119,7 @@ export default function MyBookings() {
                       type="button"
                       onClick={() => cancel(booking)}
                       disabled={cancellingId === booking._id}
-                      className="btn-ghost !py-2 text-sm text-red-700 dark:text-red-300"
+                      className="btn-ghost !py-2 text-sm text-danger700 dark:text-danger300"
                     >
                       <XCircle size={15} aria-hidden="true" /> {cancellingId === booking._id ? t('bookings.cancelling') : t('bookings.cancel')}
                     </button>
@@ -128,7 +128,7 @@ export default function MyBookings() {
                     <span className="flex items-center gap-1 text-xs text-sage-700 dark:text-sage-300"><CheckCircle2 size={14} aria-hidden="true" /> {t('bookings.completedNote')}</span>
                   )}
                   {booking.status === 'pending' && booking.type === 'package' && (
-                    <span className="flex items-center gap-1 text-xs text-navy-900/50 dark:text-porcelain/50"><Clock size={14} aria-hidden="true" /> {t('bookings.awaitingPayment')}</span>
+                    <span className="flex items-center gap-1 text-xs text-navy-900/65 dark:text-porcelain/50"><Clock size={14} aria-hidden="true" /> {t('bookings.awaitingPayment')}</span>
                   )}
                 </div>
               </div>

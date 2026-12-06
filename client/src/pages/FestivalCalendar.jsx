@@ -156,7 +156,7 @@ export default function FestivalCalendar() {
             </label>
             <button type="button" onClick={clearFilters} className="btn-secondary min-h-[44px]">{t('events.clearFilters')}</button>
           </div>
-          {metaError && <p className="mt-3 text-sm text-red-600 dark:text-red-300">{t('events.filterLoadError')}</p>}
+          {metaError && <p className="mt-3 text-sm text-danger600 dark:text-danger300">{t('events.filterLoadError')}</p>}
         </section>
 
         <section className="mt-8 overflow-hidden rounded-card border border-black/[0.07] bg-white dark:border-white/10 dark:bg-white/[0.04]" aria-label={t('events.calendarLabel', { month: monthLabel })}>
@@ -266,7 +266,7 @@ export default function FestivalCalendar() {
               <p className="mt-2 text-sm leading-6 opacity-70">{t('events.confirmedExplanation')}</p>
             </section>
             <section className="card p-5">
-              <h2 className="flex items-center gap-2 font-display text-xl font-semibold"><Clock3 size={18} className="text-brass-600" aria-hidden="true" />{t('events.estimated')}</h2>
+              <h2 className="flex items-center gap-2 font-display text-xl font-semibold"><Clock3 size={18} className="text-brass-700" aria-hidden="true" />{t('events.estimated')}</h2>
               <p className="mt-2 text-sm leading-6 opacity-70">{t('events.estimatedExplanation')}</p>
             </section>
           </aside>

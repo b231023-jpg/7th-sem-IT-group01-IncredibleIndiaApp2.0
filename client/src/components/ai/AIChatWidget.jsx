@@ -122,7 +122,7 @@ export default function AIChatWidget() {
         onClick={() => setOpen((o) => !o)}
         whileTap={{ scale: 0.92 }}
         aria-label="Open AI travel assistant"
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-saffron-500 text-brand-900 shadow-lg shadow-saffron-500/30 animate-float"
+        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brass500 text-navy900 shadow-raise shadow-brass500/30 animate-float"
       >
         {open ? <X size={22} /> : <Sparkles size={22} />}
       </motion.button>
@@ -137,12 +137,12 @@ export default function AIChatWidget() {
             className="glass fixed bottom-24 right-6 z-50 flex h-[28rem] w-[22rem] max-w-[90vw] flex-col overflow-hidden rounded-card"
           >
             <div className="flex items-center gap-2 border-b border-black/10 px-4 py-3 dark:border-white/10">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-800 text-saffron-400 dark:bg-saffron-500 dark:text-brand-900">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy800 text-brass400 dark:bg-brass500 dark:text-navy900">
                 <Compass size={16} />
               </span>
               <div>
                 <p className="text-sm font-semibold">Incredible India</p>
-                <p className="text-xs text-jade-600 dark:text-jade-300">
+                <p className="text-xs text-sage600 dark:text-sage300">
                   {lastProvider && lastProvider !== 'local-engine'
                     ? `✦ ${PROVIDER_LABELS[lastProvider] || 'AI'}-powered`
                     : '● Grounded in real destination data'}
@@ -156,9 +156,9 @@ export default function AIChatWidget() {
                   key={i}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className={`max-w-[85%] whitespace-pre-line rounded-2xl px-3 py-2 text-sm ${
+                  className={`max-w-[85%] whitespace-pre-line rounded-card px-3 py-2 text-sm ${
                     m.role === 'user'
-                      ? 'ml-auto bg-saffron-500 text-brand-900'
+                      ? 'ml-auto bg-brass500 text-navy900'
                       : 'bg-black/5 dark:bg-white/10'
                   }`}
                 >
@@ -170,7 +170,7 @@ export default function AIChatWidget() {
                         setOpen(false);
                         navigate(`/destination/${m.destinationId}`);
                       }}
-                      className="mt-2 block text-xs font-semibold text-brand-800 underline dark:text-brand-900"
+                      className="mt-2 block text-xs font-semibold text-navy800 underline dark:text-navy900"
                     >
                       View destination →
                     </button>
@@ -178,11 +178,11 @@ export default function AIChatWidget() {
                 </motion.div>
               ))}
               {thinking && (
-                <div className="flex w-fit items-center gap-1 rounded-2xl bg-black/5 px-3 py-2 dark:bg-white/10">
+                <div className="flex w-fit items-center gap-1 rounded-card bg-black/5 px-3 py-2 dark:bg-white/10">
                   {[0, 1, 2].map((i) => (
                     <motion.span
                       key={i}
-                      className="h-1.5 w-1.5 rounded-full bg-brand-900/50 dark:bg-white/60"
+                      className="h-1.5 w-1.5 rounded-full bg-navy900/50 dark:bg-white/60"
                       animate={{ opacity: [0.3, 1, 0.3] }}
                       transition={{ duration: 1, repeat: Infinity, delay: i * 0.15 }}
                     />
@@ -197,7 +197,7 @@ export default function AIChatWidget() {
                   key={p}
                   type="button"
                   onClick={() => send(p)}
-                  className="chip hover:border-saffron-400 hover:text-saffron-600"
+                  className="chip hover:border-brass400 hover:text-brass600"
                 >
                   {p}
                 </button>

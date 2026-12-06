@@ -60,7 +60,7 @@ export default function Saved() {
       <main className="mt-8">
         <div className="flex flex-wrap gap-2 border-b border-black/10 pb-5 dark:border-white/10">
           {FILTERS.map((value) => (
-            <button key={value || 'all'} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)} className={`rounded-control px-4 py-2 text-sm font-medium transition-colors ${filter === value ? 'bg-navy-950 text-white dark:bg-porcelain dark:text-navy-950' : 'text-navy-800/60 hover:bg-black/5 dark:text-porcelain/60 dark:hover:bg-white/10'}`}>
+            <button key={value || 'all'} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)} className={`rounded-control px-4 py-2 text-sm font-medium transition-colors ${filter === value ? 'bg-navy-950 text-white dark:bg-porcelain dark:text-navy-950' : 'text-navy-800/70 hover:bg-black/5 dark:text-porcelain/60 dark:hover:bg-white/10'}`}>
               {value ? t(`saved.types.${value}`) : t('trips.all')}
             </button>
           ))}
@@ -83,12 +83,12 @@ export default function Saved() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((item) => (
                 <article key={item._id} className="flex min-w-0 flex-col rounded-card border border-black/[0.07] bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
-                  <div className="flex items-start justify-between gap-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-mist text-sage-700 dark:bg-white/10 dark:text-sage-200"><Bookmark size={17} /></span><span className="text-[10px] font-semibold uppercase tracking-wider text-navy-800/45 dark:text-porcelain/45">{t(`saved.types.${item.itemType}`)}</span></div>
+                  <div className="flex items-start justify-between gap-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-mist text-sage-700 dark:bg-white/10 dark:text-sage-200"><Bookmark size={17} /></span><span className="text-[10px] font-semibold uppercase tracking-wider text-navy-800/70 dark:text-porcelain/50">{t(`saved.types.${item.itemType}`)}</span></div>
                   <h2 className="mt-4 font-display text-lg font-semibold">{item.itemName}</h2>
                   <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
                     {item.itemType === 'destination' && <button type="button" aria-pressed={compareIds.includes(item._id)} onClick={() => setCompareIds((current) => current.includes(item._id) ? current.filter((id) => id !== item._id) : current.length < 3 ? [...current, item._id] : current)} className={`rounded-control border px-3 py-2 text-xs font-medium ${compareIds.includes(item._id) ? 'border-sage-600 bg-sage-600 text-white' : 'border-black/10 dark:border-white/10'}`}>{t('saved.compare')}</button>}
                     <Link to={TYPE_ROUTES[item.itemType](item.itemId)} aria-label={t('saved.viewItem', { name: item.itemName })} className="btn-ghost !px-3 !py-2 text-sm">{t('saved.view')}<ArrowRight size={13} className="rtl:rotate-180" /></Link>
-                    <button type="button" onClick={() => handleRemove(item._id)} aria-label={t('saved.removeItem', { name: item.itemName })} className="btn-ghost !p-2 text-red-600 dark:text-red-300"><Trash2 size={15} /></button>
+                    <button type="button" onClick={() => handleRemove(item._id)} aria-label={t('saved.removeItem', { name: item.itemName })} className="btn-ghost !p-2 text-danger600 dark:text-danger300"><Trash2 size={15} /></button>
                   </div>
                 </article>
               ))}

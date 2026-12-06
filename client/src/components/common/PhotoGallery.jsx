@@ -67,7 +67,7 @@ export default function PhotoGallery({ images = [], title, variant = 'preview', 
 
       <dialog
         ref={dialogRef}
-        className="m-auto max-h-[92svh] w-[min(96vw,72rem)] overflow-hidden rounded-card border border-white/15 bg-navy-950 p-0 text-white shadow-2xl backdrop:bg-navy-950/85"
+        className="m-auto max-h-[92svh] w-[min(96vw,72rem)] overflow-hidden rounded-card border border-white/15 bg-navy-950 p-0 text-white shadow-glass backdrop:bg-navy-950/85"
         aria-label={t('details.galleryTitle', { title })}
         onCancel={(event) => {
           event.preventDefault();

@@ -101,7 +101,7 @@ export default function Hotels() {
         </section>
 
         <section className="mt-10" aria-live="polite">
-          {!error && hotels && <p className="mb-5 text-sm text-navy-800/60 dark:text-porcelain/60">{t('catalogue.hotelsResultsCount', { count: hotels.length })}</p>}
+          {!error && hotels && <p className="mb-5 text-sm text-navy-800/70 dark:text-porcelain/60">{t('catalogue.hotelsResultsCount', { count: hotels.length })}</p>}
           {error && <ErrorState message={t('catalogue.hotelsLoadError')} onRetry={load} />}
           {!error && !hotels && <SkeletonGrid count={9} />}
           {!error && hotels && hotels.length === 0 && <EmptyState icon={HotelIcon} title={t('catalogue.noHotelsTitle')} description={t('catalogue.noHotelsDescription')} />}

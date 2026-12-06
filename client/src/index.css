@@ -11,6 +11,9 @@
     --color-brass: #b49a70;
     --color-sage: #526d66;
     --color-slate: #758397;
+    /* Status tokens. Keep in sync with tailwind.config.js. */
+    --color-danger: #dc2626;
+    --color-warning: #d97706;
     --font-editorial: 'Cormorant Garamond', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Nastaliq Urdu', Georgia, serif;
     --font-interface: 'Manrope', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Nastaliq Urdu', system-ui, sans-serif;
     --navbar-height: 68px;
@@ -22,6 +25,9 @@
   }
   html.dark {
     color-scheme: dark;
+    /* Dark mode is derived from midnight navy, not neutral grey. */
+    --surface-page: var(--color-midnight);
+    --surface-raised: rgba(255, 255, 255, 0.04);
   }
 
   * {
@@ -102,21 +108,21 @@
     @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold tracking-[0.01em] transition-all duration-200 disabled:pointer-events-none disabled:opacity-50;
   }
   .btn-primary {
-    @apply btn bg-brass-500 text-navy-950 shadow-md shadow-brass-500/20 hover:-translate-y-0.5 hover:bg-brass-400 hover:shadow-lg hover:shadow-brass-500/30 active:translate-y-0 active:scale-[0.98];
+    @apply btn bg-brass-500 text-navy-950 shadow-sm shadow-brass-500/20 hover:-translate-y-0.5 hover:bg-brass-400 hover:shadow-raise hover:shadow-brass-500/30 active:translate-y-0 active:scale-[0.98];
   }
   .btn-secondary {
-    @apply btn bg-navy-950 text-white hover:-translate-y-0.5 hover:bg-navy-800 hover:shadow-lg hover:shadow-navy-950/20 active:translate-y-0 active:scale-[0.98] dark:bg-porcelain dark:text-navy-950 dark:hover:bg-mist;
+    @apply btn bg-navy-950 text-white hover:-translate-y-0.5 hover:bg-navy-800 hover:shadow-raise hover:shadow-navy-950/20 active:translate-y-0 active:scale-[0.98] dark:bg-porcelain dark:text-navy-950 dark:hover:bg-mist;
   }
   .btn-ghost {
     @apply btn bg-transparent text-navy-800 hover:bg-navy-950/5 dark:text-porcelain dark:hover:bg-white/5;
   }
 
   .card {
-    @apply rounded-card border border-black/[0.06] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-950/10 dark:border-white/10 dark:bg-white/[0.04] dark:hover:shadow-black/40;
+    @apply rounded-card border border-black/[0.06] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-glass hover:shadow-navy-950/10 dark:border-white/10 dark:bg-white/[0.04] dark:hover:shadow-black/40;
   }
 
   .input {
-    @apply min-h-[44px] w-full rounded-control border border-black/10 bg-white px-4 py-3 text-sm text-navy-950 transition-colors placeholder:text-navy-950/40 focus:border-brass-500 dark:border-white/15 dark:bg-white/[0.04] dark:text-porcelain dark:placeholder:text-porcelain/40;
+    @apply min-h-[44px] w-full rounded-control border border-black/10 bg-white px-4 py-3 text-sm text-navy-950 transition-colors placeholder:text-navy-950/65 focus:border-brass-500 dark:border-white/15 dark:bg-white/[0.04] dark:text-porcelain dark:placeholder:text-porcelain/50;
   }
 
   .skeleton {

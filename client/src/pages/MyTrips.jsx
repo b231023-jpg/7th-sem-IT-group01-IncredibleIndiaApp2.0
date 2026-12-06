@@ -70,7 +70,7 @@ export default function MyTrips() {
               type="button"
               aria-pressed={tab === value}
               onClick={() => setTab(value)}
-              className={`rounded-control px-4 py-2 text-sm font-medium transition-colors ${tab === value ? 'bg-navy-950 text-white dark:bg-porcelain dark:text-navy-950' : 'text-navy-800/60 hover:bg-black/5 dark:text-porcelain/60 dark:hover:bg-white/10'}`}
+              className={`rounded-control px-4 py-2 text-sm font-medium transition-colors ${tab === value ? 'bg-navy-950 text-white dark:bg-porcelain dark:text-navy-950' : 'text-navy-800/70 hover:bg-black/5 dark:text-porcelain/60 dark:hover:bg-white/10'}`}
             >
               {value ? t(`trips.${value}`) : t('trips.all')}
             </button>

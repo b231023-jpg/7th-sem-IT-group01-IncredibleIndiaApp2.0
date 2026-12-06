@@ -50,12 +50,12 @@ export default function Safety() {
 
           <section>
             <div className="flex items-center gap-2"><ListChecks size={19} className="text-sage-600 dark:text-sage-300" aria-hidden="true" /><h2 className="font-display text-2xl font-semibold">{t('safety.checklistTitle')}</h2></div>
-            <p className="mt-2 text-sm text-navy-800/60 dark:text-porcelain/60">{t('safety.checklistSubtitle')}</p>
+            <p className="mt-2 text-sm text-navy-800/70 dark:text-porcelain/60">{t('safety.checklistSubtitle')}</p>
             <div className="mt-5 divide-y divide-black/5 rounded-card border border-black/[0.07] bg-white dark:divide-white/10 dark:border-white/10 dark:bg-white/[0.04]">
               {CHECKLIST.map((item) => (
                 <label key={item} className="flex cursor-pointer items-center gap-3 p-4 text-sm">
                   <input type="checkbox" checked={!!checked[item]} onChange={() => setChecked((current) => ({ ...current, [item]: !current[item] }))} className="h-4 w-4 accent-sage-600" />
-                  <span className={checked[item] ? 'text-navy-800/40 line-through dark:text-porcelain/40' : ''}>{t(`safety.checklist.${item}`)}</span>
+                  <span className={checked[item] ? 'text-navy-800/70 line-through dark:text-porcelain/50' : ''}>{t(`safety.checklist.${item}`)}</span>
                 </label>
               ))}
             </div>

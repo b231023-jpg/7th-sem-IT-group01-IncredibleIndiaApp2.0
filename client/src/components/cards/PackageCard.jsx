@@ -36,7 +36,7 @@ export default function PackageCard({ pkg, index = 0 }) {
           <h3 className="font-display text-xl font-semibold leading-snug">{pkg.title}</h3>
         </Link>
         {pkg.destinations?.length > 0 && (
-          <p className="mt-2 flex items-center gap-1.5 text-xs text-navy-900/60 dark:text-porcelain/60">
+          <p className="mt-2 flex items-center gap-1.5 text-xs text-navy-900/65 dark:text-porcelain/60">
             <MapPin size={12} aria-hidden="true" /> {pkg.destinations.map((destination) => destination.name).join(' · ')}
           </p>
         )}
@@ -44,7 +44,7 @@ export default function PackageCard({ pkg, index = 0 }) {
         <div className="mt-4 flex items-end justify-between gap-3 border-t border-black/5 pt-4 dark:border-white/10">
           <div>
             <p className="font-display text-xl font-semibold">{formatINR(pkg.priceINR)}</p>
-            <p className="text-[11px] text-navy-900/50 dark:text-porcelain/50">{t('packages.perPerson')}</p>
+            <p className="text-[11px] text-navy-900/65 dark:text-porcelain/50">{t('packages.perPerson')}</p>
           </div>
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-brass-700 dark:text-brass-300">
             <Users size={12} aria-hidden="true" /> {t('packages.viewDetails')}

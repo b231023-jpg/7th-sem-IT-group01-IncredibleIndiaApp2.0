@@ -17,7 +17,7 @@ export default function ExternalBookingLinks({ destinationName }) {
       <p className="mt-3 rounded-control border border-brass-500/30 bg-brass-50 p-3 text-xs leading-5 text-navy-900/75 dark:bg-brass-500/10 dark:text-porcelain/75">
         {t('external.leavingNotice', { destination: destinationName || t('external.thisDestination') })}
       </p>
-      <p className="mt-3 text-xs leading-5 text-navy-900/55 dark:text-porcelain/55">
+      <p className="mt-3 text-xs leading-5 text-navy-900/65 dark:text-porcelain/55">
         {t('external.disclaimer')}
       </p>
       <ul className="mt-4 space-y-2">
@@ -31,7 +31,7 @@ export default function ExternalBookingLinks({ destinationName }) {
             >
               <span>
                 <span className="block text-sm font-semibold">{t(link.labelKey)}</span>
-                <span className="mt-0.5 block text-xs leading-5 text-navy-900/55 dark:text-porcelain/55">{t(link.bodyKey)}</span>
+                <span className="mt-0.5 block text-xs leading-5 text-navy-900/65 dark:text-porcelain/55">{t(link.bodyKey)}</span>
               </span>
               <ExternalLink size={15} className="mt-0.5 shrink-0 text-brass-700 dark:text-brass-300" aria-hidden="true" />
             </a>

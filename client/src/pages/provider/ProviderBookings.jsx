@@ -11,8 +11,8 @@ import ErrorState from '../../components/common/ErrorState';
 const REQUEST_STATUS_STYLES = {
   requested: 'bg-brass-100 text-navy-950 dark:bg-brass-500/20 dark:text-brass-100',
   accepted: 'bg-sage-100 text-sage-800 dark:bg-sage-500/20 dark:text-sage-100',
-  declined: 'bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-200',
-  cancelled: 'bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-200',
+  declined: 'bg-danger100 text-danger800 dark:bg-danger500/15 dark:text-danger200',
+  cancelled: 'bg-danger100 text-danger800 dark:bg-danger500/15 dark:text-danger200',
   completed: 'bg-mist text-navy-950 dark:bg-white/10 dark:text-porcelain',
 };
 
@@ -110,7 +110,7 @@ export default function ProviderBookings() {
       <div className="mb-6">
         <p className="eyebrow">{t('provider.bookings.eyebrow')}</p>
         <h1 className="mt-2 font-display text-3xl font-semibold">{t('provider.bookings.title')}</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-navy-900/60 dark:text-porcelain/60">{t('provider.bookings.subtitle')}</p>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-navy-900/65 dark:text-porcelain/60">{t('provider.bookings.subtitle')}</p>
       </div>
 
       {error && <ErrorState message={t('provider.bookings.loadError')} onRetry={load} />}
@@ -134,7 +134,7 @@ export default function ProviderBookings() {
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wider text-brass-700 dark:text-brass-300">{booking.business?.name || t('provider.bookings.guideFallback')}</p>
                       <h3 className="mt-1 font-display text-xl font-semibold">{booking.user?.name || t('provider.bookings.travellerFallback')}</h3>
-                      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-navy-900/60 dark:text-porcelain/60">
+                      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-navy-900/65 dark:text-porcelain/60">
                         <span className="flex items-center gap-1"><CalendarDays size={12} aria-hidden="true" /> {String(booking.travelDate).slice(0, 10)}</span>
                         <span className="flex items-center gap-1"><Users size={12} aria-hidden="true" /> {t('bookings.travelersCount', { count: booking.travelers })}</span>
                         <span>{formatINR(booking.amountINR)}</span>
@@ -151,7 +151,7 @@ export default function ProviderBookings() {
                         <button type="button" onClick={() => updateStatus(booking, 'accepted')} disabled={busyId === booking._id} className="btn-primary !py-2 text-sm">
                           <Check size={15} aria-hidden="true" /> {t('provider.bookings.accept')}
                         </button>
-                        <button type="button" onClick={() => updateStatus(booking, 'declined')} disabled={busyId === booking._id} className="btn-ghost !py-2 text-sm text-red-700 dark:text-red-300">
+                        <button type="button" onClick={() => updateStatus(booking, 'declined')} disabled={busyId === booking._id} className="btn-ghost !py-2 text-sm text-danger700 dark:text-danger300">
                           <X size={15} aria-hidden="true" /> {t('provider.bookings.decline')}
                         </button>
                       </>
@@ -162,7 +162,7 @@ export default function ProviderBookings() {
                       </button>
                     )}
                     {['declined', 'cancelled', 'completed'].includes(booking.status) && (
-                      <span className="flex items-center gap-1 text-xs text-navy-900/50 dark:text-porcelain/50"><Clock size={13} aria-hidden="true" /> {t('provider.bookings.closedNote')}</span>
+                      <span className="flex items-center gap-1 text-xs text-navy-900/65 dark:text-porcelain/50"><Clock size={13} aria-hidden="true" /> {t('provider.bookings.closedNote')}</span>
                     )}
                   </div>
                 </article>
@@ -173,7 +173,7 @@ export default function ProviderBookings() {
           <aside className="space-y-4">
             <section className="card p-5" aria-labelledby="availability-title">
               <h2 id="availability-title" className="font-display text-2xl font-semibold">{t('provider.bookings.availabilityTitle')}</h2>
-              <p className="mt-1 text-xs leading-5 text-navy-900/55 dark:text-porcelain/55">{t('provider.bookings.availabilityNote')}</p>
+              <p className="mt-1 text-xs leading-5 text-navy-900/65 dark:text-porcelain/55">{t('provider.bookings.availabilityNote')}</p>
               <label className="mt-4 block">
                 <span className="mb-1.5 block text-xs font-semibold">{t('provider.bookings.guideLabel')}</span>
                 <select value={selectedGuideId} onChange={(event) => setSelectedGuideId(event.target.value)} className="input">
@@ -181,10 +181,10 @@ export default function ProviderBookings() {
                 </select>
               </label>
               {selectedGuide?.guideFeeINR > 0 && (
-                <p className="mt-2 text-xs text-navy-900/55 dark:text-porcelain/55">{t('provider.bookings.feeNote', { amount: formatINR(selectedGuide.guideFeeINR) })}</p>
+                <p className="mt-2 text-xs text-navy-900/65 dark:text-porcelain/55">{t('provider.bookings.feeNote', { amount: formatINR(selectedGuide.guideFeeINR) })}</p>
               )}
 
-              {availabilityError && <p className="mt-4 text-xs text-red-700 dark:text-red-300">{t('provider.bookings.availabilityError')}</p>}
+              {availabilityError && <p className="mt-4 text-xs text-danger700 dark:text-danger300">{t('provider.bookings.availabilityError')}</p>}
               {!availability && !availabilityError && <SkeletonLine className="mt-4 h-40" />}
               {availability && (
                 <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-3">
@@ -199,7 +199,7 @@ export default function ProviderBookings() {
                       className={`rounded-control border px-2 py-2 text-xs font-medium transition-colors ${
                         day.status === 'available'
                           ? 'border-sage-500/40 bg-sage-50 text-sage-800 dark:bg-sage-500/15 dark:text-sage-100'
-                          : 'border-red-400/40 bg-red-50 text-red-800 dark:bg-red-500/15 dark:text-red-200'
+                          : 'border-danger400/40 bg-danger50 text-danger800 dark:bg-danger500/15 dark:text-danger200'
                       }`}
                     >
                       {day.dateKey.slice(5)}
@@ -207,7 +207,7 @@ export default function ProviderBookings() {
                   ))}
                 </div>
               )}
-              <p className="mt-3 text-[11px] leading-5 text-navy-900/45 dark:text-porcelain/45">{t('provider.bookings.availabilityLegend')}</p>
+              <p className="mt-3 text-[11px] leading-5 text-navy-900/65 dark:text-porcelain/50">{t('provider.bookings.availabilityLegend')}</p>
             </section>
           </aside>
         </div>

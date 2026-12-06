@@ -237,9 +237,9 @@ export default function DestinationDetails() {
             <section className="card p-6">
               <h2 className="font-display text-2xl font-semibold">{t('details.tripEssentials')}</h2>
               <dl className="mt-5 space-y-4 text-sm">
-                <div className="flex items-center justify-between gap-4"><dt className="text-navy-900/60 dark:text-porcelain/60">{t('details.averageCost')}</dt><dd className="font-semibold">{formatINR(destination.avgCostPerDayINR)}</dd></div>
-                <div className="flex items-center justify-between gap-4"><dt className="text-navy-900/60 dark:text-porcelain/60">{t('common.budget')}</dt><dd className="font-semibold capitalize">{t(`common.${destination.budgetLevel}`)}</dd></div>
-                <div className="flex items-start justify-between gap-4"><dt className="text-navy-900/60 dark:text-porcelain/60">{t('details.bestSeason')}</dt><dd className="text-end font-semibold capitalize">{destination.bestSeason?.join(', ')}</dd></div>
+                <div className="flex items-center justify-between gap-4"><dt className="text-navy-900/65 dark:text-porcelain/60">{t('details.averageCost')}</dt><dd className="font-semibold">{formatINR(destination.avgCostPerDayINR)}</dd></div>
+                <div className="flex items-center justify-between gap-4"><dt className="text-navy-900/65 dark:text-porcelain/60">{t('common.budget')}</dt><dd className="font-semibold capitalize">{t(`common.${destination.budgetLevel}`)}</dd></div>
+                <div className="flex items-start justify-between gap-4"><dt className="text-navy-900/65 dark:text-porcelain/60">{t('details.bestSeason')}</dt><dd className="text-end font-semibold capitalize">{destination.bestSeason?.join(', ')}</dd></div>
               </dl>
             </section>
 
@@ -247,8 +247,8 @@ export default function DestinationDetails() {
               <section className="card p-6">
                 <h2 className="font-display text-2xl font-semibold">{t('details.seasonalGuidance')}</h2>
                 <div className="mt-4 space-y-3 text-sm">
-                  <p className="flex items-start gap-2"><Sun size={15} className="mt-0.5 shrink-0 text-brass-600" /><span><strong>{t('details.summer')}:</strong> {destination.weather?.summer}</span></p>
-                  <p className="flex items-start gap-2"><CloudRain size={15} className="mt-0.5 shrink-0 text-slate-500" /><span><strong>{t('details.monsoon')}:</strong> {destination.weather?.monsoon}</span></p>
+                  <p className="flex items-start gap-2"><Sun size={15} className="mt-0.5 shrink-0 text-brass-700" /><span><strong>{t('details.summer')}:</strong> {destination.weather?.summer}</span></p>
+                  <p className="flex items-start gap-2"><CloudRain size={15} className="mt-0.5 shrink-0 text-slate-600" /><span><strong>{t('details.monsoon')}:</strong> {destination.weather?.monsoon}</span></p>
                   <p className="flex items-start gap-2"><Snowflake size={15} className="mt-0.5 shrink-0 text-sage-500" /><span><strong>{t('details.winter')}:</strong> {destination.weather?.winter}</span></p>
                 </div>
               </section>
@@ -273,7 +273,7 @@ export default function DestinationDetails() {
 
             {destination.safetyNotes && (
               <section className="rounded-card border border-brass-500/25 bg-brass-50 p-6 dark:bg-brass-500/10">
-                <h2 className="flex items-center gap-2 font-display text-2xl font-semibold"><ShieldAlert size={18} className="text-brass-600" aria-hidden="true" /> {t('details.safetyNote')}</h2>
+                <h2 className="flex items-center gap-2 font-display text-2xl font-semibold"><ShieldAlert size={18} className="text-brass-700" aria-hidden="true" /> {t('details.safetyNote')}</h2>
                 <p className="mt-3 text-sm leading-6 text-navy-900/70 dark:text-porcelain/70">{destination.safetyNotes}</p>
               </section>
             )}
