@@ -86,8 +86,8 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Cormorant Garamond"', '"Noto Sans Bengali"', '"Noto Sans Devanagari"', '"Noto Sans Gujarati"', '"Noto Sans Gurmukhi"', '"Noto Sans Kannada"', '"Noto Sans Malayalam"', '"Noto Sans Oriya"', '"Noto Sans Tamil"', '"Noto Sans Telugu"', '"Noto Nastaliq Urdu"', 'ui-serif', 'Georgia', 'serif'],
-        sans: ['"Manrope"', '"Noto Sans Bengali"', '"Noto Sans Devanagari"', '"Noto Sans Gujarati"', '"Noto Sans Gurmukhi"', '"Noto Sans Kannada"', '"Noto Sans Malayalam"', '"Noto Sans Oriya"', '"Noto Sans Tamil"', '"Noto Sans Telugu"', '"Noto Nastaliq Urdu"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Cormorant Garamond"', '"Noto Sans Bengali"', '"Noto Sans Devanagari"', '"Noto Sans Gujarati"', '"Noto Sans Gurmukhi"', '"Noto Sans Kannada"', '"Noto Sans Malayalam"', '"Noto Sans Oriya"', '"Noto Sans Tamil"', '"Noto Sans Telugu"', '"Noto Nastaliq Urdu"', '"Noto Sans Meetei Mayek"', '"Noto Sans Ol Chiki"', 'ui-serif', 'Georgia', 'serif'],
+        sans: ['"Manrope"', '"Noto Sans Bengali"', '"Noto Sans Devanagari"', '"Noto Sans Gujarati"', '"Noto Sans Gurmukhi"', '"Noto Sans Kannada"', '"Noto Sans Malayalam"', '"Noto Sans Oriya"', '"Noto Sans Tamil"', '"Noto Sans Telugu"', '"Noto Nastaliq Urdu"', '"Noto Sans Meetei Mayek"', '"Noto Sans Ol Chiki"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         card: '1.5rem',

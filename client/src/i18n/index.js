@@ -17,29 +17,46 @@ import pa from './locales/pa.json';
 import asAssamese from './locales/as.json';
 import mai from './locales/mai.json';
 import kok from './locales/kok.json';
+import ne from './locales/ne.json';
+import sa from './locales/sa.json';
+import sd from './locales/sd.json';
+import ks from './locales/ks.json';
+import doi from './locales/doi.json';
+import brx from './locales/brx.json';
+import mni from './locales/mni.json';
+import sat from './locales/sat.json';
 
 export const LANGUAGES = [
-  { code: 'en', label: 'English', native: 'English' },
-  { code: 'hi', label: 'Hindi', native: 'हिन्दी' },
-  { code: 'mr', label: 'Marathi', native: 'मराठी' },
-  { code: 'bn', label: 'Bengali', native: 'বাংলা' },
-  { code: 'ta', label: 'Tamil', native: 'தமிழ்' },
-  { code: 'te', label: 'Telugu', native: 'తెలుగు' },
-  { code: 'gu', label: 'Gujarati', native: 'ગુજરાતી' },
-  { code: 'ur', label: 'Urdu', native: 'اردو' },
-  { code: 'kn', label: 'Kannada', native: 'ಕನ್ನಡ' },
-  { code: 'or', label: 'Odia', native: 'ଓଡ଼ିଆ' },
-  { code: 'ml', label: 'Malayalam', native: 'മലയാളം' },
-  { code: 'pa', label: 'Punjabi', native: 'ਪੰਜਾਬੀ' },
-  { code: 'as', label: 'Assamese', native: 'অসমীয়া' },
-  { code: 'mai', label: 'Maithili', native: 'मैथिली' },
-  { code: 'kok', label: 'Konkani', native: 'कोंकणी' },
+  { code: 'en', label: 'English', native: 'English', script: 'Latin', direction: 'ltr', beta: false },
+  { code: 'hi', label: 'Hindi', native: 'हिन्दी', script: 'Devanagari', direction: 'ltr', beta: false },
+  { code: 'mr', label: 'Marathi', native: 'मराठी', script: 'Devanagari', direction: 'ltr', beta: false },
+  { code: 'bn', label: 'Bengali', native: 'বাংলা', script: 'Bengali', direction: 'ltr', beta: false },
+  { code: 'ta', label: 'Tamil', native: 'தமிழ்', script: 'Tamil', direction: 'ltr', beta: false },
+  { code: 'te', label: 'Telugu', native: 'తెలుగు', script: 'Telugu', direction: 'ltr', beta: false },
+  { code: 'gu', label: 'Gujarati', native: 'ગુજરાતી', script: 'Gujarati', direction: 'ltr', beta: false },
+  { code: 'ur', label: 'Urdu', native: 'اردو', script: 'Nasta\'liq', direction: 'rtl', beta: false },
+  { code: 'kn', label: 'Kannada', native: 'ಕನ್ನಡ', script: 'Kannada', direction: 'ltr', beta: false },
+  { code: 'or', label: 'Odia', native: 'ଓଡ଼ିଆ', script: 'Odia', direction: 'ltr', beta: false },
+  { code: 'ml', label: 'Malayalam', native: 'മലയാളം', script: 'Malayalam', direction: 'ltr', beta: false },
+  { code: 'pa', label: 'Punjabi', native: 'ਪੰਜਾਬੀ', script: 'Gurmukhi', direction: 'ltr', beta: false },
+  { code: 'as', label: 'Assamese', native: 'অসমীয়া', script: 'Bengali', direction: 'ltr', beta: false },
+  { code: 'mai', label: 'Maithili', native: 'मैथिली', script: 'Devanagari', direction: 'ltr', beta: false },
+  { code: 'kok', label: 'Konkani', native: 'कोंकणी', script: 'Devanagari', direction: 'ltr', beta: false },
+  { code: 'ne', label: 'Nepali', native: 'नेपाली', script: 'Devanagari', direction: 'ltr', beta: true },
+  { code: 'sa', label: 'Sanskrit', native: 'संस्कृतम्', script: 'Devanagari', direction: 'ltr', beta: true },
+  { code: 'sd', label: 'Sindhi', native: 'سنڌي', script: 'Nasta\'liq', direction: 'rtl', beta: true },
+  { code: 'ks', label: 'Kashmiri', native: 'کشمیری', script: 'Nasta\'liq', direction: 'rtl', beta: true },
+  { code: 'doi', label: 'Dogri', native: 'डोगरी', script: 'Devanagari', direction: 'ltr', beta: true },
+  { code: 'brx', label: 'Bodo', native: 'बोड़ो', script: 'Ol Chiki', direction: 'ltr', beta: true },
+  { code: 'mni', label: 'Manipuri', native: 'মৈতৈলোন', script: 'Meetei Mayek', direction: 'ltr', beta: true },
+  { code: 'sat', label: 'Santali', native: 'ᱥᱟᱱᱛᱟᱲᱤ', script: 'Ol Chiki', direction: 'ltr', beta: true },
 ];
 
 function applyDocumentLanguage(language) {
   const code = (language || 'en').split('-')[0];
+  const lang = LANGUAGES.find((l) => l.code === code);
   document.documentElement.lang = code;
-  document.documentElement.dir = code === 'ur' ? 'rtl' : 'ltr';
+  document.documentElement.dir = lang?.direction || 'ltr';
 }
 
 i18n.on('languageChanged', applyDocumentLanguage);
@@ -65,6 +82,14 @@ i18n
       as: { translation: asAssamese },
       mai: { translation: mai },
       kok: { translation: kok },
+      ne: { translation: ne },
+      sa: { translation: sa },
+      sd: { translation: sd },
+      ks: { translation: ks },
+      doi: { translation: doi },
+      brx: { translation: brx },
+      mni: { translation: mni },
+      sat: { translation: sat },
     },
     fallbackLng: 'en',
     supportedLngs: LANGUAGES.map((language) => language.code),

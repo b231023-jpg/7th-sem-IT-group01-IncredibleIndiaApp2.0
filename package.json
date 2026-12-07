@@ -8,6 +8,7 @@
     "seed": "npm run seed --prefix server",
     "dev:server": "npm run dev --prefix server",
     "dev:client": "npm run dev --prefix client",
-    "build:client": "npm run build --prefix client"
+    "build:client": "npm run build --prefix client",
+    "i18n:check": "node scripts/i18n-check.mjs"
   }
 }
