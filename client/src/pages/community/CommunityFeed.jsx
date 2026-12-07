@@ -1,3 +1,4 @@
+import ScrollTitle from '../../components/common/ScrollTitle';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -153,8 +154,8 @@ export default function CommunityFeed() {
         <p className="eyebrow">{t('community.feed.eyebrow')}</p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="display-title !text-3xl sm:!text-4xl">{t('community.feed.title')}</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-navy-800/70 dark:text-porcelain/80">
+            <ScrollTitle as="h1" className="display-title !text-3xl sm:!text-4xl">{t('community.feed.title')}</ScrollTitle>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">
               {t('community.feed.subtitle')}
             </p>
           </div>
@@ -163,18 +164,18 @@ export default function CommunityFeed() {
 
       <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[240px_minmax(0,1fr)_300px]">
         <aside className="hidden lg:block">
-          <div className="sticky top-[calc(var(--navbar-height,72px)+1.5rem)] max-h-[calc(100vh-6rem)] overflow-y-auto rounded-card border border-mist bg-white p-3 dark:border-white/10 dark:bg-white/[0.04]">
+          <div className="sticky top-[calc(var(--navbar-height,72px)+1.5rem)] max-h-[calc(100vh-6rem)] overflow-y-auto rounded-card border border-stone bg-white p-3 dark:border-white/10 dark:bg-white/[0.04]">
             <BoardSidebar boards={boards} activeSlug={boardSlug} />
           </div>
         </aside>
 
         <main className="min-w-0">
-          <div className="sticky top-[var(--navbar-height,72px)] z-20 -mx-4 border-b border-mist bg-porcelain/95 px-4 py-2 backdrop-blur-sm dark:border-white/10 dark:bg-navy-950/95 sm:mx-0 sm:rounded-card sm:border sm:px-3">
+          <div className="sticky top-[var(--navbar-height,72px)] z-20 -mx-4 border-b border-stone bg-white/95 px-4 py-2 backdrop-blur-sm dark:border-white/10 dark:bg-charcoal-950/95 sm:mx-0 sm:rounded-card sm:border sm:px-3">
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" onClick={() => setDrawerOpen(true)} className="btn-ghost !min-h-[38px] !px-2 lg:hidden" aria-label={t('community.boards.drawerTitle')}>
                 <Menu size={18} aria-hidden="true" />
               </button>
-              <div className="flex gap-1 rounded-control bg-mist/60 p-1 dark:bg-white/10" role="tablist" aria-label={t('community.feed.sortLabel')}>
+              <div className="flex gap-1 rounded-control bg-ivory/60 p-1 dark:bg-white/10" role="tablist" aria-label={t('community.feed.sortLabel')}>
                 {SORTS.map((value) => (
                   <button
                     key={value}
@@ -189,7 +190,7 @@ export default function CommunityFeed() {
                       setSearchParams(next, { replace: true });
                     }}
                     className={`rounded-control px-3 py-1.5 text-sm font-semibold transition-colors ${
-                      sort === value ? 'bg-white text-navy-950 shadow-sm dark:bg-navy-950 dark:text-porcelain' : 'text-navy-800/70 dark:text-porcelain/80'
+                      sort === value ? 'bg-white text-charcoal-950 shadow-sm dark:bg-charcoal-950 dark:text-ivory' : 'text-charcoal-800/80 dark:text-ivory/80'
                     }`}
                   >
                     {t(`community.feed.sort.${value}`)}
@@ -231,7 +232,7 @@ export default function CommunityFeed() {
             </div>
 
             <div className="mt-2 flex flex-wrap items-center gap-2 pb-1">
-              <SlidersHorizontal size={14} className="text-navy-800/60 dark:text-porcelain/60" aria-hidden="true" />
+              <SlidersHorizontal size={14} className="text-charcoal-800/80 dark:text-ivory/60" aria-hidden="true" />
               <select value={filters.type} onChange={(event) => setFilters((current) => ({ ...current, type: event.target.value }))} aria-label={t('community.feed.typeFilter')} className="input !min-h-[34px] !w-auto !py-1 text-xs">
                 <option value="">{t('community.feed.allTypes')}</option>
                 {['story', 'question', 'tip', 'photo', 'trip-report'].map((value) => (
@@ -294,7 +295,7 @@ export default function CommunityFeed() {
       <button
         type="button"
         onClick={openCreate}
-        className="fixed bottom-6 end-5 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-brass-500 text-navy-950 shadow-raise transition-transform hover:scale-105 sm:hidden"
+        className="fixed bottom-6 end-5 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-gold-500 text-charcoal-950 shadow-raise transition-transform hover:scale-105 sm:hidden"
         aria-label={t('community.feed.newPost')}
       >
         <PenLine size={22} aria-hidden="true" />
@@ -304,7 +305,7 @@ export default function CommunityFeed() {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-6 start-5 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-mist bg-white text-navy-950 shadow-raise dark:border-white/15 dark:bg-navy-900 dark:text-porcelain"
+          className="fixed bottom-6 start-5 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-stone bg-white text-charcoal-950 shadow-raise dark:border-white/15 dark:bg-charcoal-900 dark:text-ivory"
           aria-label={t('community.feed.backToTop')}
         >
           <ArrowUp size={19} aria-hidden="true" />

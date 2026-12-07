@@ -50,7 +50,7 @@ export default function ImageUploader({ items, onChange, max = 4, error }) {
           event.preventDefault();
           addFiles(event.dataTransfer.files);
         }}
-        className="rounded-card border border-dashed border-mist bg-white/60 p-4 text-center dark:border-white/20 dark:bg-white/[0.02]"
+        className="rounded-card border border-dashed border-stone bg-white/60 p-4 text-center dark:border-white/20 dark:bg-white/[0.02]"
       >
         <input
           ref={inputRef}
@@ -67,7 +67,7 @@ export default function ImageUploader({ items, onChange, max = 4, error }) {
           <ImagePlus size={16} aria-hidden="true" />
           {t('community.create.addImages')}
         </button>
-        <p className="mt-2 text-xs text-navy-800/70 dark:text-porcelain/80">
+        <p className="mt-2 text-xs text-charcoal-800/80 dark:text-ivory/80">
           {t('community.create.imageHint', { max })}
         </p>
       </div>
@@ -75,7 +75,7 @@ export default function ImageUploader({ items, onChange, max = 4, error }) {
       {items.length > 0 && (
         <ul className="mt-3 space-y-3">
           {items.map((item, index) => (
-            <li key={item.url} className="flex flex-wrap gap-3 rounded-card border border-mist bg-white p-3 dark:border-white/10 dark:bg-white/[0.04]">
+            <li key={item.url} className="flex flex-wrap gap-3 rounded-card border border-stone bg-white p-3 dark:border-white/10 dark:bg-white/[0.04]">
               <img src={item.url} alt={item.alt || ''} className="h-20 w-24 rounded-control object-cover" />
               <div className="min-w-[12rem] flex-1">
                 <label htmlFor={`alt-${index}`} className="text-xs font-semibold">

@@ -94,7 +94,7 @@ export default function ExperienceDetails() {
       />
 
       <main className="page-shell py-10 sm:py-14">
-        <Link to="/experiences" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-navy-800/65 hover:text-brass-700 dark:text-porcelain/80 dark:hover:text-brass-300">
+        <Link to="/experiences" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-charcoal-800/80 hover:text-charcoal-700 dark:text-ivory/80 dark:hover:text-gold-300">
           <ArrowLeft size={15} className="rtl:rotate-180" aria-hidden="true" /> {t('nav.experiences')}
         </Link>
 
@@ -112,8 +112,8 @@ export default function ExperienceDetails() {
             </section>
 
             <section className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label={t('details.experienceDetails')}>
-              <div className="card !p-5"><Clock size={18} className="text-brass-700" aria-hidden="true" /><p className="mt-3 text-xs uppercase tracking-wider opacity-55">{t('details.duration')}</p><p className="mt-1 font-display text-xl font-semibold">{experience.durationHours} {t('details.hours')}</p></div>
-              <div className="card !p-5"><Users size={18} className="text-brass-700" aria-hidden="true" /><p className="mt-3 text-xs uppercase tracking-wider opacity-55">{t('details.groupSize')}</p><p className="mt-1 font-display text-xl font-semibold">{experience.groupSize}</p></div>
+              <div className="card !p-5"><Clock size={18} className="text-charcoal-700" aria-hidden="true" /><p className="mt-3 text-xs uppercase tracking-wider opacity-55">{t('details.duration')}</p><p className="mt-1 font-display text-xl font-semibold">{experience.durationHours} {t('details.hours')}</p></div>
+              <div className="card !p-5"><Users size={18} className="text-charcoal-700" aria-hidden="true" /><p className="mt-3 text-xs uppercase tracking-wider opacity-55">{t('details.groupSize')}</p><p className="mt-1 font-display text-xl font-semibold">{experience.groupSize}</p></div>
               <div className="card !p-5"><BadgeCheck size={18} className="text-sage-500" aria-hidden="true" /><p className="mt-3 text-xs uppercase tracking-wider opacity-55">{t('details.host')}</p><p className="mt-1 font-display text-xl font-semibold">{experience.host}</p></div>
             </section>
 
@@ -135,7 +135,7 @@ export default function ExperienceDetails() {
                 <BookingButton itemType="experience" itemId={experience._id} itemName={experience.title} amountINR={experience.priceINR} contactPhone={experience.contactPhone || experience.phone} paymentsConfigured={paymentsConfigured} />
                 {plannerDestination && <Link to={`/planner?destinationId=${plannerDestination}&destinationName=${encodeURIComponent(experience.destinationName)}`} className="btn-secondary">{t('details.addToTrip')}</Link>}
               </div>
-              <p className="mt-5 border-t border-mist pt-5 text-sm dark:border-white/10">{t('details.hostedBy', { name: experience.host })}</p>
+              <p className="mt-5 border-t border-stone pt-5 text-sm dark:border-white/10">{t('details.hostedBy', { name: experience.host })}</p>
             </section>
           </aside>
         </div>

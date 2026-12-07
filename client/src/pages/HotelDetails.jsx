@@ -1,3 +1,4 @@
+import ScrollTitle from '../components/common/ScrollTitle';
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Bookmark, Leaf, MapPin, Info, ArrowLeft, ShieldCheck } from 'lucide-react';
@@ -92,7 +93,7 @@ export default function HotelDetails() {
       />
 
       <main className="page-shell py-10 sm:py-14">
-        <Link to="/hotels" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-navy-800/65 hover:text-brass-700 dark:text-porcelain/80 dark:hover:text-brass-300">
+        <Link to="/hotels" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-charcoal-800/80 hover:text-charcoal-700 dark:text-ivory/80 dark:hover:text-gold-300">
           <ArrowLeft size={15} className="rtl:rotate-180" aria-hidden="true" /> {t('nav.hotels')}
         </Link>
 
@@ -111,7 +112,7 @@ export default function HotelDetails() {
 
             {hotel.amenities?.length > 0 && (
               <section className="mt-9" aria-labelledby="amenities-title">
-                <h2 id="amenities-title" className="font-display text-2xl font-semibold">{t('details.amenities')}</h2>
+                <ScrollTitle as="h2" id="amenities-title" className="font-display text-2xl font-semibold">{t('details.amenities')}</ScrollTitle>
                 <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {hotel.amenities.map((amenity) => <li key={amenity} className="card !p-4 flex items-center gap-3 text-sm"><ShieldCheck size={15} className="shrink-0 text-sage-500" aria-hidden="true" /> {amenity}</li>)}
                 </ul>
@@ -136,11 +137,11 @@ export default function HotelDetails() {
                 <BookingButton itemType="hotel" itemId={hotel._id} itemName={hotel.name} amountINR={hotel.pricePerNightINR} contactPhone={hotel.contactPhone || hotel.phone} paymentsConfigured={paymentsConfigured} />
                 {plannerDestination && <Link to={`/planner?destinationId=${plannerDestination}&destinationName=${encodeURIComponent(hotel.destinationName)}`} className="btn-secondary">{t('details.planTrip')}</Link>}
               </div>
-              {hotel.isEcoFriendly && <p className="mt-5 flex items-center gap-2 border-t border-mist pt-5 text-sm font-semibold text-sage-700 dark:border-white/10 dark:text-sage-300"><Leaf size={16} aria-hidden="true" /> {t('details.ecoFriendly')}</p>}
+              {hotel.isEcoFriendly && <p className="mt-5 flex items-center gap-2 border-t border-stone pt-5 text-sm font-semibold text-charcoal-700 dark:border-white/10 dark:text-sage-300"><Leaf size={16} aria-hidden="true" /> {t('details.ecoFriendly')}</p>}
             </section>
 
             {!hotel.realTimeAvailabilityIntegrated && (
-              <p className="flex items-start gap-2 rounded-card bg-slate-100 p-4 text-xs leading-5 text-navy-900/70 dark:bg-white/5 dark:text-porcelain/80">
+              <p className="flex items-start gap-2 rounded-card bg-charcoal-100 p-4 text-xs leading-5 text-charcoal-800/80 dark:bg-white/5 dark:text-ivory/80">
                 <Info size={15} className="mt-0.5 shrink-0" aria-hidden="true" /> {t('details.availabilityNotice')}
               </p>
             )}

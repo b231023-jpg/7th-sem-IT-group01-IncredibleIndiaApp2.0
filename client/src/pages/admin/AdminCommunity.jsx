@@ -90,8 +90,8 @@ export default function AdminCommunity() {
     <div>
       <CatalogueIntro eyebrow={t('admin.community.eyebrow')} title={t('admin.community.title')} subtitle={t('admin.community.subtitle')} />
 
-      <label className="mt-6 flex w-fit items-center gap-2 rounded-control border border-mist bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-white/[0.04]">
-        <input type="checkbox" checked={includeDemo} onChange={(event) => setIncludeDemo(event.target.checked)} className="h-4 w-4 accent-brass-500" />
+      <label className="mt-6 flex w-fit items-center gap-2 rounded-control border border-stone bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-white/[0.04]">
+        <input type="checkbox" checked={includeDemo} onChange={(event) => setIncludeDemo(event.target.checked)} className="h-4 w-4 accent-gold-500" />
         {t('admin.includeDemo')}
       </label>
 
@@ -107,22 +107,22 @@ export default function AdminCommunity() {
         ) : (
           <div className="mt-4 space-y-3">
             {queue.map((item) => (
-              <article key={`${item.targetType}-${item.targetId}`} className="rounded-card border border-mist bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
+              <article key={`${item.targetType}-${item.targetId}`} className="rounded-card border border-stone bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded-control bg-navy-950 px-2 py-0.5 font-semibold uppercase tracking-wider text-porcelain dark:bg-porcelain dark:text-navy-950">{item.targetType}</span>
-                  <span className={`rounded-control px-2 py-0.5 font-semibold uppercase tracking-wider ${item.status === 'active' ? 'bg-sage-100 text-sage-800 dark:bg-sage-500/15 dark:text-sage-200' : item.status === 'hidden' ? 'bg-warning-50 text-warning-900 dark:bg-warning-500/15 dark:text-warning-200' : 'bg-danger-50 text-danger-700 dark:bg-danger-500/15 dark:text-danger-300'}`}>{t(`admin.community.status.${item.status}`)}</span>
-                  <span className="font-medium text-navy-800/70 dark:text-porcelain/80">{t('admin.community.reports', { count: item.reportsCount })}</span>
-                  {item.author.isDemo && <span className="inline-flex items-center gap-1 text-sage-700 dark:text-sage-200"><Sparkles size={12} aria-hidden="true" />{t('community.post.demo')}</span>}
-                  {item.context && <span className="text-navy-800/70 dark:text-porcelain/80">{item.context}</span>}
+                  <span className="rounded-control bg-charcoal-950 px-2 py-0.5 font-semibold uppercase tracking-wider text-ivory dark:bg-white dark:text-charcoal-950">{item.targetType}</span>
+                  <span className={`rounded-control px-2 py-0.5 font-semibold uppercase tracking-wider ${item.status === 'active' ? 'bg-success-100 text-success-800 dark:bg-success-500/15 dark:text-success-200' : item.status === 'hidden' ? 'bg-warning-50 text-warning-900 dark:bg-warning-500/15 dark:text-warning-200' : 'bg-danger-50 text-danger-700 dark:bg-danger-500/15 dark:text-danger-300'}`}>{t(`admin.community.status.${item.status}`)}</span>
+                  <span className="font-medium text-charcoal-800/80 dark:text-ivory/80">{t('admin.community.reports', { count: item.reportsCount })}</span>
+                  {item.author.isDemo && <span className="inline-flex items-center gap-1 text-charcoal-700 dark:text-sage-200"><Sparkles size={12} aria-hidden="true" />{t('community.post.demo')}</span>}
+                  {item.context && <span className="text-charcoal-800/80 dark:text-ivory/80">{item.context}</span>}
                 </div>
                 <p className="mt-2 font-semibold">{item.title}</p>
-                <p className="mt-1 text-sm text-navy-800/70 dark:text-porcelain/80">
+                <p className="mt-1 text-sm text-charcoal-800/80 dark:text-ivory/80">
                   {t('admin.community.author')}: u/{item.author.username || item.author.name}
                 </p>
                 {item.reports.length > 0 && (
                   <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
                     {item.reports.map((report) => (
-                      <li key={report.id} className="rounded-control bg-mist px-2 py-1 text-navy-900 dark:bg-white/10 dark:text-porcelain">
+                      <li key={report.id} className="rounded-control bg-ivory px-2 py-1 text-charcoal-900 dark:bg-white/10 dark:text-ivory">
                         {t(`community.report.reasons.${report.reason}`)} · {report.status}
                       </li>
                     ))}
@@ -143,7 +143,7 @@ export default function AdminCommunity() {
 
       <section className="mt-10" aria-labelledby="boards-heading">
         <h2 id="boards-heading" className="font-display text-2xl font-semibold">{t('admin.community.boardsTitle')}</h2>
-        <form onSubmit={saveBoard} className="mt-4 grid gap-3 rounded-card border border-mist bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:grid-cols-2">
+        <form onSubmit={saveBoard} className="mt-4 grid gap-3 rounded-card border border-stone bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:grid-cols-2">
           <div className="sm:col-span-2">
             <label htmlFor="board-name" className="text-sm font-medium">{t('admin.community.boardName')}</label>
             <input id="board-name" value={boardForm.name} onChange={(event) => setBoardForm((current) => ({ ...current, name: event.target.value }))} maxLength={80} className="input mt-1" />
@@ -172,10 +172,10 @@ export default function AdminCommunity() {
 
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           {boards.map((board) => (
-            <article key={board._id} className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-mist bg-white p-3 dark:border-white/10 dark:bg-white/[0.04]">
+            <article key={board._id} className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-stone bg-white p-3 dark:border-white/10 dark:bg-white/[0.04]">
               <div className="min-w-0">
                 <p className="truncate font-semibold">c/{board.slug}</p>
-                <p className="text-xs text-navy-800/70 dark:text-porcelain/80">
+                <p className="text-xs text-charcoal-800/80 dark:text-ivory/80">
                   {board.kind} · {board.postsCount} {t('community.profile.posts').toLowerCase()} {board.archived ? `· ${t('admin.community.archived')}` : ''}
                 </p>
               </div>

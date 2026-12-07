@@ -17,7 +17,7 @@ export default function AdminPagination({ pagination, onPage }) {
       >
         <ChevronLeft size={14} /> {t('admin.prev')}
       </button>
-      <p className="text-xs text-navy-800/70 dark:text-porcelain/80">{t('admin.pageOf', { page, pages })}</p>
+      <p className="text-xs text-charcoal-800/80 dark:text-ivory/80">{t('admin.pageOf', { page, pages })}</p>
       <button
         type="button"
         onClick={() => onPage(page + 1)}

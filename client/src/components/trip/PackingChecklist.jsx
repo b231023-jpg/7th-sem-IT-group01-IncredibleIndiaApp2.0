@@ -73,10 +73,10 @@ export default function PackingChecklist({ tripId, initialItems = [] }) {
           <h2 id="packing-title" className="flex items-center gap-2 font-display text-xl font-semibold">
             <Backpack size={18} aria-hidden="true" /> {t('tripTools.packingTitle')}
           </h2>
-          <p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/80">{t('tripTools.packingSubtitle')}</p>
+          <p className="mt-1 text-xs leading-5 text-charcoal-800/80 dark:text-ivory/80">{t('tripTools.packingSubtitle')}</p>
         </div>
         {items.length > 0 && (
-          <p className="text-xs font-semibold text-navy-800/70 dark:text-porcelain/80" role="status">
+          <p className="text-xs font-semibold text-charcoal-800/80 dark:text-ivory/80" role="status">
             {t('tripTools.packingProgress', { done, total: items.length })}
           </p>
         )}
@@ -89,8 +89,8 @@ export default function PackingChecklist({ tripId, initialItems = [] }) {
       )}
 
       {items.length === 0 ? (
-        <div className="mt-4 rounded-control border border-dashed border-mist p-4 text-center dark:border-white/15">
-          <p className="text-sm text-navy-800/70 dark:text-porcelain/80">{t('tripTools.packingEmpty')}</p>
+        <div className="mt-4 rounded-control border border-dashed border-stone p-4 text-center dark:border-white/15">
+          <p className="text-sm text-charcoal-800/80 dark:text-ivory/80">{t('tripTools.packingEmpty')}</p>
           <button
             type="button"
             onClick={() => persist(SUGGESTIONS.map((label) => ({ label, checked: false })))}
@@ -116,7 +116,7 @@ export default function PackingChecklist({ tripId, initialItems = [] }) {
               <button
                 type="button"
                 onClick={() => removeItem(index)}
-                className="text-navy-800/70 hover:text-danger-700 dark:text-porcelain/80"
+                className="text-charcoal-800/80 hover:text-danger-700 dark:text-ivory/80"
                 aria-label={t('tripTools.removeItem', { name: item.label })}
               >
                 <X size={14} />

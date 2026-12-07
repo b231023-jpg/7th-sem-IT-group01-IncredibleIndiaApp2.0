@@ -48,7 +48,7 @@ export default function PhotoGallery({ images = [], title, variant = 'preview', 
           ref={triggerRef}
           type="button"
           onClick={() => openAt(0)}
-          className="media-control !h-auto !w-auto !rounded-control !border-white/30 !bg-navy-950/35 !px-4 !py-2.5 backdrop-blur-sm"
+          className="media-control !h-auto !w-auto !rounded-control !border-white/30 !bg-charcoal-950/85 !px-4 !py-2.5 backdrop-blur-sm"
           aria-label={t('details.openGallery', { title })}
         >
           <Images size={16} aria-hidden="true" /> {t('details.viewGallery', { count: photos.length })}
@@ -58,12 +58,12 @@ export default function PhotoGallery({ images = [], title, variant = 'preview', 
           ref={triggerRef}
           type="button"
           onClick={() => openAt(0)}
-          className={`group relative block min-h-44 w-full overflow-hidden rounded-card bg-navy-950 text-start ${triggerClassName}`}
+          className={`group relative block min-h-44 w-full overflow-hidden rounded-card bg-charcoal-950 text-start ${triggerClassName}`}
           aria-label={t('details.openGallery', { title })}
         >
           <img src={photos[0].url} alt={photos[0].alt || title} loading="lazy" className="h-full min-h-44 w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
-          <span className="absolute inset-0 bg-gradient-to-t from-navy-950/65 via-transparent to-transparent" />
-          <span className="absolute bottom-4 start-4 inline-flex items-center gap-2 rounded-control bg-navy-950/70 px-3 py-2 text-sm font-semibold text-white backdrop-blur-sm">
+          <span className="absolute inset-0 bg-gradient-to-t from-charcoal-950/65 via-transparent to-transparent" />
+          <span className="absolute bottom-4 start-4 inline-flex items-center gap-2 rounded-control bg-charcoal-950/85 px-3 py-2 text-sm font-semibold text-white backdrop-blur-sm">
             <Images size={15} aria-hidden="true" /> {t('details.viewGallery', { count: photos.length })}
           </span>
         </button>
@@ -71,7 +71,7 @@ export default function PhotoGallery({ images = [], title, variant = 'preview', 
 
       <dialog
         ref={dialogRef}
-        className="m-auto max-h-[92svh] w-[min(96vw,72rem)] overflow-hidden rounded-card border border-white/15 bg-navy-950 p-0 text-white shadow-glass backdrop:bg-navy-950/85"
+        className="m-auto max-h-[92svh] w-[min(96vw,72rem)] overflow-hidden rounded-card border border-white/15 bg-charcoal-950 p-0 text-white shadow-glass backdrop:bg-charcoal-950/85"
         aria-label={t('details.galleryTitle', { title })}
         onCancel={(event) => {
           event.preventDefault();
@@ -100,7 +100,7 @@ export default function PhotoGallery({ images = [], title, variant = 'preview', 
               <button type="button" onClick={() => setActiveIndex((activeIndex + 1) % photos.length)} className="media-control absolute end-4 top-1/2 -translate-y-1/2" aria-label={t('details.nextPhoto')}>
                 <ChevronRight size={22} aria-hidden="true" />
               </button>
-              <span className="absolute bottom-4 start-1/2 -translate-x-1/2 rounded-full bg-navy-950/75 px-3 py-1 text-xs">{activeIndex + 1} / {photos.length}</span>
+              <span className="absolute bottom-4 start-1/2 -translate-x-1/2 rounded-full bg-charcoal-950/85 px-3 py-1 text-xs">{activeIndex + 1} / {photos.length}</span>
             </>
           )}
         </div>

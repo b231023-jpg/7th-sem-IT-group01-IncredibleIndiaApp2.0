@@ -1,3 +1,4 @@
+import ScrollTitle from '../common/ScrollTitle';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -76,7 +77,7 @@ export default function CinematicHero() {
     <section
       id="discover"
       style={{ marginTop: 'calc(var(--navbar-height, 68px) * -1)' }}
-      className="relative flex min-h-[100svh] items-end overflow-hidden bg-navy-950"
+      className="relative flex min-h-[100svh] items-end overflow-hidden bg-charcoal-950"
     >
       <div className="absolute inset-0">
         <img
@@ -112,9 +113,9 @@ export default function CinematicHero() {
           <source src={primarySource} type={primaryType} />
           <source src={fallbackSource} type="video/mp4" />
         </video>
-        <div className="pointer-events-none absolute inset-0 bg-navy-950/15 sm:bg-transparent" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-950/65 via-navy-950/35 to-transparent" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/40 via-transparent to-black/10" />
+        <div className="pointer-events-none absolute inset-0 bg-charcoal-950/15 sm:bg-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-charcoal-950/85 via-charcoal-950/55 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-charcoal-950/25 to-black/10" />
       </div>
 
       <div className="hero-content relative w-full px-4 pb-16 pt-28 sm:px-6 lg:px-[3%]">
@@ -124,10 +125,10 @@ export default function CinematicHero() {
           transition={{ duration: 0.7 }}
           className="max-w-3xl text-white"
         >
-          <h1 className="hero-title whitespace-pre-line font-display text-4xl font-semibold leading-[1.04] sm:text-6xl lg:text-7xl">
+          <ScrollTitle as="h1" className="hero-title whitespace-pre-line font-display text-4xl font-semibold leading-[1.04] sm:text-6xl lg:text-7xl">
             {t('home.heroTitle')}
-          </h1>
-          <p className="hero-subtitle mt-6 max-w-xl text-base leading-relaxed text-porcelain/90 sm:text-lg">
+          </ScrollTitle>
+          <p className="hero-subtitle mt-6 max-w-xl text-base leading-relaxed text-ivory/90 sm:text-lg">
             {t('home.heroSubtitle')}
           </p>
 
@@ -154,7 +155,7 @@ export default function CinematicHero() {
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute bottom-24 left-1/2 hidden -translate-x-1/2 text-porcelain/85 sm:block"
+          className="pointer-events-none absolute bottom-24 left-1/2 hidden -translate-x-1/2 text-ivory/85 sm:block"
           aria-hidden="true"
         >
           <ChevronDown size={22} />
@@ -164,7 +165,7 @@ export default function CinematicHero() {
       <div className="absolute bottom-4 right-4 flex items-end gap-2 sm:bottom-6 sm:right-6 lg:right-8">
         <div className="flex shrink-0 items-center gap-2">
           {mediaFailed ? (
-            <span role="status" className="rounded-full bg-black/35 px-3 py-2 text-[11px] text-porcelain/90 backdrop-blur-sm">
+            <span role="status" className="rounded-full bg-black/35 px-3 py-2 text-[11px] text-ivory/90 backdrop-blur-sm">
               {t('home.videoUnavailable')}
             </span>
           ) : (

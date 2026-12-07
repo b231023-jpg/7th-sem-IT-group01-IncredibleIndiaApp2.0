@@ -1,3 +1,4 @@
+import ScrollTitle from '../../components/common/ScrollTitle';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -185,9 +186,9 @@ export default function CreatePost() {
   if (!token) {
     return (
       <div className="page-shell py-16">
-        <div className="mx-auto max-w-lg rounded-card border border-mist bg-white p-8 text-center dark:border-white/10 dark:bg-white/[0.04]">
-          <h1 className="font-display text-3xl font-semibold">{t('community.create.loginTitle')}</h1>
-          <p className="mt-3 text-sm text-navy-800/70 dark:text-porcelain/80">{t('community.create.loginBody')}</p>
+        <div className="mx-auto max-w-lg rounded-card border border-stone bg-white p-8 text-center dark:border-white/10 dark:bg-white/[0.04]">
+          <ScrollTitle as="h1" className="font-display text-3xl font-semibold">{t('community.create.loginTitle')}</ScrollTitle>
+          <p className="mt-3 text-sm text-charcoal-800/80 dark:text-ivory/80">{t('community.create.loginBody')}</p>
           <Link to="/login" className="btn-primary mt-6">{t('nav.login')}</Link>
         </div>
       </div>
@@ -201,10 +202,10 @@ export default function CreatePost() {
     <div className="page-shell py-6 sm:py-8">
       <header>
         <p className="eyebrow">{t('community.create.eyebrow')}</p>
-        <h1 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+        <ScrollTitle as="h1" className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
           {editId ? t('community.create.editTitle') : t('community.create.title')}
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-navy-800/70 dark:text-porcelain/80">
+        </ScrollTitle>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">
           {t('community.create.subtitle')}
         </p>
       </header>
@@ -221,8 +222,8 @@ export default function CreatePost() {
                 onClick={() => update('type', value)}
                 className={`rounded-control border px-3 py-2 text-sm font-medium ${
                   form.type === value
-                    ? 'border-navy-950 bg-navy-950 text-porcelain dark:border-porcelain dark:bg-porcelain dark:text-navy-950'
-                    : 'border-mist bg-white text-navy-800 dark:border-white/15 dark:bg-white/[0.04] dark:text-porcelain'
+                    ? 'border-charcoal-950 bg-charcoal-950 text-ivory dark:border-ivory dark:bg-white dark:text-charcoal-950'
+                    : 'border-stone bg-white text-charcoal-800 dark:border-white/15 dark:bg-white/[0.04] dark:text-ivory'
                 }`}
               >
                 {t(`community.types.${value}`)}
@@ -256,13 +257,13 @@ export default function CreatePost() {
             className="input mt-2"
             placeholder={t('community.create.titlePlaceholder')}
           />
-          <p className="mt-1 text-end text-xs text-navy-800/70 dark:text-porcelain/80">{form.title.length}/150</p>
+          <p className="mt-1 text-end text-xs text-charcoal-800/80 dark:text-ivory/80">{form.title.length}/150</p>
         </div>
 
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label htmlFor="post-body" className="text-sm font-semibold">{t('community.create.body')}</label>
-            <div className="flex items-center gap-1 rounded-control border border-mist bg-white p-1 dark:border-white/15 dark:bg-white/[0.04]" role="toolbar" aria-label={t('community.create.formatting')}>
+            <div className="flex items-center gap-1 rounded-control border border-stone bg-white p-1 dark:border-white/15 dark:bg-white/[0.04]" role="toolbar" aria-label={t('community.create.formatting')}>
               <button type="button" onClick={() => wrapSelection('**')} className="btn-ghost !min-h-[32px] !px-2" aria-label={t('community.create.bold')}><Bold size={15} aria-hidden="true" /></button>
               <button type="button" onClick={() => wrapSelection('*')} className="btn-ghost !min-h-[32px] !px-2" aria-label={t('community.create.italic')}><Italic size={15} aria-hidden="true" /></button>
               <button type="button" onClick={() => prefixLines('- ')} className="btn-ghost !min-h-[32px] !px-2" aria-label={t('community.create.list')}><List size={15} aria-hidden="true" /></button>
@@ -280,8 +281,8 @@ export default function CreatePost() {
             className="input mt-2 resize-y font-sans"
             placeholder={t('community.create.bodyPlaceholder')}
           />
-          <p className="mt-1 text-end text-xs text-navy-800/70 dark:text-porcelain/80">{form.body.length}/10,000</p>
-          <p className="mt-1 text-xs text-navy-800/70 dark:text-porcelain/80">{t('community.create.formattingHint')}</p>
+          <p className="mt-1 text-end text-xs text-charcoal-800/80 dark:text-ivory/80">{form.body.length}/10,000</p>
+          <p className="mt-1 text-xs text-charcoal-800/80 dark:text-ivory/80">{t('community.create.formattingHint')}</p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -314,7 +315,7 @@ export default function CreatePost() {
                 ))}
               </div>
             ) : (
-              <p className="mt-2 text-xs text-navy-800/70 dark:text-porcelain/80">{t('community.create.noImages')}</p>
+              <p className="mt-2 text-xs text-charcoal-800/80 dark:text-ivory/80">{t('community.create.noImages')}</p>
             )
           ) : (
             <div className="mt-2">
@@ -323,7 +324,7 @@ export default function CreatePost() {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 border-t border-mist pt-5 dark:border-white/10">
+        <div className="flex flex-wrap items-center gap-3 border-t border-stone pt-5 dark:border-white/10">
           <button type="submit" disabled={busy} className="btn-accent">
             <Send size={16} aria-hidden="true" />
             {editId ? t('community.create.saveChanges') : t('community.create.publish')}
@@ -332,7 +333,7 @@ export default function CreatePost() {
             {t('common.cancel')}
           </Link>
           {!editId && (
-            <span className="ms-auto flex items-center gap-2 text-xs text-navy-800/70 dark:text-porcelain/80" aria-live="polite">
+            <span className="ms-auto flex items-center gap-2 text-xs text-charcoal-800/80 dark:text-ivory/80" aria-live="polite">
               {draftState === 'saved' && t('community.create.draftSaved')}
               {draftState === 'restored' && t('community.create.draftRestored')}
               {(form.title || form.body) && (

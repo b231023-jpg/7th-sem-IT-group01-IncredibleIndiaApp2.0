@@ -17,11 +17,11 @@ export default function PackageCard({ pkg }) {
       <Link to={`/packages/${pkg.slug}`} aria-label={pkg.title}>
         <Scene scene={sceneForDestination(firstDestination || {})} image={image} className="h-48 w-full">
           <div className="absolute inset-0 flex items-end justify-between gap-3 p-4">
-            <span className="chip !border-white/30 !bg-navy-950/35 !text-white backdrop-blur-sm">
+            <span className="chip !border-white/30 !bg-charcoal-950/85 !text-white backdrop-blur-sm">
               <CalendarDays size={12} aria-hidden="true" /> {t('packages.days', { count: pkg.durationDays })}
             </span>
             {pkg.sampleData && (
-              <span className="chip !border-brass-300/50 !bg-brass-500/90 !text-navy-950">{t('packages.sample')}</span>
+              <span className="chip !border-gold-300/50 !bg-gold-500/90 !text-charcoal-950">{t('packages.sample')}</span>
             )}
           </div>
         </Scene>
@@ -31,17 +31,17 @@ export default function PackageCard({ pkg }) {
           <h3 className="font-display text-xl font-semibold leading-snug">{pkg.title}</h3>
         </Link>
         {pkg.destinations?.length > 0 && (
-          <p className="mt-2 flex items-center gap-1.5 text-xs text-navy-900/65 dark:text-porcelain/80">
+          <p className="mt-2 flex items-center gap-1.5 text-xs text-charcoal-800/80 dark:text-ivory/80">
             <MapPin size={12} aria-hidden="true" /> {pkg.destinations.map((destination) => destination.name).join(' · ')}
           </p>
         )}
-        <p className="mt-3 line-clamp-2 text-sm leading-6 text-navy-900/65 dark:text-porcelain/80">{pkg.description}</p>
-        <div className="mt-4 flex items-end justify-between gap-3 border-t border-mist pt-4 dark:border-white/10">
+        <p className="mt-3 line-clamp-2 text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">{pkg.description}</p>
+        <div className="mt-4 flex items-end justify-between gap-3 border-t border-stone pt-4 dark:border-white/10">
           <div>
             <p className="font-display text-xl font-semibold">{formatINR(pkg.priceINR)}</p>
-            <p className="text-[11px] text-navy-900/65 dark:text-porcelain/80">{t('packages.perPerson')}</p>
+            <p className="text-[11px] text-charcoal-800/80 dark:text-ivory/80">{t('packages.perPerson')}</p>
           </div>
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-brass-700 dark:text-brass-300">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-charcoal-700 dark:text-gold-300">
             <Users size={12} aria-hidden="true" /> {t('packages.viewDetails')}
           </span>
         </div>

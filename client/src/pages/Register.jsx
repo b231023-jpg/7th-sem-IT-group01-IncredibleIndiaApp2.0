@@ -1,3 +1,4 @@
+import ScrollTitle from '../components/common/ScrollTitle';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -39,8 +40,8 @@ export default function Register() {
   return (
     <div>
       <p className="eyebrow">{t('auth.registerEyebrow')}</p>
-      <h1 className="mt-2 font-display text-3xl font-semibold">{t('auth.register')}</h1>
-      <p className="mt-2 text-sm leading-6 text-navy-800/70 dark:text-porcelain/80">{t('auth.registerSubtitle')}</p>
+      <ScrollTitle as="h1" className="mt-2 font-display text-3xl font-semibold">{t('auth.register')}</ScrollTitle>
+      <p className="mt-2 text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">{t('auth.registerSubtitle')}</p>
 
       <form onSubmit={handleSubmit} className="mt-7 space-y-5">
         <div>
@@ -56,7 +57,7 @@ export default function Register() {
             <label htmlFor="password" className="mb-1.5 block text-sm font-medium">{t('auth.password')}</label>
             <div className="relative">
               <input id="password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" required minLength={6} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="input !pe-10" />
-              <button type="button" onClick={() => setShowPassword((s) => !s)} className="absolute end-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-navy-800/70 hover:bg-navy-950/5 dark:text-porcelain/80 dark:hover:bg-white/5" aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}>
+              <button type="button" onClick={() => setShowPassword((s) => !s)} className="absolute end-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-charcoal-800/80 hover:bg-charcoal-950/5 dark:text-ivory/80 dark:hover:bg-white/5" aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}>
                 {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
               </button>
             </div>
@@ -80,7 +81,7 @@ export default function Register() {
             {INTERESTS.map((interest) => {
               const active = form.interests.includes(interest);
               return (
-                <button key={interest} type="button" onClick={() => toggleInterest(interest)} aria-pressed={active} className={`rounded-control border px-3 py-2 text-xs font-medium transition-colors ${active ? 'border-brass-500 bg-brass-500 text-navy-950' : 'border-mist hover:border-brass-400 dark:border-white/15'}`}>
+                <button key={interest} type="button" onClick={() => toggleInterest(interest)} aria-pressed={active} className={`rounded-control border px-3 py-2 text-xs font-medium transition-colors ${active ? 'border-gold-500 bg-gold-500 text-charcoal-950' : 'border-stone hover:border-gold-400 dark:border-white/15'}`}>
                   {t(`interests.${interest}`)}
                 </button>
               );
@@ -91,9 +92,9 @@ export default function Register() {
         <button type="submit" disabled={loading} className="btn-primary w-full"><UserPlus size={16} /> {loading ? t('common.loading') : t('auth.register')}</button>
       </form>
 
-      <p className="mt-7 border-t border-mist pt-6 text-center text-sm text-navy-800/70 dark:border-white/10 dark:text-porcelain/80">
+      <p className="mt-7 border-t border-stone pt-6 text-center text-sm text-charcoal-800/80 dark:border-white/10 dark:text-ivory/80">
         {t('auth.hasAccount')}{' '}
-        <Link to="/login" className="font-semibold text-sage-700 hover:underline dark:text-sage-200">{t('auth.login')}</Link>
+        <Link to="/login" className="font-semibold text-charcoal-700 hover:underline dark:text-sage-200">{t('auth.login')}</Link>
       </p>
     </div>
   );

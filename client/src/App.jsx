@@ -70,7 +70,7 @@ const AdminCommunity = lazy(() => import('./pages/admin/AdminCommunity'));
 function RouteFallback() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center">
-      <Spinner size={28} className="text-brass-700 dark:text-brass-300" />
+      <Spinner size={28} className="text-charcoal-700 dark:text-gold-300" />
     </div>
   );
 }

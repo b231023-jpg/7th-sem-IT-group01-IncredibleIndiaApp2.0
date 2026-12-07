@@ -6,23 +6,27 @@
  * Tailwind token classes. Keep the values identical to the CSS variables.
  */
 export const PALETTE = {
-  navy: {
-    950: '#111c2e',
-    900: '#152239',
-    800: '#1a2a40',
+  charcoal: {
+    950: '#29362f',
+    900: '#2b3730',
+    800: '#2f3c34',
+    700: '#3c4c41',
+    500: '#627468',
   },
-  porcelain: '#f5f4ef',
-  mist: '#dce5e8',
-  brass: {
-    300: '#cfb995',
+  ivory: '#f5f2ea',
+  stone: '#e8e4da',
+  gold: {
+    300: '#d8c4a1',
     500: '#b49a70',
-    700: '#786749',
+    700: '#7b6547',
   },
   sage: {
-    500: '#526d66',
+    500: '#849184',
+    700: '#58645a',
   },
-  slate: {
-    500: '#758397',
+  success: {
+    600: '#16a34a',
+    700: '#15803d',
   },
 };
 

@@ -14,7 +14,7 @@ function getInitialTheme() {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored === 'light' || stored === 'dark') return stored;
   } catch {
-    // Storage can be disabled; porcelain remains the first-visit default.
+    // Storage can be disabled; white remains the first-visit default.
   }
   return 'light';
 }

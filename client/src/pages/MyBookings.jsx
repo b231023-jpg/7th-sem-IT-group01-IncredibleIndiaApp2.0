@@ -1,3 +1,4 @@
+import ScrollTitle from '../components/common/ScrollTitle';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -11,11 +12,11 @@ import ErrorState from '../components/common/ErrorState';
 import BookingPaymentButton from '../components/booking/BookingPaymentButton';
 
 const STATUS_STYLES = {
-  pending: 'bg-brass-100 text-navy-950 dark:bg-brass-500/20 dark:text-brass-100',
-  requested: 'bg-brass-100 text-navy-950 dark:bg-brass-500/20 dark:text-brass-100',
-  confirmed: 'bg-sage-100 text-sage-800 dark:bg-sage-500/20 dark:text-sage-100',
-  accepted: 'bg-sage-100 text-sage-800 dark:bg-sage-500/20 dark:text-sage-100',
-  completed: 'bg-mist text-navy-950 dark:bg-white/10 dark:text-porcelain',
+  pending: 'bg-gold-100 text-charcoal-950 dark:bg-gold-500/20 dark:text-gold-100',
+  requested: 'bg-gold-100 text-charcoal-950 dark:bg-gold-500/20 dark:text-gold-100',
+  confirmed: 'bg-success-100 text-success-800 dark:bg-success-500/20 dark:text-success-200',
+  accepted: 'bg-success-100 text-success-800 dark:bg-success-500/20 dark:text-success-200',
+  completed: 'bg-ivory text-charcoal-950 dark:bg-white/10 dark:text-ivory',
   cancelled: 'bg-danger-100 text-danger-800 dark:bg-danger-500/15 dark:text-danger-200',
   declined: 'bg-danger-100 text-danger-800 dark:bg-danger-500/15 dark:text-danger-200',
 };
@@ -62,8 +63,8 @@ export default function MyBookings() {
     <div>
       <div className="mb-6">
         <p className="eyebrow">{t('bookings.eyebrow')}</p>
-        <h1 className="mt-2 font-display text-3xl font-semibold">{t('bookings.myTitle')}</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-navy-900/65 dark:text-porcelain/80">{t('bookings.mySubtitle')}</p>
+        <ScrollTitle as="h1" className="mt-2 font-display text-3xl font-semibold">{t('bookings.myTitle')}</ScrollTitle>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">{t('bookings.mySubtitle')}</p>
       </div>
 
       {error && <ErrorState message={t('bookings.loadError')} onRetry={load} />}
@@ -82,13 +83,13 @@ export default function MyBookings() {
             <article key={booking._id} className="card p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-brass-700 dark:text-brass-300">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-charcoal-700 dark:text-gold-300">
                     {booking.type === 'package' ? t('bookings.packageType') : t('bookings.guideType')}
                   </p>
                   <h2 className="mt-1 font-display text-xl font-semibold">
                     {booking.package?.slug ? <Link to={`/packages/${booking.package.slug}`} className="hover:underline">{booking.itemName}</Link> : booking.itemName}
                   </h2>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-navy-900/65 dark:text-porcelain/80">
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-charcoal-800/80 dark:text-ivory/80">
                     <span className="flex items-center gap-1"><CalendarDays size={12} aria-hidden="true" /> {String(booking.travelDate).slice(0, 10)}</span>
                     <span className="flex items-center gap-1"><Users size={12} aria-hidden="true" /> {t('bookings.travelersCount', { count: booking.travelers })}</span>
                     {booking.business?.destinationName && <span className="flex items-center gap-1"><MapPin size={12} aria-hidden="true" /> {booking.business.destinationName}</span>}
@@ -99,10 +100,10 @@ export default function MyBookings() {
                 </span>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-mist pt-4 dark:border-white/10">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-stone pt-4 dark:border-white/10">
                 <div>
                   <p className="font-display text-xl font-semibold">{booking.type === 'guide' && booking.amountINR === 0 ? t('guideBooking.feeOnRequest') : formatINR(booking.amountINR)}</p>
-                  <p className="text-[11px] text-navy-900/65 dark:text-porcelain/80">
+                  <p className="text-[11px] text-charcoal-800/80 dark:text-ivory/80">
                     {booking.type === 'guide' ? t('bookings.guidePaymentNote') : t('bookings.serverPriceNote')}
                   </p>
                 </div>
@@ -125,10 +126,10 @@ export default function MyBookings() {
                     </button>
                   )}
                   {booking.status === 'completed' && (
-                    <span className="flex items-center gap-1 text-xs text-sage-700 dark:text-sage-300"><CheckCircle2 size={14} aria-hidden="true" /> {t('bookings.completedNote')}</span>
+                    <span className="flex items-center gap-1 text-xs text-charcoal-700 dark:text-sage-300"><CheckCircle2 size={14} aria-hidden="true" /> {t('bookings.completedNote')}</span>
                   )}
                   {booking.status === 'pending' && booking.type === 'package' && (
-                    <span className="flex items-center gap-1 text-xs text-navy-900/65 dark:text-porcelain/80"><Clock size={14} aria-hidden="true" /> {t('bookings.awaitingPayment')}</span>
+                    <span className="flex items-center gap-1 text-xs text-charcoal-800/80 dark:text-ivory/80"><Clock size={14} aria-hidden="true" /> {t('bookings.awaitingPayment')}</span>
                   )}
                 </div>
               </div>

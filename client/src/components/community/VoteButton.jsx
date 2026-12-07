@@ -18,18 +18,18 @@ export default function VoteButton({ score = 0, voted = false, onVote, disabled 
         aria-pressed={voted}
         aria-label={label}
         title={label}
-        className={`flex items-center justify-center rounded-control border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass-500 focus-visible:ring-offset-2 disabled:opacity-50 ${
+        className={`flex items-center justify-center rounded-control border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 disabled:opacity-50 ${
           compact ? 'h-8 w-8' : 'h-10 w-10'
         } ${
           voted
-            ? 'border-brass-500 bg-brass-500 text-navy-950'
-            : 'border-mist bg-white text-navy-800 hover:border-brass-400 hover:text-brass-700 dark:border-white/15 dark:bg-white/[0.04] dark:text-porcelain dark:hover:text-brass-300'
+            ? 'border-gold-500 bg-gold-500 text-charcoal-950'
+            : 'border-stone bg-white text-charcoal-800 hover:border-gold-400 hover:text-charcoal-700 dark:border-white/15 dark:bg-white/[0.04] dark:text-ivory dark:hover:text-gold-300'
         }`}
       >
         <ArrowBigUp size={compact ? 17 : 20} aria-hidden="true" fill={voted ? 'currentColor' : 'none'} />
       </button>
       <span
-        className="text-xs font-semibold tabular-nums text-navy-800 dark:text-porcelain"
+        className="text-xs font-semibold tabular-nums text-charcoal-800 dark:text-ivory"
         aria-live="polite"
         aria-atomic="true"
       >

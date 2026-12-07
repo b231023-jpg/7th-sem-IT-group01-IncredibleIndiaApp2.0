@@ -179,15 +179,15 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
         if (event.target === dialogRef.current) closeDialog();
       }}
       aria-labelledby="share-trip-title"
-      className="m-auto w-[min(94vw,34rem)] max-h-[90vh] overflow-y-auto rounded-card border border-mist bg-porcelain p-0 text-navy-950 shadow-glass backdrop:bg-navy-950/60 dark:border-white/10 dark:bg-navy-900 dark:text-porcelain"
+      className="m-auto w-[min(94vw,34rem)] max-h-[90vh] overflow-y-auto rounded-card border border-stone bg-white p-0 text-charcoal-950 shadow-glass backdrop:bg-charcoal-950/60 dark:border-white/10 dark:bg-charcoal-900 dark:text-ivory"
     >
-      <div className="flex items-start justify-between gap-4 border-b border-mist p-5 sm:p-6 dark:border-white/10">
+      <div className="flex items-start justify-between gap-4 border-b border-stone p-5 sm:p-6 dark:border-white/10">
         <div>
           <p className="eyebrow">{t('share.eyebrow', { defaultValue: t('common.share') })}</p>
           <h2 id="share-trip-title" className="mt-1 font-display text-2xl font-semibold">
             {t('share.title')}
           </h2>
-          <p className="mt-1 text-sm text-navy-800/65 dark:text-porcelain/80">
+          <p className="mt-1 text-sm text-charcoal-800/80 dark:text-ivory/80">
             {t('share.subtitle', { title: trip?.title || '' })}
           </p>
         </div>
@@ -203,7 +203,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
 
       <div className="space-y-5 p-5 sm:p-6">
         {loading && (
-          <p role="status" className="flex items-center gap-2 text-sm text-navy-800/65 dark:text-porcelain/80">
+          <p role="status" className="flex items-center gap-2 text-sm text-charcoal-800/80 dark:text-ivory/80">
             <Loader2 size={16} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
             {t('share.loading')}
           </p>
@@ -234,8 +234,8 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-control bg-white p-4 dark:bg-white/[0.05]">
               <p className="flex items-center gap-2 text-sm font-semibold">
                 {share.enabled
-                  ? <Check size={16} className="text-sage-600 dark:text-sage-300" aria-hidden="true" />
-                  : <Lock size={16} className="text-navy-800/70 dark:text-porcelain/80" aria-hidden="true" />}
+                  ? <Check size={16} className="text-success-700 dark:text-success-300" aria-hidden="true" />
+                  : <Lock size={16} className="text-charcoal-800/80 dark:text-ivory/80" aria-hidden="true" />}
                 {share.enabled ? t('share.enabled') : t('share.disabled')}
               </p>
               {share.enabled ? (
@@ -262,7 +262,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
 
             {share.enabled && (
               <>
-                <fieldset className="rounded-control border border-mist p-4 dark:border-white/10">
+                <fieldset className="rounded-control border border-stone p-4 dark:border-white/10">
                   <legend className="px-1 text-sm font-semibold">{t('share.visibility')}</legend>
                   <div className="mt-2 space-y-3">
                     <label className="flex cursor-pointer items-start gap-3 text-sm">
@@ -273,11 +273,11 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                         checked={share.visibility === 'link'}
                         disabled={pending}
                         onChange={() => saveShare({ visibility: 'link' })}
-                        className="mt-1 h-4 w-4 accent-brass-600"
+                        className="mt-1 h-4 w-4 accent-gold-600"
                       />
                       <span>
                         <span className="font-medium">{t('share.linkOption')}</span>
-                        <span className="mt-0.5 block text-xs leading-5 text-navy-800/70 dark:text-porcelain/80">
+                        <span className="mt-0.5 block text-xs leading-5 text-charcoal-800/80 dark:text-ivory/80">
                           {t('share.linkOptionHint')}
                         </span>
                       </span>
@@ -290,11 +290,11 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                         checked={share.visibility === 'private'}
                         disabled={pending}
                         onChange={() => saveShare({ visibility: 'private' })}
-                        className="mt-1 h-4 w-4 accent-brass-600"
+                        className="mt-1 h-4 w-4 accent-gold-600"
                       />
                       <span>
                         <span className="font-medium">{t('share.privateOption')}</span>
-                        <span className="mt-0.5 block text-xs leading-5 text-navy-800/70 dark:text-porcelain/80">
+                        <span className="mt-0.5 block text-xs leading-5 text-charcoal-800/80 dark:text-ivory/80">
                           {t('share.privateOptionHint')}
                         </span>
                       </span>
@@ -307,7 +307,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                   className={`rounded-control p-3 text-xs leading-5 ${
                     privateShare
                       ? 'bg-warning-50 text-warning-900 dark:bg-warning-500/10 dark:text-warning-200'
-                      : 'bg-sage-50 text-sage-800 dark:bg-sage-500/10 dark:text-sage-200'
+                      : 'bg-sage-50 text-charcoal-800 dark:bg-sage-500/10 dark:text-sage-200'
                   }`}
                 >
                   {privateShare ? t('share.privateNotice') : t('share.publicNotice')}
@@ -330,12 +330,12 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                   </div>
                 </div>
 
-                <div className="rounded-control border border-mist p-4 dark:border-white/10">
+                <div className="rounded-control border border-stone p-4 dark:border-white/10">
                   <div className="flex items-center gap-2">
-                    <QrCode size={17} className="text-brass-700 dark:text-brass-300" aria-hidden="true" />
+                    <QrCode size={17} className="text-charcoal-700 dark:text-gold-300" aria-hidden="true" />
                     <h3 className="font-display text-lg font-semibold">{t('share.qrTitle')}</h3>
                   </div>
-                  <p className="mt-1 text-xs text-navy-800/70 dark:text-porcelain/80">{t('share.qrHint')}</p>
+                  <p className="mt-1 text-xs text-charcoal-800/80 dark:text-ivory/80">{t('share.qrHint')}</p>
 
                   <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
                     <div className="flex h-44 w-44 shrink-0 items-center justify-center rounded-control bg-white p-2">
@@ -344,7 +344,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                       ) : qrUrl ? (
                         <img src={qrUrl} alt={t('share.qrTitle')} width={160} height={160} className="h-40 w-40" />
                       ) : (
-                        <span className="flex items-center gap-2 px-3 text-center text-xs text-navy-800/70">
+                        <span className="flex items-center gap-2 px-3 text-center text-xs text-charcoal-800/80">
                           <Loader2 size={14} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
                           {t('share.qrGenerating')}
                         </span>
@@ -367,7 +367,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                       >
                         <RefreshCw size={14} aria-hidden="true" /> {t('share.regenerate')}
                       </button>
-                      <p className="flex items-start gap-1.5 text-[11px] leading-4 text-navy-800/70 dark:text-porcelain/80">
+                      <p className="flex items-start gap-1.5 text-[11px] leading-4 text-charcoal-800/80 dark:text-ivory/80">
                         <Link2 size={12} className="mt-0.5 shrink-0" aria-hidden="true" />
                         {t('share.privacyNote')}
                       </p>

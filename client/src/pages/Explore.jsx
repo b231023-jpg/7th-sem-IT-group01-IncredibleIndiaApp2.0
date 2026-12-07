@@ -1,3 +1,4 @@
+import ScrollTitle from '../components/common/ScrollTitle';
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Compass, Search, SlidersHorizontal, X } from 'lucide-react';
@@ -124,11 +125,11 @@ export default function Explore() {
 
   return (
     <div className="min-h-[70vh]">
-      <section className="border-b border-mist bg-porcelain py-12 dark:border-white/10 dark:bg-navy-950 sm:py-16">
+      <section className="border-b border-stone bg-white py-12 dark:border-white/10 dark:bg-charcoal-950 sm:py-16">
         <div className="page-shell">
-          <span className="block h-px w-14 bg-brass-600 dark:bg-brass-400" aria-hidden="true" />
+          <span className="block h-px w-14 bg-gold-600 dark:bg-gold-400" aria-hidden="true" />
           <p className="eyebrow mt-5">{t('catalogue.eyebrow')}</p>
-          <h1 className="display-title mt-3 max-w-3xl">{t('catalogue.exploreTitle')}</h1>
+          <ScrollTitle as="h1" className="display-title mt-3 max-w-3xl">{t('catalogue.exploreTitle')}</ScrollTitle>
           <p className="editorial-copy mt-5">{t('catalogue.exploreSubtitle')}</p>
         </div>
       </section>
@@ -145,7 +146,7 @@ export default function Explore() {
         <section className="card relative z-10 p-4 sm:p-6" aria-label={t('catalogue.filters')}>
           <form role="search" className="flex flex-col gap-3 sm:flex-row" onSubmit={(event) => event.preventDefault()}>
             <div className="relative flex-1">
-              <Search size={17} className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-navy-950/65 dark:text-porcelain/80" aria-hidden="true" />
+              <Search size={17} className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-charcoal-800/80 dark:text-ivory/80" aria-hidden="true" />
               <input
                 type="search"
                 value={searchInput}
@@ -157,18 +158,18 @@ export default function Explore() {
             </div>
             <button type="button" onClick={() => setFiltersOpen((open) => !open)} aria-expanded={filtersOpen} aria-controls="destination-filters" className="btn-secondary shrink-0">
               <SlidersHorizontal size={16} aria-hidden="true" /> {t('catalogue.filters')}
-              {activeFilters.length > 0 && <span className="rounded-full bg-brass-500 px-2 py-0.5 text-xs text-navy-950">{activeFilters.length}</span>}
+              {activeFilters.length > 0 && <span className="rounded-full bg-gold-500 px-2 py-0.5 text-xs text-charcoal-950">{activeFilters.length}</span>}
             </button>
           </form>
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {[{ value: '', label: t('catalogue.all') }, { value: 'trending', label: t('catalogue.trending') }, { value: 'hidden-gems', label: t('catalogue.hiddenGems') }].map((option) => (
-              <button key={option.value || 'all'} type="button" onClick={() => updateParam('filter', option.value)} aria-pressed={filter === option.value} className={`chip ${filter === option.value ? '!border-brass-500 !bg-brass-500 !text-navy-950' : ''}`}>
+              <button key={option.value || 'all'} type="button" onClick={() => updateParam('filter', option.value)} aria-pressed={filter === option.value} className={`chip ${filter === option.value ? '!border-gold-500 !bg-gold-500 !text-charcoal-950' : ''}`}>
                 {option.label}
               </button>
             ))}
             {tag && (
-              <span className="chip !border-brass-400 !bg-brass-100 !text-navy-950">
+              <span className="chip !border-gold-400 !bg-gold-100 !text-charcoal-950">
                 {tag}
                 <button type="button" onClick={() => updateParam('tag', '')} aria-label={`${t('common.close')} ${tag}`}><X size={13} aria-hidden="true" /></button>
               </span>
@@ -176,7 +177,7 @@ export default function Explore() {
           </div>
 
           {filtersOpen && (
-            <div id="destination-filters" className="mt-6 grid grid-cols-1 gap-4 border-t border-mist pt-6 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            <div id="destination-filters" className="mt-6 grid grid-cols-1 gap-4 border-t border-stone pt-6 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <label htmlFor="filter-state" className="mb-1.5 block text-xs font-semibold">{t('catalogue.state')}</label>
                 <select id="filter-state" value={state} onChange={(event) => updateParam('state', event.target.value)} className="input">
@@ -211,8 +212,8 @@ export default function Explore() {
                   {SORTS.map((option) => <option key={option} value={option}>{t(`catalogue.sort${option.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join('')}`)}</option>)}
                 </select>
               </div>
-              <label className="flex cursor-pointer items-center gap-3 self-end rounded-control border border-mist p-3 text-sm dark:border-white/15 sm:col-span-2">
-                <input type="checkbox" checked={wheelchairFriendly} onChange={(event) => updateParam('wheelchairFriendly', event.target.checked ? 'true' : '')} className="h-4 w-4 accent-brass-500" />
+              <label className="flex cursor-pointer items-center gap-3 self-end rounded-control border border-stone p-3 text-sm dark:border-white/15 sm:col-span-2">
+                <input type="checkbox" checked={wheelchairFriendly} onChange={(event) => updateParam('wheelchairFriendly', event.target.checked ? 'true' : '')} className="h-4 w-4 accent-gold-500" />
                 {t('catalogue.wheelchairFriendly')}
               </label>
             </div>
@@ -220,10 +221,10 @@ export default function Explore() {
           {metaError && <p className="mt-3 text-xs text-danger-700 dark:text-danger-300">{t('catalogue.filterLoadError')}</p>}
 
           {activeFilters.length > 0 && (
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-mist pt-4 dark:border-white/10">
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-stone pt-4 dark:border-white/10">
               <span className="text-xs font-semibold uppercase tracking-wider opacity-55">{t('catalogue.activeFilters')}</span>
               {activeFilters.map((item) => (
-                <button key={item.key} type="button" onClick={() => updateParam(item.key, '')} className="chip !bg-navy-950 !text-white dark:!bg-porcelain dark:!text-navy-950">
+                <button key={item.key} type="button" onClick={() => updateParam(item.key, '')} className="chip !bg-charcoal-950 !text-white dark:!bg-white dark:!text-charcoal-950">
                   {item.label}<X size={12} aria-hidden="true" />
                 </button>
               ))}
@@ -235,7 +236,7 @@ export default function Explore() {
         <section className="mt-9" aria-live="polite">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 className="font-display text-2xl font-semibold">{t('nav.explore')}</h2>
-            {!error && destinations && <p className="text-sm text-navy-800/70 dark:text-porcelain/80">{t('catalogue.resultsCount', { count: destinations.length })}</p>}
+            {!error && destinations && <p className="text-sm text-charcoal-800/80 dark:text-ivory/80">{t('catalogue.resultsCount', { count: destinations.length })}</p>}
           </div>
           <div className="mt-5">
             {error && <ErrorState message={t('catalogue.loadError')} onRetry={load} />}

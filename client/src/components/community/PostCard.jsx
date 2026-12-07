@@ -65,7 +65,7 @@ export default function PostCard({ post, compact = false, onVote, onSave, canInt
   }
 
   return (
-    <article className="rounded-card border border-mist bg-white p-4 shadow-sm transition-colors hover:border-brass-400/60 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-brass-300/40 sm:p-5">
+    <article className="rounded-card border border-stone bg-white p-4 shadow-sm transition-colors hover:border-gold-400/60 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-gold-300/40 sm:p-5">
       <div className="flex gap-3 sm:gap-4">
         <VoteButton
           score={score}
@@ -77,27 +77,27 @@ export default function PostCard({ post, compact = false, onVote, onSave, canInt
         />
 
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-navy-800/70 dark:text-porcelain/80">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-charcoal-800/80 dark:text-ivory/80">
             {post.board && (
               <Link
                 to={`/community?board=${post.board.slug}`}
-                className="rounded-full bg-sage-100 px-2.5 py-1 font-semibold text-sage-800 hover:bg-sage-200 dark:bg-sage-500/15 dark:text-sage-200"
+                className="rounded-full bg-sage-100 px-2.5 py-1 font-semibold text-charcoal-800 hover:bg-sage-200 dark:bg-sage-500/15 dark:text-sage-200"
               >
                 c/{post.board.slug}
               </Link>
             )}
             <span className="inline-flex items-center gap-1.5">
-              <Link to={`/community/u/${post.author.username || post.author.id}`} className="font-medium text-navy-900 hover:underline dark:text-porcelain">
+              <Link to={`/community/u/${post.author.username || post.author.id}`} className="font-medium text-charcoal-900 hover:underline dark:text-ivory">
                 {post.author.username ? `u/${post.author.username}` : post.author.name}
               </Link>
               {post.official && (
-                <span className="inline-flex items-center gap-1 rounded-control bg-brass-100 px-1.5 py-0.5 text-[10px] font-semibold text-brass-800 dark:bg-brass-500/15 dark:text-brass-200">
+                <span className="inline-flex items-center gap-1 rounded-control bg-gold-100 px-1.5 py-0.5 text-[10px] font-semibold text-charcoal-800 dark:bg-gold-500/15 dark:text-gold-200">
                   <ShieldCheck size={11} aria-hidden="true" />
                   {t('community.post.official')}
                 </span>
               )}
               {post.isDemo && (
-                <span className="rounded-control border border-sage-400/40 px-1.5 py-0.5 text-[10px] font-semibold text-sage-700 dark:text-sage-200">
+                <span className="rounded-control border border-sage-400/40 px-1.5 py-0.5 text-[10px] font-semibold text-charcoal-700 dark:text-sage-200">
                   {t('community.post.demo')}
                 </span>
               )}
@@ -105,30 +105,30 @@ export default function PostCard({ post, compact = false, onVote, onSave, canInt
             <span aria-hidden="true">·</span>
             <time dateTime={post.createdAt}>{relativeTime(post.createdAt, i18n.language)}</time>
             {post.editedAt && <span className="italic">{t('community.post.edited')}</span>}
-            <span className="rounded-control border border-mist px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider dark:border-white/15">
+            <span className="rounded-control border border-stone px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider dark:border-white/15">
               {post.language}
             </span>
             {post.destinationName && (
-              <span className="inline-flex items-center gap-1 rounded-control bg-mist px-1.5 py-0.5 text-[10px] font-medium text-navy-800 dark:bg-white/10 dark:text-porcelain">
+              <span className="inline-flex items-center gap-1 rounded-control bg-ivory px-1.5 py-0.5 text-[10px] font-medium text-charcoal-800 dark:bg-white/10 dark:text-ivory">
                 <MapPin size={10} aria-hidden="true" />
                 {post.destinationName}
               </span>
             )}
             {post.type === 'question' && (
-              <span className="rounded-control bg-navy-950 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-porcelain dark:bg-porcelain dark:text-navy-950">
+              <span className="rounded-control bg-charcoal-950 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ivory dark:bg-white dark:text-charcoal-950">
                 {t('community.types.question')}
               </span>
             )}
           </div>
 
           <Link to={`/community/post/${post.id}`} className="mt-2 block">
-            <h2 className={`font-display font-semibold leading-snug text-navy-950 hover:text-brass-700 dark:text-porcelain dark:hover:text-brass-300 ${compact ? 'text-lg' : 'text-xl sm:text-2xl'}`}>
+            <h2 className={`font-display font-semibold leading-snug text-charcoal-950 hover:text-charcoal-700 dark:text-ivory dark:hover:text-gold-300 ${compact ? 'text-lg' : 'text-xl sm:text-2xl'}`}>
               {post.title}
             </h2>
           </Link>
 
           {!compact && post.excerpt && (
-            <p className="mt-1.5 line-clamp-3 text-sm leading-6 text-navy-800/70 dark:text-porcelain/80">
+            <p className="mt-1.5 line-clamp-3 text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">
               {post.excerpt}
             </p>
           )}
@@ -147,13 +147,13 @@ export default function PostCard({ post, compact = false, onVote, onSave, canInt
             </Link>
           )}
 
-          <div className="mt-3 flex flex-wrap items-center gap-1 text-xs font-medium text-navy-800/70 dark:text-porcelain/80">
+          <div className="mt-3 flex flex-wrap items-center gap-1 text-xs font-medium text-charcoal-800/80 dark:text-ivory/80">
             <Link to={`/community/post/${post.id}#comments`} className="inline-flex min-h-[36px] items-center gap-1.5 rounded-control px-2 hover:bg-black/5 dark:hover:bg-white/5">
               <MessageSquare size={15} aria-hidden="true" />
               {t('community.post.comments', { count: post.commentsCount })}
               <span className="sr-only">({formatCount(post.commentsCount)})</span>
             </Link>
-            <button type="button" onClick={handleSave} aria-pressed={saved} className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-control px-2 hover:bg-black/5 dark:hover:bg-white/5 ${saved ? 'text-brass-700 dark:text-brass-300' : ''}`}>
+            <button type="button" onClick={handleSave} aria-pressed={saved} className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-control px-2 hover:bg-black/5 dark:hover:bg-white/5 ${saved ? 'text-charcoal-700 dark:text-gold-300' : ''}`}>
               <Bookmark size={15} aria-hidden="true" fill={saved ? 'currentColor' : 'none'} />
               {saved ? t('community.post.saved') : t('community.post.save')}
             </button>
@@ -165,7 +165,7 @@ export default function PostCard({ post, compact = false, onVote, onSave, canInt
               <Flag size={15} aria-hidden="true" />
               {t('community.post.report')}
             </button>
-            {post.official && <Sparkles size={13} className="ms-auto text-brass-700 dark:text-brass-300" aria-hidden="true" />}
+            {post.official && <Sparkles size={13} className="ms-auto text-charcoal-700 dark:text-gold-300" aria-hidden="true" />}
           </div>
         </div>
       </div>

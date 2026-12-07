@@ -70,20 +70,20 @@ function CommentItem({ comment, onVote, onReply, onEdit, onDelete, onRequireAuth
   }
 
   return (
-    <article id={`comment-${comment.id}`} className="scroll-mt-28 rounded-card border border-mist bg-white p-4 target:ring-2 target:ring-brass-500 dark:border-white/10 dark:bg-white/[0.04]">
+    <article id={`comment-${comment.id}`} className="scroll-mt-28 rounded-card border border-stone bg-white p-4 target:ring-2 target:ring-gold-500 dark:border-white/10 dark:bg-white/[0.04]">
       <div className="flex gap-3">
         <VoteButton score={score} voted={voted} onVote={vote} compact className="shrink-0" />
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-navy-800/70 dark:text-porcelain/80">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-charcoal-800/80 dark:text-ivory/80">
             {comment.author?.username ? (
-              <Link to={`/community/u/${comment.author.username}`} className="font-semibold text-navy-900 hover:underline dark:text-porcelain">
+              <Link to={`/community/u/${comment.author.username}`} className="font-semibold text-charcoal-900 hover:underline dark:text-ivory">
                 u/{comment.author.username}
               </Link>
             ) : (
               <span className="font-semibold italic">{t('community.comments.deletedAuthor')}</span>
             )}
             {comment.isDemo && (
-              <span className="rounded-control border border-sage-400/40 px-1.5 py-0.5 text-[10px] font-semibold text-sage-700 dark:text-sage-200">
+              <span className="rounded-control border border-sage-400/40 px-1.5 py-0.5 text-[10px] font-semibold text-charcoal-700 dark:text-sage-200">
                 {t('community.post.demo')}
               </span>
             )}
@@ -103,7 +103,7 @@ function CommentItem({ comment, onVote, onReply, onEdit, onDelete, onRequireAuth
           {!collapsed && (
             <>
               {comment.deleted ? (
-                <p className="mt-2 text-sm italic text-navy-800/60 dark:text-porcelain/70">{t('community.comments.deleted')}</p>
+                <p className="mt-2 text-sm italic text-charcoal-800/80 dark:text-ivory/70">{t('community.comments.deleted')}</p>
               ) : editing ? (
                 <CommentForm
                   initial={comment.body}
@@ -119,13 +119,13 @@ function CommentItem({ comment, onVote, onReply, onEdit, onDelete, onRequireAuth
                 />
               ) : (
                 <div
-                  className="mt-2 break-words text-sm leading-6 text-navy-900 dark:text-porcelain/90 [&_a]:font-medium [&_a]:text-brass-700 [&_a]:underline dark:[&_a]:text-brass-300 [&_li]:ms-5 [&_ol]:my-2 [&_ol]:list-decimal [&_p]:my-2 [&_ul]:my-2 [&_ul]:list-disc"
+                  className="mt-2 break-words text-sm leading-6 text-charcoal-900 dark:text-ivory/90 [&_a]:font-medium [&_a]:text-charcoal-700 [&_a]:underline dark:[&_a]:text-gold-300 [&_li]:ms-5 [&_ol]:my-2 [&_ol]:list-decimal [&_p]:my-2 [&_ul]:my-2 [&_ul]:list-disc"
                   dangerouslySetInnerHTML={{ __html: comment.bodyHtml }}
                 />
               )}
 
               {!comment.deleted && (
-                <div className="mt-1 flex flex-wrap items-center gap-1 text-xs font-medium text-navy-800/70 dark:text-porcelain/80">
+                <div className="mt-1 flex flex-wrap items-center gap-1 text-xs font-medium text-charcoal-800/80 dark:text-ivory/80">
                   <button type="button" onClick={() => (canInteract ? setReplying((value) => !value) : onRequireAuth?.())} className="inline-flex min-h-[34px] items-center gap-1.5 rounded-control px-2 hover:bg-black/5 dark:hover:bg-white/5">
                     <Reply size={13} aria-hidden="true" />
                     {t('community.comments.reply')}
@@ -168,7 +168,7 @@ function CommentItem({ comment, onVote, onReply, onEdit, onDelete, onRequireAuth
               )}
 
               {replies.length > 0 && (
-                <div className="mt-3 space-y-3 border-s border-mist ps-3 dark:border-white/10 sm:ps-4">
+                <div className="mt-3 space-y-3 border-s border-stone ps-3 dark:border-white/10 sm:ps-4">
                   {visibleReplies.map((reply) => (
                     <CommentItem
                       key={reply.id}
@@ -201,7 +201,7 @@ export default function CommentTree({ comments = [], ...props }) {
   const { t } = useTranslation();
   if (!comments.length) {
     return (
-      <p className="rounded-card border border-dashed border-mist bg-white/50 p-6 text-center text-sm text-navy-800/70 dark:border-white/15 dark:bg-white/[0.02] dark:text-porcelain/80">
+      <p className="rounded-card border border-dashed border-stone bg-white/50 p-6 text-center text-sm text-charcoal-800/80 dark:border-white/15 dark:bg-white/[0.02] dark:text-ivory/80">
         {t('community.comments.empty')}
       </p>
     );

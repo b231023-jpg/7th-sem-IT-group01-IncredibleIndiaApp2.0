@@ -13,8 +13,8 @@ export default defineConfig({
         name: 'Incredible India',
         short_name: 'Incredible India',
         description: 'Thoughtful travel planning for Indian tourism — destinations, itineraries, local guides and more.',
-        theme_color: '#111c2e',
-        background_color: '#f5f4ef',
+        theme_color: '#ffffff',
+        background_color: '#ffffff',
         display: 'standalone',
         start_url: '/',
         icons: [

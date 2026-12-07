@@ -521,7 +521,7 @@ test('image upload rejects fake and oversized files, strips EXIF and requires al
 
   // A JPEG carrying EXIF (including a GPS-free copyright tag) must come back
   // as a WebP with no EXIF at all.
-  const exifJpeg = await sharp({ create: { width: 60, height: 40, channels: 3, background: '#526d66' } })
+  const exifJpeg = await sharp({ create: { width: 60, height: 40, channels: 3, background: '#849184' } })
     .jpeg()
     .withMetadata({ exif: { IFD0: { Copyright: 'Community Test', Software: 'sharp-test' } } })
     .toBuffer();

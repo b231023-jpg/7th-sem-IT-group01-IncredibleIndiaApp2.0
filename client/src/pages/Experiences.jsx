@@ -61,9 +61,9 @@ export default function Experiences() {
             <div>
               <div className="flex items-center gap-2 text-sm font-semibold"><SlidersHorizontal size={16} aria-hidden="true" /> {t('catalogue.category')}</div>
               <div className="mt-4 flex flex-wrap gap-2">
-                <button type="button" onClick={() => updateParam('category', '')} aria-pressed={!category} className={`chip ${!category ? '!border-brass-500 !bg-brass-500 !text-navy-950' : ''}`}>{t('catalogue.all')}</button>
+                <button type="button" onClick={() => updateParam('category', '')} aria-pressed={!category} className={`chip ${!category ? '!border-gold-500 !bg-gold-500 !text-charcoal-950' : ''}`}>{t('catalogue.all')}</button>
                 {EXPERIENCE_CATEGORIES.map((option) => (
-                  <button key={option.value} type="button" onClick={() => updateParam('category', option.value)} aria-pressed={category === option.value} className={`chip ${category === option.value ? '!border-brass-500 !bg-brass-500 !text-navy-950' : ''}`}>{option.label}</button>
+                  <button key={option.value} type="button" onClick={() => updateParam('category', option.value)} aria-pressed={category === option.value} className={`chip ${category === option.value ? '!border-gold-500 !bg-gold-500 !text-charcoal-950' : ''}`}>{option.label}</button>
                 ))}
               </div>
             </div>
@@ -88,7 +88,7 @@ export default function Experiences() {
         </section>
 
         <section className="mt-10" aria-live="polite">
-          {!error && experiences && <p className="mb-5 text-sm text-navy-800/70 dark:text-porcelain/80">{t('catalogue.experiencesResultsCount', { count: experiences.length })}</p>}
+          {!error && experiences && <p className="mb-5 text-sm text-charcoal-800/80 dark:text-ivory/80">{t('catalogue.experiencesResultsCount', { count: experiences.length })}</p>}
           {error && <ErrorState message={t('catalogue.experiencesLoadError')} onRetry={load} />}
           {!error && !experiences && <SkeletonGrid count={9} />}
           {!error && experiences && experiences.length === 0 && <EmptyState icon={Sparkles} title={t('catalogue.noExperiencesTitle')} description={t('catalogue.noExperiencesDescription')} />}

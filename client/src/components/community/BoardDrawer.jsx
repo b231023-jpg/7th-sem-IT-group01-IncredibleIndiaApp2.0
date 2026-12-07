@@ -19,7 +19,7 @@ export default function BoardDrawer({ open, onClose, boards, activeSlug }) {
   return (
     <dialog
       ref={dialogRef}
-      className="m-0 h-full max-h-none w-[min(88vw,20rem)] max-w-none rounded-none border-e border-mist bg-porcelain p-0 text-navy-950 backdrop:bg-navy-950/70 dark:border-white/10 dark:bg-navy-950 dark:text-porcelain"
+      className="m-0 h-full max-h-none w-[min(88vw,20rem)] max-w-none rounded-none border-e border-stone bg-white p-0 text-charcoal-950 backdrop:bg-charcoal-950/70 dark:border-white/10 dark:bg-charcoal-950 dark:text-ivory"
       aria-label={t('community.boards.drawerTitle')}
       onCancel={(event) => {
         event.preventDefault();
@@ -28,7 +28,7 @@ export default function BoardDrawer({ open, onClose, boards, activeSlug }) {
       onClose={onClose}
     >
       <div className="flex h-full flex-col">
-        <div className="flex items-center justify-between border-b border-mist px-4 py-3 dark:border-white/10">
+        <div className="flex items-center justify-between border-b border-stone px-4 py-3 dark:border-white/10">
           <h2 className="font-display text-xl font-semibold">{t('community.boards.drawerTitle')}</h2>
           <button type="button" onClick={onClose} className="btn-ghost !p-2" aria-label={t('common.close')}>
             <X size={18} aria-hidden="true" />

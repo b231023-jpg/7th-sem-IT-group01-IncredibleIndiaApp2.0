@@ -57,7 +57,7 @@ export default function BookingPaymentButton({ booking, onPaid, className = 'btn
           name: booking.userName || '',
           email: booking.userEmail || '',
         },
-        theme: { color: PALETTE.brass[500] },
+        theme: { color: PALETTE.gold[500] },
         handler: async (response) => {
           try {
             const verified = await api.post(`/bookings/${booking._id}/verify-payment`, {

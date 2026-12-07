@@ -122,8 +122,8 @@ export default function FestivalCalendar() {
     <div>
       <CatalogueIntro eyebrow={t('events.eyebrow')} title={t('events.title')} subtitle={t('events.subtitle')} />
       <main className="page-shell py-10 sm:py-14">
-        <div className="mb-6 flex items-start gap-3 rounded-card border border-brass-400/30 bg-brass-50 p-5 text-sm leading-6 dark:bg-brass-500/10">
-          <Info size={19} className="mt-0.5 shrink-0 text-brass-700 dark:text-brass-300" aria-hidden="true" />
+        <div className="mb-6 flex items-start gap-3 rounded-card border border-gold-400/30 bg-gold-50 p-5 text-sm leading-6 dark:bg-gold-500/10">
+          <Info size={19} className="mt-0.5 shrink-0 text-charcoal-700 dark:text-gold-300" aria-hidden="true" />
           <p>{t('events.dateNote')}</p>
         </div>
 
@@ -159,8 +159,8 @@ export default function FestivalCalendar() {
           {metaError && <p className="mt-3 text-sm text-danger-700 dark:text-danger-300">{t('events.filterLoadError')}</p>}
         </section>
 
-        <section className="mt-8 overflow-hidden rounded-card border border-mist bg-white dark:border-white/10 dark:bg-white/[0.04]" aria-label={t('events.calendarLabel', { month: monthLabel })}>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-mist p-4 dark:border-white/10 sm:p-5">
+        <section className="mt-8 overflow-hidden rounded-card border border-stone bg-white dark:border-white/10 dark:bg-white/[0.04]" aria-label={t('events.calendarLabel', { month: monthLabel })}>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone p-4 dark:border-white/10 sm:p-5">
             <h2 className="font-display text-2xl font-semibold">{monthLabel}</h2>
             <div className="flex items-center gap-2">
               <button type="button" onClick={() => shiftMonth(-1)} disabled={!canGoPrevious} aria-label={t('events.previousMonth')} className="btn-secondary !min-h-[44px] !px-3 disabled:opacity-40">
@@ -172,7 +172,7 @@ export default function FestivalCalendar() {
             </div>
           </div>
 
-          <div className="grid grid-cols-7 border-b border-mist bg-black/[0.02] dark:border-white/10 dark:bg-white/[0.02]">
+          <div className="grid grid-cols-7 border-b border-stone bg-black/[0.02] dark:border-white/10 dark:bg-white/[0.02]">
             {weekdayLabels.map((label) => <div key={label} className="px-1 py-3 text-center text-xs font-semibold uppercase tracking-wide opacity-55">{label}</div>)}
           </div>
           <div className="grid grid-cols-7">
@@ -196,11 +196,11 @@ export default function FestivalCalendar() {
                   onClick={() => updateParams({ day: isSelected ? '' : dayKey })}
                   aria-pressed={isSelected}
                   aria-label={t('events.dayWithEvents', { date: dateFormatter.format(new Date(`${dayKey}T00:00:00Z`)), count: dayEvents.length })}
-                  className={`min-h-16 border-b border-e border-mist p-2 text-start transition-colors hover:bg-brass-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-600 dark:border-white/10 dark:hover:bg-brass-500/10 sm:min-h-24 sm:p-3 ${isSelected ? 'bg-brass-100 ring-1 ring-inset ring-brass-500 dark:bg-brass-500/15' : ''}`}
+                  className={`min-h-16 border-b border-e border-stone p-2 text-start transition-colors hover:bg-gold-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600 dark:border-white/10 dark:hover:bg-gold-500/10 sm:min-h-24 sm:p-3 ${isSelected ? 'bg-gold-100 ring-1 ring-inset ring-gold-500 dark:bg-gold-500/15' : ''}`}
                 >
                   <span className="text-sm font-semibold">{day}</span>
                   <span className="mt-2 flex flex-wrap gap-1" aria-hidden="true">
-                    {dayEvents.slice(0, 3).map((event) => <span key={event._id} className={`h-1.5 w-1.5 rounded-full ${event.dateStatus === 'confirmed' ? 'bg-sage-600' : 'bg-brass-500'}`} />)}
+                    {dayEvents.slice(0, 3).map((event) => <span key={event._id} className={`h-1.5 w-1.5 rounded-full ${event.dateStatus === 'confirmed' ? 'bg-sage-600' : 'bg-gold-500'}`} />)}
                   </span>
                   <span className="mt-1 hidden truncate text-[11px] font-medium leading-4 lg:block">{dayEvents[0].name}</span>
                   {dayEvents.length > 1 && <span className="mt-0.5 hidden text-[10px] opacity-60 lg:block">+{dayEvents.length - 1}</span>}
@@ -236,10 +236,10 @@ export default function FestivalCalendar() {
                   <li key={event._id} className="card p-5 sm:p-6">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-700 dark:text-brass-300">{event.state} · {event.city}</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-charcoal-700 dark:text-gold-300">{event.state} · {event.city}</p>
                         <h3 className="mt-2 font-display text-2xl font-semibold">{event.name}</h3>
                       </div>
-                      <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${event.dateStatus === 'confirmed' ? 'bg-sage-100 text-sage-800 dark:bg-sage-500/15 dark:text-sage-200' : 'bg-brass-100 text-brass-800 dark:bg-brass-500/15 dark:text-brass-200'}`}>
+                      <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${event.dateStatus === 'confirmed' ? 'bg-sage-100 text-charcoal-800 dark:bg-sage-500/15 dark:text-sage-200' : 'bg-gold-100 text-charcoal-800 dark:bg-gold-500/15 dark:text-gold-200'}`}>
                         {event.dateStatus === 'confirmed' ? <CheckCircle2 size={13} aria-hidden="true" /> : <Clock3 size={13} aria-hidden="true" />}
                         {t(`events.${event.dateStatus}`)}
                       </span>
@@ -248,9 +248,9 @@ export default function FestivalCalendar() {
                     {event.venue && <p className="mt-1 flex items-center gap-2 text-sm opacity-65"><MapPin size={14} aria-hidden="true" />{event.venue}</p>}
                     <p className="editorial-copy mt-4 !max-w-none text-sm">{event.description}</p>
                     <p className="mt-3 text-xs leading-5 opacity-60">{event.sourceNote}</p>
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-mist pt-4 text-xs dark:border-white/10">
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-stone pt-4 text-xs dark:border-white/10">
                       <span className="opacity-60">{t('events.verified', { date: dateFormatter.format(new Date(event.lastVerifiedAt)) })}</span>
-                      <a href={event.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-brass-700 hover:underline dark:text-brass-300">
+                      <a href={event.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-charcoal-700 hover:underline dark:text-gold-300">
                         {t('events.viewSource')}<ExternalLink size={13} aria-hidden="true" />
                       </a>
                     </div>
@@ -262,11 +262,11 @@ export default function FestivalCalendar() {
 
           <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
             <section className="card p-5">
-              <h2 className="flex items-center gap-2 font-display text-xl font-semibold"><CheckCircle2 size={18} className="text-sage-600" aria-hidden="true" />{t('events.confirmed')}</h2>
+              <h2 className="flex items-center gap-2 font-display text-xl font-semibold"><CheckCircle2 size={18} className="text-success-700" aria-hidden="true" />{t('events.confirmed')}</h2>
               <p className="mt-2 text-sm leading-6 opacity-70">{t('events.confirmedExplanation')}</p>
             </section>
             <section className="card p-5">
-              <h2 className="flex items-center gap-2 font-display text-xl font-semibold"><Clock3 size={18} className="text-brass-700" aria-hidden="true" />{t('events.estimated')}</h2>
+              <h2 className="flex items-center gap-2 font-display text-xl font-semibold"><Clock3 size={18} className="text-charcoal-700" aria-hidden="true" />{t('events.estimated')}</h2>
               <p className="mt-2 text-sm leading-6 opacity-70">{t('events.estimatedExplanation')}</p>
             </section>
           </aside>

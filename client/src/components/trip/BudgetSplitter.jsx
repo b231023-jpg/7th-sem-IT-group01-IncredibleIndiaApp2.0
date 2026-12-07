@@ -120,7 +120,7 @@ export default function BudgetSplitter({ tripId }) {
     return (
       <section className="card mt-6 p-5 sm:p-6" aria-labelledby="budget-title">
         <h2 id="budget-title" className="font-display text-xl font-semibold">{t('tripTools.budgetTitle')}</h2>
-        <p className="mt-3 text-sm text-navy-800/70 dark:text-porcelain/80">
+        <p className="mt-3 text-sm text-charcoal-800/80 dark:text-ivory/80">
           {t('tripTools.budgetError')}{' '}
           <button type="button" onClick={load} className="font-semibold underline">{t('common.retry', 'Retry')}</button>
         </p>
@@ -144,24 +144,24 @@ export default function BudgetSplitter({ tripId }) {
           <h2 id="budget-title" className="flex items-center gap-2 font-display text-xl font-semibold">
             <Wallet size={18} aria-hidden="true" /> {t('tripTools.budgetTitle')}
           </h2>
-          <p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/80">{t('tripTools.budgetSubtitle')}</p>
+          <p className="mt-1 text-xs leading-5 text-charcoal-800/80 dark:text-ivory/80">{t('tripTools.budgetSubtitle')}</p>
         </div>
-        <p className="rounded-control bg-mist px-3 py-1.5 text-xs font-semibold dark:bg-white/10">
+        <p className="rounded-control bg-ivory px-3 py-1.5 text-xs font-semibold dark:bg-white/10">
           {t('tripTools.totalSpent')}: {formatINR(budget.totalSpent)}
         </p>
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
         <div>
-          <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-navy-800/70 dark:text-porcelain/80">
+          <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-charcoal-800/80 dark:text-ivory/80">
             <Users size={13} aria-hidden="true" /> {t('tripTools.participants')}
           </h3>
           {participants.length === 0 ? (
-            <p className="mt-2 text-sm text-navy-800/70 dark:text-porcelain/80">{t('tripTools.participantsEmpty')}</p>
+            <p className="mt-2 text-sm text-charcoal-800/80 dark:text-ivory/80">{t('tripTools.participantsEmpty')}</p>
           ) : (
             <ul className="mt-2 space-y-1.5">
               {participants.map((participant) => (
-                <li key={participant.id} className="flex items-center justify-between gap-2 rounded-control bg-porcelain px-3 py-2 text-sm dark:bg-white/[0.06]">
+                <li key={participant.id} className="flex items-center justify-between gap-2 rounded-control bg-white px-3 py-2 text-sm dark:bg-white/[0.06]">
                   <span className="min-w-0 truncate font-medium">{participant.name}</span>
                   <button
                     type="button"
@@ -193,21 +193,21 @@ export default function BudgetSplitter({ tripId }) {
 
         <div>
           {participants.length === 0 ? (
-            <p className="text-sm text-navy-800/70 dark:text-porcelain/80">{t('tripTools.expensesBlocked')}</p>
+            <p className="text-sm text-charcoal-800/80 dark:text-ivory/80">{t('tripTools.expensesBlocked')}</p>
           ) : (
             <>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-navy-800/70 dark:text-porcelain/80">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-charcoal-800/80 dark:text-ivory/80">
                 {t('tripTools.expenses')}
               </h3>
               {budget.expenses.length === 0 ? (
-                <p className="mt-2 text-sm text-navy-800/70 dark:text-porcelain/80">{t('tripTools.expensesEmpty')}</p>
+                <p className="mt-2 text-sm text-charcoal-800/80 dark:text-ivory/80">{t('tripTools.expensesEmpty')}</p>
               ) : (
                 <ul className="mt-2 space-y-1.5">
                   {budget.expenses.map((expense) => (
-                    <li key={expense.id} className="flex items-center justify-between gap-2 rounded-control bg-porcelain px-3 py-2 text-sm dark:bg-white/[0.06]">
+                    <li key={expense.id} className="flex items-center justify-between gap-2 rounded-control bg-white px-3 py-2 text-sm dark:bg-white/[0.06]">
                       <span className="min-w-0">
                         <span className="block truncate font-medium">{expense.description}</span>
-                        <span className="block text-xs text-navy-800/70 dark:text-porcelain/80">
+                        <span className="block text-xs text-charcoal-800/80 dark:text-ivory/80">
                           {t('tripTools.paidBy', { name: expense.paidByName })}
                           {expense.sharedWith.length === 0
                             ? ` · ${t('tripTools.splitEveryone')}`
@@ -265,10 +265,10 @@ export default function BudgetSplitter({ tripId }) {
                   </select>
                 </div>
                 <fieldset>
-                  <legend className="text-xs font-medium text-navy-800/70 dark:text-porcelain/80">{t('tripTools.splitWith')}</legend>
+                  <legend className="text-xs font-medium text-charcoal-800/80 dark:text-ivory/80">{t('tripTools.splitWith')}</legend>
                   <div className="mt-1 flex flex-wrap gap-2">
                     {participants.map((participant) => (
-                      <label key={participant.id} className="inline-flex items-center gap-1.5 rounded-control border border-mist px-2.5 py-1 text-xs dark:border-white/15">
+                      <label key={participant.id} className="inline-flex items-center gap-1.5 rounded-control border border-stone px-2.5 py-1 text-xs dark:border-white/15">
                         <input
                           type="checkbox"
                           checked={form.sharedWith.includes(participant.id)}
@@ -279,7 +279,7 @@ export default function BudgetSplitter({ tripId }) {
                     ))}
                   </div>
                   {form.sharedWith.length === 0 && (
-                    <p className="mt-1 text-[11px] text-navy-800/70 dark:text-porcelain/80">{t('tripTools.splitEveryone')}</p>
+                    <p className="mt-1 text-[11px] text-charcoal-800/80 dark:text-ivory/80">{t('tripTools.splitEveryone')}</p>
                   )}
                 </fieldset>
                 <button type="submit" disabled={busy} className="btn-primary !px-4 !py-2 text-xs disabled:opacity-50">
@@ -292,14 +292,14 @@ export default function BudgetSplitter({ tripId }) {
       </div>
 
       {budget.expenses.length > 0 && (
-        <div className="mt-6 grid gap-5 border-t border-mist pt-5 dark:border-white/10 lg:grid-cols-2">
+        <div className="mt-6 grid gap-5 border-t border-stone pt-5 dark:border-white/10 lg:grid-cols-2">
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-navy-800/70 dark:text-porcelain/80">{t('tripTools.balances')}</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-charcoal-800/80 dark:text-ivory/80">{t('tripTools.balances')}</h3>
             <ul className="mt-2 space-y-1.5">
               {budget.balances.map((entry) => (
                 <li key={entry.id} className="flex items-center justify-between gap-3 text-sm">
                   <span className="truncate">{entry.name}</span>
-                  <span className={`shrink-0 font-medium ${entry.balance > 0 ? 'text-sage-700 dark:text-sage-300' : entry.balance < 0 ? 'text-danger-700 dark:text-danger-300' : 'text-navy-800/70 dark:text-porcelain/80'}`}>
+                  <span className={`shrink-0 font-medium ${entry.balance > 0 ? 'text-charcoal-700 dark:text-sage-300' : entry.balance < 0 ? 'text-danger-700 dark:text-danger-300' : 'text-charcoal-800/80 dark:text-ivory/80'}`}>
                     {entry.balance > 0
                       ? t('tripTools.isOwed', { amount: formatINR(entry.balance) })
                       : entry.balance < 0
@@ -311,15 +311,15 @@ export default function BudgetSplitter({ tripId }) {
             </ul>
           </div>
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-navy-800/70 dark:text-porcelain/80">{t('tripTools.settlements')}</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-charcoal-800/80 dark:text-ivory/80">{t('tripTools.settlements')}</h3>
             {budget.settlements.length === 0 ? (
-              <p className="mt-2 text-sm text-navy-800/70 dark:text-porcelain/80">{t('tripTools.allSettled')}</p>
+              <p className="mt-2 text-sm text-charcoal-800/80 dark:text-ivory/80">{t('tripTools.allSettled')}</p>
             ) : (
               <ul className="mt-2 space-y-1.5">
                 {budget.settlements.map((entry) => (
                   <li key={`${entry.fromId}-${entry.toId}`} className="flex items-center gap-2 rounded-control bg-sage-50 px-3 py-2 text-sm dark:bg-sage-500/10">
                     <span className="min-w-0 truncate font-medium">{entry.from}</span>
-                    <ArrowRight size={13} aria-hidden="true" className="shrink-0 text-navy-800/70 rtl:rotate-180 dark:text-porcelain/80" />
+                    <ArrowRight size={13} aria-hidden="true" className="shrink-0 text-charcoal-800/80 rtl:rotate-180 dark:text-ivory/80" />
                     <span className="min-w-0 truncate font-medium">{entry.to}</span>
                     <span className="ms-auto shrink-0 font-semibold">{formatINR(entry.amountINR)}</span>
                   </li>

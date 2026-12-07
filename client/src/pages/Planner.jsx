@@ -1,3 +1,4 @@
+import ScrollTitle from '../components/common/ScrollTitle';
 import { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -149,19 +150,19 @@ export default function Planner() {
 
   return (
     <div>
-      <section className="border-b border-mist bg-porcelain py-12 dark:border-white/10 dark:bg-navy-950 sm:py-16">
+      <section className="border-b border-stone bg-white py-12 dark:border-white/10 dark:bg-charcoal-950 sm:py-16">
         <div className="page-shell">
-          <span className="block h-px w-14 bg-brass-600 dark:bg-brass-400" aria-hidden="true" />
+          <span className="block h-px w-14 bg-gold-600 dark:bg-gold-400" aria-hidden="true" />
           <p className="eyebrow mt-5">{t('planner.eyebrow')}</p>
-          <h1 className="display-title mt-3 max-w-3xl">{t('planner.heading')}</h1>
+          <ScrollTitle as="h1" className="display-title mt-3 max-w-3xl">{t('planner.heading')}</ScrollTitle>
           <p className="editorial-copy mt-4 max-w-2xl">{t('planner.subtitle')}</p>
         </div>
       </section>
 
       <main className="page-shell py-10 sm:py-14">
         {step <= 6 && hasOfflineTrip && (
-          <button type="button" onClick={openOfflineTrip} className="mb-6 flex w-full items-center gap-3 rounded-card border border-brass-400/30 bg-brass-50 p-4 text-start text-sm text-navy-900 dark:bg-brass-500/10 dark:text-porcelain">
-            <WifiOff size={18} className="shrink-0 text-brass-700 dark:text-brass-300" aria-hidden="true" />
+          <button type="button" onClick={openOfflineTrip} className="mb-6 flex w-full items-center gap-3 rounded-card border border-gold-400/30 bg-gold-50 p-4 text-start text-sm text-charcoal-900 dark:bg-gold-500/10 dark:text-ivory">
+            <WifiOff size={18} className="shrink-0 text-charcoal-700 dark:text-gold-300" aria-hidden="true" />
             <span><strong>{t('planner.offlineTitle')}:</strong> {t('planner.offlineBody')}</span>
           </button>
         )}
@@ -170,8 +171,8 @@ export default function Planner() {
           <nav aria-label={t('planner.title')} className="mb-8 grid grid-cols-6 gap-2">
             {STEP_KEYS.map((key, index) => (
               <div key={key} className="flex flex-col gap-2" aria-current={index + 1 === step ? 'step' : undefined}>
-                <div className={`h-1 w-full ${index + 1 <= step ? 'bg-brass-500' : 'bg-black/10 dark:bg-white/15'}`} />
-                <span className={`hidden text-[11px] sm:block ${index + 1 === step ? 'font-semibold text-navy-950 dark:text-porcelain' : 'text-navy-800/70 dark:text-porcelain/80'}`}>
+                <div className={`h-1 w-full ${index + 1 <= step ? 'bg-gold-500' : 'bg-black/10 dark:bg-white/15'}`} />
+                <span className={`hidden text-[11px] sm:block ${index + 1 === step ? 'font-semibold text-charcoal-950 dark:text-ivory' : 'text-charcoal-800/80 dark:text-ivory/80'}`}>
                   {t(`planner.${key}`)}
                 </span>
               </div>
@@ -180,13 +181,13 @@ export default function Planner() {
         )}
 
         <div className={step <= 6 ? 'grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_16rem]' : ''}>
-          <section className="rounded-card border border-mist bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.04] sm:p-8" aria-live="polite">
+          <section className="rounded-card border border-stone bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.04] sm:p-8" aria-live="polite">
             <AnimatePresence mode="wait">
               {step === 1 && (
                 <StepWrapper key="1">
                   <h2 className="font-display text-2xl font-semibold">{t('planner.destinationQuestion')}</h2>
                   <div className="relative mt-5">
-                    <Search size={16} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-navy-800/70 dark:text-porcelain/80" aria-hidden="true" />
+                    <Search size={16} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-charcoal-800/80 dark:text-ivory/80" aria-hidden="true" />
                     <input
                       value={destSearch}
                       onChange={(event) => setDestSearch(event.target.value)}
@@ -194,7 +195,7 @@ export default function Planner() {
                       className={`input !ps-9 ${voiceSupported ? '!pe-11' : ''}`}
                     />
                     {voiceSupported && (
-                      <button type="button" onClick={startListening} aria-label={t('planner.voiceSearch')} title={t('planner.voiceSearch')} className={`absolute end-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-control ${listening ? 'bg-sage-700 text-white' : 'text-navy-800/70 hover:bg-black/5 dark:text-porcelain/80 dark:hover:bg-white/10'}`}><Mic size={15} /></button>
+                      <button type="button" onClick={startListening} aria-label={t('planner.voiceSearch')} title={t('planner.voiceSearch')} className={`absolute end-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-control ${listening ? 'bg-sage-300 text-charcoal-950' : 'text-charcoal-800/80 hover:bg-black/5 dark:text-ivory/80 dark:hover:bg-white/10'}`}><Mic size={15} /></button>
                     )}
                   </div>
                   <div className="mt-4 grid max-h-80 grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2">
@@ -210,14 +211,14 @@ export default function Planner() {
                         className={`flex items-center justify-between gap-3 rounded-control border px-4 py-3 text-start text-sm transition-colors ${
                           form.destinationId === destination._id
                             ? 'border-sage-600 bg-sage-50 dark:bg-sage-500/15'
-                            : 'border-mist hover:border-black/25 dark:border-white/10 dark:hover:border-white/25'
+                            : 'border-stone hover:border-black/25 dark:border-white/10 dark:hover:border-white/25'
                         }`}
                       >
                         <span>
                           <span className="font-medium">{destination.name}</span>
-                          <span className="block text-xs text-navy-800/70 dark:text-porcelain/80">{destination.state}</span>
+                          <span className="block text-xs text-charcoal-800/80 dark:text-ivory/80">{destination.state}</span>
                         </span>
-                        {destination.isHiddenGem && <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-brass-700 dark:text-brass-300">{t('common.hiddenGem')}</span>}
+                        {destination.isHiddenGem && <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-charcoal-700 dark:text-gold-300">{t('common.hiddenGem')}</span>}
                       </button>
                     ))}
                   </div>
@@ -244,7 +245,7 @@ export default function Planner() {
                 <StepWrapper key="3">
                   <h2 className="font-display text-2xl font-semibold">{t('planner.travelersQuestion')}</h2>
                   <p className="mb-4 mt-5 flex items-center gap-1.5 text-sm font-medium"><Users size={14} aria-hidden="true" /> {t('planner.travelers')}</p>
-                  <div className="inline-flex items-center gap-5 rounded-card border border-mist p-3 dark:border-white/10">
+                  <div className="inline-flex items-center gap-5 rounded-card border border-stone p-3 dark:border-white/10">
                     <button type="button" onClick={() => setField('travelers', Math.max(1, form.travelers - 1))} disabled={form.travelers <= 1} aria-label={t('planner.decreaseTravelers')} className="btn-secondary !h-9 !w-9 !p-0"><Minus size={16} /></button>
                     <span className="min-w-8 text-center font-display text-3xl font-semibold" aria-live="polite">{form.travelers}</span>
                     <button type="button" onClick={() => setField('travelers', Math.min(20, form.travelers + 1))} disabled={form.travelers >= 20} aria-label={t('planner.increaseTravelers')} className="btn-secondary !h-9 !w-9 !p-0"><Plus size={16} /></button>
@@ -265,11 +266,11 @@ export default function Planner() {
                         className={`rounded-control border p-4 text-start transition-colors ${
                           form.budgetTier === tier.value
                             ? 'border-sage-600 bg-sage-50 dark:bg-sage-500/15'
-                            : 'border-mist hover:border-black/25 dark:border-white/10 dark:hover:border-white/25'
+                            : 'border-stone hover:border-black/25 dark:border-white/10 dark:hover:border-white/25'
                         }`}
                       >
                         <p className="flex items-center gap-1.5 font-semibold"><Wallet size={14} aria-hidden="true" /> {t(`planner.budgetTiers.${tier.value}.label`)}</p>
-                        <p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/80">{t(`planner.budgetTiers.${tier.value}.hint`)}</p>
+                        <p className="mt-1 text-xs leading-5 text-charcoal-800/80 dark:text-ivory/80">{t(`planner.budgetTiers.${tier.value}.hint`)}</p>
                       </button>
                     ))}
                   </div>
@@ -279,7 +280,7 @@ export default function Planner() {
               {step === 5 && (
                 <StepWrapper key="5">
                   <h2 className="font-display text-2xl font-semibold">{t('planner.interestsQuestion')}</h2>
-                  <p className="mt-1 text-sm text-navy-800/70 dark:text-porcelain/80">{t('planner.interestsHint')}</p>
+                  <p className="mt-1 text-sm text-charcoal-800/80 dark:text-ivory/80">{t('planner.interestsHint')}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {INTERESTS.map((interest) => {
                       const active = form.interests.includes(interest);
@@ -291,8 +292,8 @@ export default function Planner() {
                           onClick={() => toggleInterest(interest)}
                           className={`flex items-center gap-1.5 rounded-control border px-4 py-2 text-sm transition-colors ${
                             active
-                              ? 'border-navy-950 bg-navy-950 text-white dark:border-porcelain dark:bg-porcelain dark:text-navy-950'
-                              : 'border-mist text-navy-800/75 hover:border-black/25 dark:border-white/10 dark:text-porcelain/75 dark:hover:border-white/25'
+                              ? 'border-charcoal-950 bg-charcoal-950 text-white dark:border-ivory dark:bg-white dark:text-charcoal-950'
+                              : 'border-stone text-charcoal-800/80 hover:border-black/25 dark:border-white/10 dark:text-ivory/75 dark:hover:border-white/25'
                           }`}
                         >
                           {active && <Heart size={12} fill="currentColor" aria-hidden="true" />} {t(`interests.${interest}`)}
@@ -316,7 +317,7 @@ export default function Planner() {
                         className={`rounded-control border p-4 text-center text-sm font-medium transition-colors ${
                           form.travelStyle === style.value
                             ? 'border-sage-600 bg-sage-50 dark:bg-sage-500/15'
-                            : 'border-mist hover:border-black/25 dark:border-white/10 dark:hover:border-white/25'
+                            : 'border-stone hover:border-black/25 dark:border-white/10 dark:hover:border-white/25'
                         }`}
                       >
                         {t(`planner.travelStyles.${style.value}`)}
@@ -391,17 +392,17 @@ function PlannerSummary({ form }) {
     { label: t('planner.summaryStyle'), value: form.travelStyle ? t(`planner.travelStyles.${form.travelStyle}`) : '' },
   ];
   return (
-    <aside className="h-fit rounded-card bg-mist p-5 dark:bg-white/[0.06]">
+    <aside className="h-fit rounded-card bg-ivory p-5 dark:bg-white/[0.06]">
       <h2 className="font-display text-lg font-semibold">{t('planner.summaryTitle')}</h2>
       <dl className="mt-4 space-y-4">
         {rows.map((row) => row.value ? (
           <div key={row.label}>
-            <dt className="text-[11px] font-semibold uppercase tracking-wider text-navy-800/70 dark:text-porcelain/80">{row.label}</dt>
+            <dt className="text-[11px] font-semibold uppercase tracking-wider text-charcoal-800/80 dark:text-ivory/80">{row.label}</dt>
             <dd className="mt-1 text-sm font-medium">{row.value}</dd>
           </div>
         ) : null)}
       </dl>
-      {rows.every((row) => !row.value) && <p className="text-sm text-navy-800/70 dark:text-porcelain/80">{t('planner.summaryEmpty')}</p>}
+      {rows.every((row) => !row.value) && <p className="text-sm text-charcoal-800/80 dark:text-ivory/80">{t('planner.summaryEmpty')}</p>}
     </aside>
   );
 }
@@ -414,12 +415,12 @@ function GeneratingScreen() {
       <motion.div
         animate={reducedMotion ? undefined : { rotate: 360 }}
         transition={{ duration: 2.2, repeat: Infinity, ease: 'linear' }}
-        className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-navy-950 text-brass-300 dark:bg-porcelain dark:text-navy-950"
+        className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-charcoal-950 text-gold-300 dark:bg-white dark:text-charcoal-950"
       >
         <Compass size={28} />
       </motion.div>
       <h2 className="font-display text-2xl font-semibold">{t('planner.generatingTitle')}</h2>
-      <p className="mt-2 max-w-md text-sm leading-6 text-navy-800/70 dark:text-porcelain/80">{t('planner.generatingBody')}</p>
+      <p className="mt-2 max-w-md text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">{t('planner.generatingBody')}</p>
     </div>
   );
 }
@@ -430,14 +431,14 @@ function GeneratedItinerary({ trip, onSave, onRegenerate, onNewTrip, saving }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} id="itinerary-print-area">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sage-700 dark:text-sage-300"><Sparkles size={13} /> {t('planner.personalized')}</span>
-          <p className="mt-2 text-xs text-navy-800/70 dark:text-porcelain/80">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-charcoal-700 dark:text-sage-300"><Sparkles size={13} /> {t('planner.personalized')}</span>
+          <p className="mt-2 text-xs text-charcoal-800/80 dark:text-ivory/80">
             {trip.generatedBy && trip.generatedBy !== 'local-engine'
               ? t('planner.generatedBy', { provider: AI_PROVIDER_LABELS[trip.generatedBy] || t('planner.generatedByUnknown') })
               : t('planner.planningEngine')}
           </p>
           <h2 className="mt-2 font-display text-3xl font-semibold">{trip.title}</h2>
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-navy-800/65 dark:text-porcelain/80">
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-charcoal-800/80 dark:text-ivory/80">
             <span className="inline-flex items-center gap-1.5"><MapPin size={14} /> {trip.destinationName}</span>
             <span aria-hidden="true">·</span>
             <span>{t('planner.daysCount', { count: trip.itinerary.length })}</span>
@@ -454,23 +455,23 @@ function GeneratedItinerary({ trip, onSave, onRegenerate, onNewTrip, saving }) {
 
       <div className="mt-7 space-y-4">
         {trip.itinerary.map((day) => (
-          <article key={day.day} className="rounded-card border border-mist p-4 dark:border-white/10 sm:p-5">
+          <article key={day.day} className="rounded-card border border-stone p-4 dark:border-white/10 sm:p-5">
             <h3 className="font-display text-xl font-semibold">{t('itinerary.day', { day: day.day })}</h3>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {['morning', 'afternoon', 'evening'].map((slot) => (
-                <div key={slot} className="rounded-control bg-porcelain p-4 dark:bg-white/[0.06]">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sage-700 dark:text-sage-300"><Clock size={12} /> {t(`itinerary.${slot}`)}</p>
+                <div key={slot} className="rounded-control bg-white p-4 dark:bg-white/[0.06]">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-charcoal-700 dark:text-sage-300"><Clock size={12} /> {t(`itinerary.${slot}`)}</p>
                   <p className="mt-2 text-sm font-semibold">{day[slot].title}</p>
-                  <p className="mt-1 text-xs leading-5 text-navy-800/65 dark:text-porcelain/80">{day[slot].description}</p>
+                  <p className="mt-1 text-xs leading-5 text-charcoal-800/80 dark:text-ivory/80">{day[slot].description}</p>
                   <p className="mt-2 text-xs font-medium">{formatINR(day[slot].cost)}</p>
                 </div>
               ))}
             </div>
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-navy-800/70 dark:text-porcelain/80">
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-charcoal-800/80 dark:text-ivory/80">
               <span>{t('planner.suggestedStay')}: {day.suggestedHotel}</span>
               <span>~{t('planner.distance', { distance: day.estimatedDistanceKm })}</span>
             </div>
-            {day.localTip && <p className="mt-3 rounded-control bg-sage-50 p-3 text-xs leading-5 text-sage-800 dark:bg-sage-500/10 dark:text-sage-200">{t('planner.localTip')}: {day.localTip}</p>}
+            {day.localTip && <p className="mt-3 rounded-control bg-sage-50 p-3 text-xs leading-5 text-charcoal-800 dark:bg-sage-500/10 dark:text-sage-200">{t('planner.localTip')}: {day.localTip}</p>}
           </article>
         ))}
       </div>

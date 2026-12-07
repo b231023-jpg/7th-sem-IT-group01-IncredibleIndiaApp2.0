@@ -9,11 +9,11 @@ import EmptyState from '../../components/common/EmptyState';
 import ErrorState from '../../components/common/ErrorState';
 
 const REQUEST_STATUS_STYLES = {
-  requested: 'bg-brass-100 text-navy-950 dark:bg-brass-500/20 dark:text-brass-100',
-  accepted: 'bg-sage-100 text-sage-800 dark:bg-sage-500/20 dark:text-sage-100',
+  requested: 'bg-gold-100 text-charcoal-950 dark:bg-gold-500/20 dark:text-gold-100',
+  accepted: 'bg-success-100 text-success-800 dark:bg-success-500/20 dark:text-success-200',
   declined: 'bg-danger-100 text-danger-800 dark:bg-danger-500/15 dark:text-danger-200',
   cancelled: 'bg-danger-100 text-danger-800 dark:bg-danger-500/15 dark:text-danger-200',
-  completed: 'bg-mist text-navy-950 dark:bg-white/10 dark:text-porcelain',
+  completed: 'bg-ivory text-charcoal-950 dark:bg-white/10 dark:text-ivory',
 };
 
 export default function ProviderBookings() {
@@ -110,7 +110,7 @@ export default function ProviderBookings() {
       <div className="mb-6">
         <p className="eyebrow">{t('provider.bookings.eyebrow')}</p>
         <h1 className="mt-2 font-display text-3xl font-semibold">{t('provider.bookings.title')}</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-navy-900/65 dark:text-porcelain/80">{t('provider.bookings.subtitle')}</p>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">{t('provider.bookings.subtitle')}</p>
       </div>
 
       {error && <ErrorState message={t('provider.bookings.loadError')} onRetry={load} />}
@@ -132,9 +132,9 @@ export default function ProviderBookings() {
                 <article key={booking._id} className="card p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-brass-700 dark:text-brass-300">{booking.business?.name || t('provider.bookings.guideFallback')}</p>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-charcoal-700 dark:text-gold-300">{booking.business?.name || t('provider.bookings.guideFallback')}</p>
                       <h3 className="mt-1 font-display text-xl font-semibold">{booking.user?.name || t('provider.bookings.travellerFallback')}</h3>
-                      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-navy-900/65 dark:text-porcelain/80">
+                      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-charcoal-800/80 dark:text-ivory/80">
                         <span className="flex items-center gap-1"><CalendarDays size={12} aria-hidden="true" /> {String(booking.travelDate).slice(0, 10)}</span>
                         <span className="flex items-center gap-1"><Users size={12} aria-hidden="true" /> {t('bookings.travelersCount', { count: booking.travelers })}</span>
                         <span>{formatINR(booking.amountINR)}</span>
@@ -144,7 +144,7 @@ export default function ProviderBookings() {
                       {t(`bookings.status.${booking.status}`)}
                     </span>
                   </div>
-                  {booking.contactNote && <p className="mt-3 rounded-control bg-mist/50 p-3 text-sm leading-6 dark:bg-white/5">{booking.contactNote}</p>}
+                  {booking.contactNote && <p className="mt-3 rounded-control bg-ivory/50 p-3 text-sm leading-6 dark:bg-white/5">{booking.contactNote}</p>}
                   <div className="mt-4 flex flex-wrap gap-2">
                     {booking.status === 'requested' && (
                       <>
@@ -162,7 +162,7 @@ export default function ProviderBookings() {
                       </button>
                     )}
                     {['declined', 'cancelled', 'completed'].includes(booking.status) && (
-                      <span className="flex items-center gap-1 text-xs text-navy-900/65 dark:text-porcelain/80"><Clock size={13} aria-hidden="true" /> {t('provider.bookings.closedNote')}</span>
+                      <span className="flex items-center gap-1 text-xs text-charcoal-800/80 dark:text-ivory/80"><Clock size={13} aria-hidden="true" /> {t('provider.bookings.closedNote')}</span>
                     )}
                   </div>
                 </article>
@@ -173,7 +173,7 @@ export default function ProviderBookings() {
           <aside className="space-y-4">
             <section className="card p-5" aria-labelledby="availability-title">
               <h2 id="availability-title" className="font-display text-2xl font-semibold">{t('provider.bookings.availabilityTitle')}</h2>
-              <p className="mt-1 text-xs leading-5 text-navy-900/65 dark:text-porcelain/80">{t('provider.bookings.availabilityNote')}</p>
+              <p className="mt-1 text-xs leading-5 text-charcoal-800/80 dark:text-ivory/80">{t('provider.bookings.availabilityNote')}</p>
               <label className="mt-4 block">
                 <span className="mb-1.5 block text-xs font-semibold">{t('provider.bookings.guideLabel')}</span>
                 <select value={selectedGuideId} onChange={(event) => setSelectedGuideId(event.target.value)} className="input">
@@ -181,7 +181,7 @@ export default function ProviderBookings() {
                 </select>
               </label>
               {selectedGuide?.guideFeeINR > 0 && (
-                <p className="mt-2 text-xs text-navy-900/65 dark:text-porcelain/80">{t('provider.bookings.feeNote', { amount: formatINR(selectedGuide.guideFeeINR) })}</p>
+                <p className="mt-2 text-xs text-charcoal-800/80 dark:text-ivory/80">{t('provider.bookings.feeNote', { amount: formatINR(selectedGuide.guideFeeINR) })}</p>
               )}
 
               {availabilityError && <p className="mt-4 text-xs text-danger-700 dark:text-danger-300">{t('provider.bookings.availabilityError')}</p>}
@@ -198,7 +198,7 @@ export default function ProviderBookings() {
                       aria-label={t(day.status === 'available' ? 'provider.bookings.markUnavailable' : 'provider.bookings.markAvailable', { date: day.dateKey })}
                       className={`rounded-control border px-2 py-2 text-xs font-medium transition-colors ${
                         day.status === 'available'
-                          ? 'border-sage-500/40 bg-sage-50 text-sage-800 dark:bg-sage-500/15 dark:text-sage-100'
+                          ? 'border-sage-500/40 bg-sage-50 text-charcoal-800 dark:bg-sage-500/15 dark:text-sage-100'
                           : 'border-danger-400/40 bg-danger-50 text-danger-800 dark:bg-danger-500/15 dark:text-danger-200'
                       }`}
                     >
@@ -207,7 +207,7 @@ export default function ProviderBookings() {
                   ))}
                 </div>
               )}
-              <p className="mt-3 text-[11px] leading-5 text-navy-900/65 dark:text-porcelain/80">{t('provider.bookings.availabilityLegend')}</p>
+              <p className="mt-3 text-[11px] leading-5 text-charcoal-800/80 dark:text-ivory/80">{t('provider.bookings.availabilityLegend')}</p>
             </section>
           </aside>
         </div>

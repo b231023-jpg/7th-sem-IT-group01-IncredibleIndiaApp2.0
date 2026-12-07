@@ -8,7 +8,7 @@ export default function BusinessCard({ business, action = null }) {
 
   return (
     <article
-      className="card group overflow-hidden transition-shadow duration-300 hover:shadow-glass hover:shadow-navy-900/10 dark:hover:shadow-black/40"
+      className="card group overflow-hidden transition-shadow duration-300 hover:shadow-glass hover:shadow-charcoal-900/10 dark:hover:shadow-black/40"
     >
       <Scene scene={sceneForBusiness(business)} image={imageForBusiness(business)} className="h-44 w-full" />
       <div className="p-5">
@@ -18,16 +18,16 @@ export default function BusinessCard({ business, action = null }) {
               {business.name}
               {business.verified && <BadgeCheck size={15} className="shrink-0 text-sage-500" aria-label={t('cards.verified')} />}
             </h3>
-            <p className="mt-1 text-xs capitalize text-navy-900/65 dark:text-porcelain/80">{business.type?.replace('-', ' ')}</p>
+            <p className="mt-1 text-xs capitalize text-charcoal-800/80 dark:text-ivory/80">{business.type?.replace('-', ' ')}</p>
           </div>
-          <span className="flex shrink-0 items-center gap-1 text-sm text-brass-700 dark:text-brass-300"><Star size={13} fill="currentColor" aria-hidden="true" /> {business.rating?.toFixed(1)}</span>
+          <span className="flex shrink-0 items-center gap-1 text-sm text-charcoal-700 dark:text-gold-300"><Star size={13} fill="currentColor" aria-hidden="true" /> {business.rating?.toFixed(1)}</span>
         </div>
-        <p className="mt-4 line-clamp-3 text-sm leading-6 text-navy-900/70 dark:text-porcelain/80">{business.description}</p>
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-mist pt-4 text-xs text-navy-900/65 dark:border-white/10 dark:text-porcelain/80">
+        <p className="mt-4 line-clamp-3 text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">{business.description}</p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-stone pt-4 text-xs text-charcoal-800/80 dark:border-white/10 dark:text-ivory/80">
           <span className="flex items-center gap-1.5"><MapPin size={12} aria-hidden="true" /> {business.destinationName}</span>
           {business.contact?.phone && <span className="flex items-center gap-1.5"><Phone size={12} aria-hidden="true" /> {business.contact.phone}</span>}
         </div>
-        {action && <div className="mt-4 border-t border-mist pt-4 dark:border-white/10">{action}</div>}
+        {action && <div className="mt-4 border-t border-stone pt-4 dark:border-white/10">{action}</div>}
       </div>
     </article>
   );

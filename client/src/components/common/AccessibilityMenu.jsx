@@ -47,7 +47,7 @@ export default function AccessibilityMenu({ overHero = false, className = '' }) 
         className={`flex h-9 w-9 items-center justify-center rounded-control border transition-colors ${
           overHero
             ? 'border-white/25 text-white hover:bg-white/10'
-            : 'border-mist text-navy-800 hover:bg-black/5 dark:border-white/15 dark:text-porcelain dark:hover:bg-white/10'
+            : 'border-stone text-charcoal-800 hover:bg-black/5 dark:border-white/15 dark:text-ivory dark:hover:bg-white/10'
         }`}
       >
         <Accessibility size={17} aria-hidden="true" />
@@ -56,9 +56,9 @@ export default function AccessibilityMenu({ overHero = false, className = '' }) 
       {open && (
         <div
           id="accessibility-panel"
-          className="absolute end-0 z-50 mt-2 w-64 rounded-card border border-mist bg-white p-4 text-navy-950 shadow-glass dark:border-white/10 dark:bg-navy-950 dark:text-porcelain"
+          className="absolute end-0 z-50 mt-2 w-64 rounded-card border border-stone bg-white p-4 text-charcoal-950 shadow-glass dark:border-white/10 dark:bg-charcoal-950 dark:text-ivory"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-800/70 dark:text-brass-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-charcoal-800/80 dark:text-gold-300">
             {t('a11y.textSize')}
           </p>
           <div className="mt-2 grid grid-cols-3 gap-1.5" role="group" aria-label={t('a11y.textSize')}>
@@ -72,8 +72,8 @@ export default function AccessibilityMenu({ overHero = false, className = '' }) 
                   aria-pressed={active}
                   className={`flex min-h-[44px] flex-col items-center justify-center rounded-control border text-xs font-medium transition-colors ${
                     active
-                      ? 'border-navy-950 bg-navy-950 text-porcelain'
-                      : 'border-mist bg-porcelain text-navy-800 hover:border-navy-950/40'
+                      ? 'border-charcoal-950 bg-charcoal-950 text-ivory'
+                      : 'border-stone bg-white text-charcoal-800 hover:border-charcoal-950/40'
                   }`}
                 >
                   <span aria-hidden="true" className={option.size}>
@@ -85,7 +85,7 @@ export default function AccessibilityMenu({ overHero = false, className = '' }) 
             })}
           </div>
 
-          <div className="mt-4 flex items-center justify-between gap-3 border-t border-mist pt-3">
+          <div className="mt-4 flex items-center justify-between gap-3 border-t border-stone pt-3">
             <span className="text-sm font-medium">{t('a11y.highContrast')}</span>
             <button
               type="button"
@@ -94,7 +94,7 @@ export default function AccessibilityMenu({ overHero = false, className = '' }) 
               onClick={toggleHighContrast}
               aria-label={t('a11y.highContrast')}
               className={`flex h-6 w-11 shrink-0 items-center rounded-full border p-0.5 transition-colors ${
-                highContrast ? 'border-navy-950 bg-navy-950' : 'border-navy-950/25 bg-mist'
+                highContrast ? 'border-charcoal-950 bg-charcoal-950' : 'border-charcoal-950/25 bg-ivory'
               }`}
             >
               <span
@@ -102,7 +102,7 @@ export default function AccessibilityMenu({ overHero = false, className = '' }) 
                   highContrast ? 'translate-x-5' : 'translate-x-0'
                 }`}
               >
-                {highContrast && <Check size={10} className="text-navy-950" aria-hidden="true" />}
+                {highContrast && <Check size={10} className="text-charcoal-950" aria-hidden="true" />}
               </span>
             </button>
           </div>

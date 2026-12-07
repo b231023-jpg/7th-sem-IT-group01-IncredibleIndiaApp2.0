@@ -40,7 +40,7 @@ export default function ReportDialog({ open, targetType, targetId, onClose }) {
   return (
     <dialog
       ref={dialogRef}
-      className="m-auto w-[min(94vw,32rem)] rounded-card border border-mist bg-white p-0 text-navy-950 shadow-glass backdrop:bg-navy-950/70 dark:border-white/10 dark:bg-navy-950 dark:text-porcelain"
+      className="m-auto w-[min(94vw,32rem)] rounded-card border border-stone bg-white p-0 text-charcoal-950 shadow-glass backdrop:bg-charcoal-950/70 dark:border-white/10 dark:bg-charcoal-950 dark:text-ivory"
       aria-label={t('community.report.title')}
       onCancel={(event) => {
         event.preventDefault();
@@ -58,7 +58,7 @@ export default function ReportDialog({ open, targetType, targetId, onClose }) {
             <X size={18} aria-hidden="true" />
           </button>
         </div>
-        <p className="mt-2 text-sm text-navy-800/70 dark:text-porcelain/80">{t('community.report.intro')}</p>
+        <p className="mt-2 text-sm text-charcoal-800/80 dark:text-ivory/80">{t('community.report.intro')}</p>
 
         <label className="mt-5 block text-sm font-medium" htmlFor="report-reason">
           {t('community.report.reason')}

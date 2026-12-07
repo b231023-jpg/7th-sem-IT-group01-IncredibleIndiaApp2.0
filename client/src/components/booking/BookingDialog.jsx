@@ -88,12 +88,12 @@ export default function BookingDialog({ open, onClose, mode, item }) {
   return (
     <dialog
       ref={dialogRef}
-      className="m-auto w-[min(94vw,34rem)] rounded-card border border-mist bg-porcelain p-0 text-navy-950 shadow-glass backdrop:bg-navy-950/70 dark:border-white/10 dark:bg-navy-950 dark:text-porcelain"
+      className="m-auto w-[min(94vw,34rem)] rounded-card border border-stone bg-white p-0 text-charcoal-950 shadow-glass backdrop:bg-charcoal-950/70 dark:border-white/10 dark:bg-charcoal-950 dark:text-ivory"
       aria-labelledby="booking-dialog-title"
       onCancel={(event) => { event.preventDefault(); close(); }}
       onClose={close}
     >
-      <div className="flex items-start justify-between gap-4 border-b border-mist p-5 dark:border-white/10">
+      <div className="flex items-start justify-between gap-4 border-b border-stone p-5 dark:border-white/10">
         <div>
           <p className="eyebrow">{isGuide ? t('guideBooking.eyebrow') : t('bookings.eyebrow')}</p>
           <h2 id="booking-dialog-title" className="mt-1 font-display text-2xl font-semibold">
@@ -108,24 +108,24 @@ export default function BookingDialog({ open, onClose, mode, item }) {
       <div className="max-h-[75vh] overflow-y-auto p-5">
         {!token ? (
           <div className="space-y-4">
-            <p className="text-sm leading-6 text-navy-900/70 dark:text-porcelain/80">{t('bookings.loginRequired')}</p>
+            <p className="text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">{t('bookings.loginRequired')}</p>
             <Link to="/login" className="btn-primary" onClick={close}>{t('nav.login')}</Link>
           </div>
         ) : created ? (
           <div className="space-y-5">
             <div className="flex items-start gap-3 rounded-control border border-sage-500/30 bg-sage-50 p-4 dark:bg-sage-500/10">
-              <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-sage-600 dark:text-sage-300" aria-hidden="true" />
+              <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-success-700 dark:text-success-300" aria-hidden="true" />
               <div>
                 <p className="text-sm font-semibold">
                   {isGuide ? t('guideBooking.requestedStatus') : t('bookings.pendingStatus')}
                 </p>
-                <p className="mt-1 text-sm leading-6 text-navy-900/65 dark:text-porcelain/80">
+                <p className="mt-1 text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">
                   {isGuide ? t('guideBooking.requestedBody') : t('bookings.pendingBody')}
                 </p>
               </div>
             </div>
 
-            <dl className="space-y-2 rounded-control border border-mist p-4 text-sm dark:border-white/10">
+            <dl className="space-y-2 rounded-control border border-stone p-4 text-sm dark:border-white/10">
               <div className="flex justify-between gap-3"><dt className="opacity-60">{t('bookings.travelDate')}</dt><dd className="font-semibold">{created.travelDate?.slice(0, 10)}</dd></div>
               <div className="flex justify-between gap-3"><dt className="opacity-60">{t('bookings.travelers')}</dt><dd className="font-semibold">{created.travelers}</dd></div>
               <div className="flex justify-between gap-3"><dt className="opacity-60">{t('bookings.amount')}</dt><dd className="font-semibold">{isGuide && created.amountINR === 0 ? t('guideBooking.feeOnRequest') : formatINR(created.amountINR)}</dd></div>
@@ -141,14 +141,14 @@ export default function BookingDialog({ open, onClose, mode, item }) {
                   />
                 </div>
               ) : (
-                <div className="rounded-control border border-brass-500/35 bg-brass-50 p-4 text-xs leading-5 text-navy-900/75 dark:bg-brass-500/10 dark:text-porcelain/75">
+                <div className="rounded-control border border-gold-500/35 bg-gold-50 p-4 text-xs leading-5 text-charcoal-800/80 dark:bg-gold-500/10 dark:text-ivory/75">
                   {t('bookings.paymentNotConfigured')}
                 </div>
               )
             )}
 
             {isGuide && created.amountINR > 0 && (
-              <p className="text-xs leading-5 text-navy-900/65 dark:text-porcelain/80">
+              <p className="text-xs leading-5 text-charcoal-800/80 dark:text-ivory/80">
                 {t('guideBooking.feeNote', { amount: formatINR(created.amountINR) })}
               </p>
             )}
@@ -160,7 +160,7 @@ export default function BookingDialog({ open, onClose, mode, item }) {
           </div>
         ) : (
           <form onSubmit={submit} className="space-y-4">
-            <div className="rounded-control bg-mist/60 p-3 text-sm dark:bg-white/5">
+            <div className="rounded-control bg-ivory/60 p-3 text-sm dark:bg-white/5">
               <p className="font-medium">
                 {isGuide
                   ? unitPrice > 0
@@ -197,7 +197,7 @@ export default function BookingDialog({ open, onClose, mode, item }) {
             </label>
 
             {isGuide && unavailableDates.length > 0 && (
-              <p className="rounded-control border border-brass-500/30 bg-brass-50 p-3 text-xs leading-5 dark:bg-brass-500/10">
+              <p className="rounded-control border border-gold-500/30 bg-gold-50 p-3 text-xs leading-5 dark:bg-gold-500/10">
                 {t('guideBooking.unavailableDates', { dates: unavailableDates.slice(0, 6).join(', ') })}
               </p>
             )}

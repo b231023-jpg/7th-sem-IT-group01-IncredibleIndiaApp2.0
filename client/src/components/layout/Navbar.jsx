@@ -33,8 +33,8 @@ export default function Navbar() {
   const navLinkClass = ({ isActive }) =>
     `relative px-1 py-2 text-sm font-medium transition-colors ${
       isActive
-        ? 'text-brass-300'
-        : 'text-porcelain/90 hover:text-porcelain'
+        ? 'text-gold-300'
+        : 'text-ivory/90 hover:text-ivory'
     }`;
 
   const links = [
@@ -57,17 +57,17 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 border-b border-white/10 bg-navy-950 text-porcelain shadow-sm"
+      className="sticky top-0 z-40 border-b border-white/10 bg-charcoal-950 text-ivory shadow-sm"
     >
       <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="flex items-center gap-2 font-display text-lg font-semibold text-porcelain transition-colors"
+          className="flex items-center gap-2 font-display text-lg font-semibold text-ivory transition-colors"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brass-500 text-navy-950">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold-500 text-charcoal-950">
             <Compass size={18} />
           </span>
-          Incredible <span className="text-brass-300">India</span>
+          Incredible <span className="text-gold-300">India</span>
         </Link>
 
         <div className="hidden items-center gap-5 lg:flex">
@@ -77,7 +77,7 @@ export default function Navbar() {
                 <>
                   {link.label}
                   {isActive && (
-                    <span className="absolute -bottom-0.5 left-0 right-0 h-0.5 rounded-full bg-brass-500" />
+                    <span className="absolute -bottom-0.5 left-0 right-0 h-0.5 rounded-full bg-gold-500" />
                   )}
                 </>
               )}
@@ -98,9 +98,9 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setProfileOpen((o) => !o)}
-                className="flex items-center gap-2 rounded-full border border-white/30 py-1.5 ps-1.5 pe-3 text-porcelain transition-colors hover:bg-white/10"
+                className="flex items-center gap-2 rounded-full border border-white/30 py-1.5 ps-1.5 pe-3 text-ivory transition-colors hover:bg-white/10"
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brass-500 text-sm font-semibold text-navy-900">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gold-500 text-sm font-semibold text-charcoal-900">
                   {user?.name?.[0]?.toUpperCase() || 'U'}
                 </span>
                 <span className="text-sm font-medium">{user?.name?.split(' ')[0]}</span>
@@ -142,7 +142,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="text-porcelain transition-colors lg:hidden"
+          className="text-ivory transition-colors lg:hidden"
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
@@ -160,7 +160,7 @@ export default function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden bg-navy-900 text-porcelain lg:hidden"
+            className="overflow-hidden bg-charcoal-900 text-ivory lg:hidden"
           >
             <div className="flex flex-col gap-1 px-4 pb-4">
               {links.map((link) => (

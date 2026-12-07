@@ -1,3 +1,4 @@
+import ScrollTitle from '../components/common/ScrollTitle';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -65,11 +66,11 @@ export default function SharedTrip() {
 
   return (
     <div className="pb-16">
-      <section className="bg-navy-950 py-12 text-porcelain sm:py-16">
+      <section className="border-b border-stone bg-ivory py-12 text-charcoal-950 dark:border-white/10 dark:bg-charcoal-950 dark:text-ivory sm:py-16">
         <div className="page-shell mx-auto max-w-4xl">
-          <p className="eyebrow !text-brass-300">{t('sharedTrip.eyebrow')}</p>
-          <h1 className="display-title mt-3">{trip.title}</h1>
-          <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-porcelain/85">
+          <p className="eyebrow">{t('sharedTrip.eyebrow')}</p>
+          <ScrollTitle as="h1" className="display-title mt-3">{trip.title}</ScrollTitle>
+          <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-charcoal-800/80 dark:text-ivory/85">
             <span className="inline-flex items-center gap-1.5"><MapPin size={14} aria-hidden="true" /> {trip.destinationName}</span>
             <span className="inline-flex items-center gap-1.5"><Calendar size={14} aria-hidden="true" /> {t('tripDetails.daysCount', { count: trip.itinerary?.length || 0 })}</span>
             {trip.startDate && (
@@ -79,10 +80,10 @@ export default function SharedTrip() {
             <span className="inline-flex items-center gap-1.5"><Wallet size={14} aria-hidden="true" /> {formatINR(trip.estimatedTotalCostINR)} {t('sharedTrip.estimated')}</span>
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-control border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-control border border-stone bg-white px-3 py-1.5 text-xs font-semibold dark:border-white/15 dark:bg-white/10">
               <Globe2 size={13} aria-hidden="true" /> {t('sharedTrip.readOnly')}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-control border border-white/15 bg-white/10 px-3 py-1.5 text-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-control border border-stone bg-white px-3 py-1.5 text-xs dark:border-white/15 dark:bg-white/10">
               <ShieldCheck size={13} aria-hidden="true" />
               {sharing.visibility === 'private' ? t('share.privateOption') : t('share.linkOption')}
             </span>
@@ -91,25 +92,25 @@ export default function SharedTrip() {
       </section>
 
       <main className="page-shell mx-auto max-w-4xl">
-        <p className="mt-6 rounded-control border border-mist bg-white p-4 text-sm leading-6 text-navy-800/70 dark:border-white/10 dark:bg-white/[0.04] dark:text-porcelain/80">
+        <p className="mt-6 rounded-control border border-stone bg-white p-4 text-sm leading-6 text-charcoal-800/80 dark:border-white/10 dark:bg-white/[0.04] dark:text-ivory/80">
           {t('sharedTrip.subtitle')} {t('sharedTrip.privacyNote')}
         </p>
 
         {trip.safetyNotes && (
-          <section className="mt-6 rounded-card border border-brass-400/30 bg-brass-50 p-5 text-sm leading-6 dark:bg-brass-500/10" aria-labelledby="shared-safety">
-            <h2 id="shared-safety" className="flex items-center gap-2 font-display text-lg font-semibold">
+          <section className="mt-6 rounded-card border border-gold-400/30 bg-gold-50 p-5 text-sm leading-6 dark:bg-gold-500/10" aria-labelledby="shared-safety">
+            <ScrollTitle as="h2" id="shared-safety" className="flex items-center gap-2 font-display text-lg font-semibold">
               <ShieldCheck size={17} aria-hidden="true" /> {t('sharedTrip.safetyNotes')}
-            </h2>
-            <p className="mt-2 text-navy-800/75 dark:text-porcelain/75">{trip.safetyNotes}</p>
+            </ScrollTitle>
+            <p className="mt-2 text-charcoal-800/80 dark:text-ivory/75">{trip.safetyNotes}</p>
           </section>
         )}
 
         <ItineraryTimeline trip={trip} />
 
-        <section className="mt-10 flex flex-col items-center justify-between gap-4 rounded-card bg-navy-950 p-6 text-porcelain sm:flex-row">
+        <section className="mt-10 flex flex-col items-center justify-between gap-4 rounded-card border border-stone bg-ivory p-6 text-charcoal-950 dark:border-white/10 dark:bg-charcoal-900 dark:text-ivory sm:flex-row">
           <div>
             <p className="font-display text-xl font-semibold">{t('sharedTrip.title')}</p>
-            <p className="mt-1 text-sm text-porcelain/85">{t('common.tagline')}</p>
+            <p className="mt-1 text-sm text-charcoal-800/80 dark:text-ivory/85">{t('common.tagline')}</p>
           </div>
           <Link to="/planner" className="btn-accent shrink-0">
             <Compass size={16} aria-hidden="true" /> {t('sharedTrip.planOwn')}

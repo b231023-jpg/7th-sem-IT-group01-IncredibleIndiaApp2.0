@@ -1,3 +1,4 @@
+import ScrollTitle from '../components/common/ScrollTitle';
 import { useEffect, useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, useInView, animate, AnimatePresence, useReducedMotion } from 'framer-motion';
@@ -220,14 +221,14 @@ function JourneyRail() {
           <button key={stage.id} type="button" onClick={() => goTo(stage.id)} className="group flex items-center gap-2" aria-label={`Jump to ${stage.label}`}>
             <span
               className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-medium opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100 ${
-                isActive ? 'bg-navy-900 text-white dark:bg-white dark:text-navy-900' : 'bg-white text-navy-900 dark:bg-navy-800 dark:text-white'
+                isActive ? 'bg-charcoal-900 text-white dark:bg-white dark:text-charcoal-900' : 'bg-white text-charcoal-900 dark:bg-charcoal-800 dark:text-white'
               }`}
             >
               {stage.label}
             </span>
             <span
               className={`h-2 w-2 rounded-full transition-all duration-300 ${
-                isActive ? 'scale-125 bg-brass-500 ring-4 ring-brass-500/25' : 'bg-navy-900/25 dark:bg-white/30'
+                isActive ? 'scale-125 bg-gold-500 ring-4 ring-gold-500/25' : 'bg-charcoal-900/25 dark:bg-white/30'
               }`}
             />
           </button>
@@ -249,12 +250,12 @@ function ItineraryPreview() {
     <motion.div
       className="card overflow-hidden p-0"
     >
-      <div className="flex items-center justify-between border-b border-mist px-5 py-3 dark:border-white/10">
+      <div className="flex items-center justify-between border-b border-stone px-5 py-3 dark:border-white/10">
         <div>
           <p className="text-sm font-semibold">{SAMPLE_ITINERARY.destination}</p>
-          <p className="text-xs text-navy-900/65 dark:text-porcelain/80">{SAMPLE_ITINERARY.travelers}</p>
+          <p className="text-xs text-charcoal-800/80 dark:text-ivory/80">{SAMPLE_ITINERARY.travelers}</p>
         </div>
-        <span className="chip !border-sage-500/30 !text-sage-700 dark:!text-sage-300">Sample plan</span>
+        <span className="chip !border-sage-500/30 !text-charcoal-700 dark:!text-sage-300">Sample plan</span>
       </div>
 
       <div className="flex gap-1.5 px-5 pt-4">
@@ -265,8 +266,8 @@ function ItineraryPreview() {
             onClick={() => setActiveDay(i)}
             className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
               activeDay === i
-                ? 'bg-navy-800 text-brass-300 dark:bg-brass-500 dark:text-navy-900'
-                : 'bg-black/5 text-navy-900/65 hover:bg-black/10 dark:bg-white/10 dark:text-porcelain/80 dark:hover:bg-white/15'
+                ? 'bg-charcoal-800 text-gold-300 dark:bg-gold-500 dark:text-charcoal-900'
+                : 'bg-black/5 text-charcoal-800/80 hover:bg-black/10 dark:bg-white/10 dark:text-ivory/80 dark:hover:bg-white/15'
             }`}
           >
             {d.label}
@@ -282,26 +283,26 @@ function ItineraryPreview() {
           className="space-y-3 px-5 py-4"
         >
           <div className="flex items-start gap-2.5 text-sm">
-            <BedDouble size={16} className="mt-0.5 shrink-0 text-brass-700" />
-            <span className="text-navy-900/75 dark:text-porcelain/75">{day.stay}</span>
+            <BedDouble size={16} className="mt-0.5 shrink-0 text-charcoal-700" />
+            <span className="text-charcoal-800/80 dark:text-ivory/75">{day.stay}</span>
           </div>
           <div className="flex items-start gap-2.5 text-sm">
-            <MapPinned size={16} className="mt-0.5 shrink-0 text-brass-700" />
-            <span className="text-navy-900/75 dark:text-porcelain/75">{day.activities}</span>
+            <MapPinned size={16} className="mt-0.5 shrink-0 text-charcoal-700" />
+            <span className="text-charcoal-800/80 dark:text-ivory/75">{day.activities}</span>
           </div>
           <div className="flex items-start gap-2.5 text-sm">
-            <UtensilsCrossed size={16} className="mt-0.5 shrink-0 text-brass-700" />
-            <span className="text-navy-900/75 dark:text-porcelain/75">{day.food}</span>
+            <UtensilsCrossed size={16} className="mt-0.5 shrink-0 text-charcoal-700" />
+            <span className="text-charcoal-800/80 dark:text-ivory/75">{day.food}</span>
           </div>
         </motion.div>
       </AnimatePresence>
 
-      <div className="flex items-center justify-between border-t border-mist px-5 py-3 dark:border-white/10">
-        <span className="text-xs text-navy-900/65 dark:text-porcelain/80">Estimated total cost</span>
-        <span className="font-display text-base font-semibold text-sage-600 dark:text-sage-300">{SAMPLE_ITINERARY.estCost}</span>
+      <div className="flex items-center justify-between border-t border-stone px-5 py-3 dark:border-white/10">
+        <span className="text-xs text-charcoal-800/80 dark:text-ivory/80">Estimated total cost</span>
+        <span className="font-display text-base font-semibold text-charcoal-700 dark:text-sage-300">{SAMPLE_ITINERARY.estCost}</span>
       </div>
-      <div className="flex items-start gap-2 bg-brass-50 px-5 py-3 text-xs text-navy-900/70 dark:bg-brass-500/10 dark:text-porcelain/80">
-        <ShieldCheck size={14} className="mt-0.5 shrink-0 text-brass-700 dark:text-brass-300" />
+      <div className="flex items-start gap-2 bg-gold-50 px-5 py-3 text-xs text-charcoal-800/80 dark:bg-gold-500/10 dark:text-ivory/80">
+        <ShieldCheck size={14} className="mt-0.5 shrink-0 text-charcoal-700 dark:text-gold-300" />
         {SAMPLE_ITINERARY.safetyTip}
       </div>
     </motion.div>
@@ -358,7 +359,7 @@ export default function Home() {
       <CinematicHero />
 
       {/* ============ DISCOVERY BAR ============ */}
-      <section className="relative z-10 border-b border-mist bg-porcelain dark:border-white/10 dark:bg-navy-950">
+      <section className="relative z-10 border-b border-stone bg-white dark:border-white/10 dark:bg-charcoal-950">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,28rem)_1fr] lg:items-center lg:gap-10 lg:px-8">
           <div className="relative">
             <form
@@ -366,12 +367,12 @@ export default function Home() {
                 e.preventDefault();
                 navigate(`/explore?search=${encodeURIComponent(search)}`);
               }}
-              className="flex items-center gap-2 rounded-control border border-mist bg-white p-2 shadow-raise shadow-navy-950/5 dark:border-white/15 dark:bg-navy-900"
+              className="flex items-center gap-2 rounded-control border border-stone bg-white p-2 shadow-raise shadow-charcoal-950/5 dark:border-white/15 dark:bg-charcoal-900"
             >
               <label htmlFor="home-destination-search" className="sr-only">
                 {t('home.searchPlaceholder')}
               </label>
-              <Search size={18} className="ms-2 shrink-0 text-navy-950/65 dark:text-porcelain/80" aria-hidden="true" />
+              <Search size={18} className="ms-2 shrink-0 text-charcoal-800/80 dark:text-ivory/80" aria-hidden="true" />
               <input
                 id="home-destination-search"
                 value={search}
@@ -379,7 +380,7 @@ export default function Home() {
                 onFocus={() => setSearchFocused(true)}
                 onBlur={() => setTimeout(() => setSearchFocused(false), 150)}
                 placeholder={t('home.searchPlaceholder')}
-                className="min-w-0 flex-1 bg-transparent py-2 text-sm text-navy-950 placeholder:text-navy-800/75 focus:outline-none dark:text-porcelain dark:placeholder:text-porcelain/75"
+                className="min-w-0 flex-1 bg-transparent py-2 text-sm text-charcoal-950 placeholder:text-charcoal-800/80 focus:outline-none dark:text-ivory dark:placeholder:text-ivory/75"
               />
               <button type="submit" className="btn-primary !px-4 !py-2.5">
                 {t('common.search')}
@@ -390,9 +391,9 @@ export default function Home() {
                 <motion.div
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-card border border-mist bg-white p-2 shadow-glass dark:border-white/15 dark:bg-navy-900"
+                  className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-card border border-stone bg-white p-2 shadow-glass dark:border-white/15 dark:bg-charcoal-900"
                 >
-                  <p className="px-3 py-1.5 text-xs font-medium uppercase tracking-wide text-navy-950/65 dark:text-porcelain/80">
+                  <p className="px-3 py-1.5 text-xs font-medium uppercase tracking-wide text-charcoal-800/80 dark:text-ivory/80">
                     {t('home.popularSearches')}
                   </p>
                   {SEARCH_SUGGESTIONS.map((suggestion) => (
@@ -400,9 +401,9 @@ export default function Home() {
                       key={suggestion}
                       type="button"
                       onClick={() => navigate(`/explore?search=${encodeURIComponent(suggestion)}`)}
-                      className="flex w-full items-center gap-2 rounded-control px-3 py-2 text-start text-sm text-navy-950/80 transition-colors hover:bg-black/5 dark:text-porcelain/80 dark:hover:bg-white/10"
+                      className="flex w-full items-center gap-2 rounded-control px-3 py-2 text-start text-sm text-charcoal-950/80 transition-colors hover:bg-black/5 dark:text-ivory/80 dark:hover:bg-white/10"
                     >
-                      <Search size={13} className="text-navy-950/65 dark:text-porcelain/80" aria-hidden="true" />
+                      <Search size={13} className="text-charcoal-800/80 dark:text-ivory/80" aria-hidden="true" />
                       {suggestion}
                     </button>
                   ))}
@@ -413,8 +414,8 @@ export default function Home() {
 
           <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
             {TRUST_STRIP.map(({ icon: Icon, key }) => (
-              <span key={key} className="flex items-center gap-2 text-xs font-medium text-navy-950/65 dark:text-porcelain/80 sm:text-sm">
-                <Icon size={15} className="shrink-0 text-brass-700 dark:text-brass-300" aria-hidden="true" />
+              <span key={key} className="flex items-center gap-2 text-xs font-medium text-charcoal-800/80 dark:text-ivory/80 sm:text-sm">
+                <Icon size={15} className="shrink-0 text-charcoal-700 dark:text-gold-300" aria-hidden="true" />
                 {t(`home.${key}`)}
               </span>
             ))}
@@ -423,23 +424,23 @@ export default function Home() {
       </section>
 
       {/* ============ STATS ============ */}
-      <div className="relative border-t border-mist bg-white dark:border-white/10 dark:bg-white/[0.02]">
+      <div className="relative border-t border-stone bg-white dark:border-white/10 dark:bg-white/[0.02]">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 lg:grid-cols-4 lg:px-8">
           <div className="text-center">
             <AnimatedNumber value={10000} suffix="+" />
-            <p className="mt-1 text-sm text-navy-900/65 dark:text-porcelain/80">{t('home.statsDestinations')}</p>
+            <p className="mt-1 text-sm text-charcoal-800/80 dark:text-ivory/80">{t('home.statsDestinations')}</p>
           </div>
           <div className="text-center">
             <AnimatedNumber value={25000} suffix="+" />
-            <p className="mt-1 text-sm text-navy-900/65 dark:text-porcelain/80">{t('home.statsExperiences')}</p>
+            <p className="mt-1 text-sm text-charcoal-800/80 dark:text-ivory/80">{t('home.statsExperiences')}</p>
           </div>
           <div className="text-center">
             <AnimatedNumber value={50000} suffix="+" />
-            <p className="mt-1 text-sm text-navy-900/65 dark:text-porcelain/80">{t('home.statsTravelers')}</p>
+            <p className="mt-1 text-sm text-charcoal-800/80 dark:text-ivory/80">{t('home.statsTravelers')}</p>
           </div>
           <div className="text-center">
             <span className="font-display text-4xl font-semibold sm:text-5xl">AI</span>
-            <p className="mt-1 text-sm text-navy-900/65 dark:text-porcelain/80">{t('home.statsAI')}</p>
+            <p className="mt-1 text-sm text-charcoal-800/80 dark:text-ivory/80">{t('home.statsAI')}</p>
           </div>
         </div>
       </div>
@@ -450,16 +451,16 @@ export default function Home() {
         className="relative overflow-hidden bg-cover bg-[position:20%_60%] py-16 sm:bg-center sm:py-20 lg:py-24"
         style={{ backgroundImage: `url(${MOOD_BACKGROUND})` }}
       >
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-porcelain/30" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-ivory/30" aria-hidden="true" />
         <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 text-center sm:mb-12">
-            <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-brass-700">
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal-700">
               <Compass size={13} aria-hidden="true" /> Start with a feeling, not a form
             </p>
-            <h2 id="travel-mood-heading" className="mt-3 font-display text-3xl font-semibold text-navy-950 sm:text-4xl">
+            <ScrollTitle as="h2" id="travel-mood-heading" className="mt-3 font-display text-3xl font-semibold text-charcoal-950 sm:text-4xl">
               What's your travel mood?
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-navy-800/80">
+            </ScrollTitle>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-charcoal-800/80">
               Pick a mood and we'll surface destinations that actually match it — no generic top-10 lists.
             </p>
           </div>
@@ -486,13 +487,13 @@ export default function Home() {
                   aria-pressed={selected}
                   whileHover={{ y: -4 }}
                   whileTap={{ scale: 0.98 }}
-                  className="group flex flex-col items-center gap-3 rounded-2xl p-1 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-brass-500 focus-visible:ring-offset-4 focus-visible:ring-offset-porcelain"
+                  className="group flex flex-col items-center gap-3 rounded-2xl p-1 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
                 >
                   <span
-                    className={`relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-porcelain shadow-[0_12px_30px_-16px_rgba(15,35,64,0.55)] transition-all duration-300 sm:h-28 sm:w-28 lg:h-32 lg:w-32 ${
+                    className={`relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-white shadow-[0_12px_30px_-16px_rgba(15,35,64,0.55)] transition-all duration-300 sm:h-28 sm:w-28 lg:h-32 lg:w-32 ${
                       selected
-                        ? 'border-brass-500 ring-2 ring-brass-500/30'
-                        : 'border-brass-300/80 group-hover:border-brass-500 group-hover:shadow-[0_18px_38px_-16px_rgba(15,35,64,0.6)]'
+                        ? 'border-gold-500 ring-2 ring-gold-500/30'
+                        : 'border-gold-300/80 group-hover:border-gold-500 group-hover:shadow-[0_18px_38px_-16px_rgba(15,35,64,0.6)]'
                     }`}
                   >
                     {image ? (
@@ -507,13 +508,13 @@ export default function Home() {
                     ) : (
                       <span className="text-4xl" aria-hidden="true">{m.emoji}</span>
                     )}
-                    <span className="absolute bottom-1 end-1 flex h-7 w-7 items-center justify-center rounded-full border border-porcelain/90 bg-brass-500 text-navy-950 shadow-sm">
+                    <span className="absolute bottom-1 end-1 flex h-7 w-7 items-center justify-center rounded-full border border-ivory/90 bg-gold-500 text-charcoal-950 shadow-sm">
                       <Icon size={14} strokeWidth={2} aria-hidden="true" />
                     </span>
                   </span>
                   <span
                     className={`text-sm font-semibold transition-colors ${
-                      selected ? 'text-brass-700' : 'text-navy-950 group-hover:text-brass-700'
+                      selected ? 'text-charcoal-700' : 'text-charcoal-950 group-hover:text-charcoal-700'
                     }`}
                   >
                     {m.label}
@@ -529,8 +530,8 @@ export default function Home() {
       <section className="py-16">
         <div className="mx-auto flex max-w-7xl items-end justify-between px-4 sm:px-6 lg:px-8">
           <div>
-            <h2 className="font-display text-2xl font-semibold sm:text-3xl">{t('home.sectionTrending')}</h2>
-            <p className="mt-1 text-sm text-navy-900/65 dark:text-porcelain/80">Where everyone's headed right now.</p>
+            <ScrollTitle as="h2" className="font-display text-2xl font-semibold sm:text-3xl">{t('home.sectionTrending')}</ScrollTitle>
+            <p className="mt-1 text-sm text-charcoal-800/80 dark:text-ivory/80">Where everyone's headed right now.</p>
           </div>
           <div className="hidden items-center gap-2 sm:flex">
             <button type="button" onClick={() => scrollBy(-1)} className="btn-ghost !p-2.5" aria-label="Scroll left">
@@ -539,7 +540,7 @@ export default function Home() {
             <button type="button" onClick={() => scrollBy(1)} className="btn-ghost !p-2.5" aria-label="Scroll right">
               <ChevronRight size={18} />
             </button>
-            <Link to="/explore" className="ms-2 text-sm font-medium text-brass-700 hover:underline dark:text-brass-300">
+            <Link to="/explore" className="ms-2 text-sm font-medium text-charcoal-700 hover:underline dark:text-gold-300">
               {t('common.viewAll')}
             </Link>
           </div>
@@ -559,7 +560,7 @@ export default function Home() {
           )}
         </div>
         <div className="mt-2 px-4 text-center sm:hidden">
-          <Link to="/explore" className="text-sm font-medium text-brass-700 hover:underline dark:text-brass-300">
+          <Link to="/explore" className="text-sm font-medium text-charcoal-700 hover:underline dark:text-gold-300">
             {t('common.viewAll')}
           </Link>
         </div>
@@ -568,16 +569,16 @@ export default function Home() {
       {/* ============ AI PLANNER FEATURE ============ */}
       <section id="plan" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="card relative overflow-hidden p-8 sm:p-12">
-          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-brass-500/10 blur-3xl" />
+          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gold-500/10 blur-3xl" />
           <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
             <div>
               <span className="chip">
                 <Sparkles size={13} /> The core feature
               </span>
-              <h2 className="mt-4 font-display text-2xl font-semibold sm:text-3xl">
+              <ScrollTitle as="h2" className="mt-4 font-display text-2xl font-semibold sm:text-3xl">
                 Planning that understands you, not just your destination
-              </h2>
-              <p className="mt-3 text-navy-800/85 dark:text-porcelain/80">
+              </ScrollTitle>
+              <p className="mt-3 text-charcoal-800/85 dark:text-ivory/80">
                 Tell us your budget, dates, interests and who's coming. Incredible India builds a real day-by-day
                 itinerary with costs, timings and local recommendations in seconds — not a copy-pasted blog post.
               </p>
@@ -591,7 +592,7 @@ export default function Home() {
               </div>
             </div>
             <div>
-              <p className="mb-3 text-xs font-medium uppercase tracking-wide text-navy-800/80 dark:text-porcelain/80">
+              <p className="mb-3 text-xs font-medium uppercase tracking-wide text-charcoal-800/80 dark:text-ivory/80">
                 What the planner actually gives you
               </p>
               <ItineraryPreview />
@@ -604,11 +605,11 @@ export default function Home() {
       <section id="book" className="bg-sage-50/50 py-16 dark:bg-sage-500/5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col gap-2">
-            <span className="chip w-fit !border-sage-500/30 !text-sage-700 dark:!text-sage-300">
+            <span className="chip w-fit !border-sage-500/30 !text-charcoal-700 dark:!text-sage-300">
               <Leaf size={13} /> {t('home.hiddenGemsTitle')}
             </span>
-            <h2 className="font-display text-2xl font-semibold sm:text-3xl">Looking for something quieter?</h2>
-            <p className="max-w-2xl text-sm text-navy-800/85 dark:text-porcelain/80">{t('home.hiddenGemsSubtitle')}</p>
+            <ScrollTitle as="h2" className="font-display text-2xl font-semibold sm:text-3xl">Looking for something quieter?</ScrollTitle>
+            <p className="max-w-2xl text-sm text-charcoal-800/85 dark:text-ivory/80">{t('home.hiddenGemsSubtitle')}</p>
           </div>
           {!error && !hiddenGems && <SkeletonGrid count={3} className="lg:grid-cols-3" />}
           {!error && hiddenGems && (
@@ -627,10 +628,10 @@ export default function Home() {
           <span className="chip w-fit">
             <Users size={13} /> Travel like a local
           </span>
-          <h2 className="font-display text-2xl font-semibold sm:text-3xl">
+          <ScrollTitle as="h2" className="font-display text-2xl font-semibold sm:text-3xl">
             Food tours, craft workshops, village life — not just sightseeing
-          </h2>
-          <p className="max-w-2xl text-sm text-navy-800/85 dark:text-porcelain/80">
+          </ScrollTitle>
+          <p className="max-w-2xl text-sm text-charcoal-800/85 dark:text-ivory/80">
             Hosted by local guides and families, priced fairly, and bookable straight from the experience page.
           </p>
         </div>
@@ -644,23 +645,23 @@ export default function Home() {
           </div>
         )}
         <div className="mt-6 text-center">
-          <Link to="/experiences" className="text-sm font-medium text-brass-700 hover:underline dark:text-brass-300">
+          <Link to="/experiences" className="text-sm font-medium text-charcoal-700 hover:underline dark:text-gold-300">
             {t('common.viewAll')}
           </Link>
         </div>
       </section>
 
       {/* ============ TRAVEL WITH CONFIDENCE ============ */}
-      <section id="safely" className="border-y border-mist bg-mist/50 py-16 dark:border-white/10 dark:bg-white/[0.02]">
+      <section id="safely" className="border-y border-stone bg-ivory/50 py-16 dark:border-white/10 dark:bg-white/[0.02]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 max-w-2xl">
             <span className="chip">
               <ShieldCheck size={13} /> Travel with confidence
             </span>
-            <h2 className="mt-4 font-display text-2xl font-semibold sm:text-3xl">
+            <ScrollTitle as="h2" className="mt-4 font-display text-2xl font-semibold sm:text-3xl">
               Verified places, real safety information — no surprises
-            </h2>
-            <p className="mt-3 text-sm text-navy-800/85 dark:text-porcelain/80">
+            </ScrollTitle>
+            <p className="mt-3 text-sm text-charcoal-800/85 dark:text-ivory/80">
               We keep the claims here honest: everything below is a real, working part of the platform today.
             </p>
           </div>
@@ -670,13 +671,13 @@ export default function Home() {
                 key={c.title}
                 className="card flex flex-col p-5"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-navy-800 text-brass-400 dark:bg-white/10 dark:text-brass-300">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-charcoal-800 text-gold-400 dark:bg-white/10 dark:text-gold-300">
                   <c.icon size={18} />
                 </div>
                 <h3 className="mt-4 font-display text-base font-semibold">{c.title}</h3>
-                <p className="mt-2 flex-1 text-sm text-navy-800/85 dark:text-porcelain/80">{c.text}</p>
+                <p className="mt-2 flex-1 text-sm text-charcoal-800/85 dark:text-ivory/80">{c.text}</p>
                 {c.to && (
-                  <Link to={c.to} className="mt-4 flex items-center gap-1 text-sm font-medium text-brass-700 hover:underline dark:text-brass-300">
+                  <Link to={c.to} className="mt-4 flex items-center gap-1 text-sm font-medium text-charcoal-700 hover:underline dark:text-gold-300">
                     {c.cta} <ArrowRight size={14} />
                   </Link>
                 )}
@@ -693,8 +694,8 @@ export default function Home() {
             <span className="chip">
               <Wallet size={13} /> Smart budget planner
             </span>
-            <h2 className="mt-4 font-display text-2xl font-semibold sm:text-3xl">Know your trip before you go</h2>
-            <p className="mt-3 text-navy-900/65 dark:text-porcelain/80">
+            <ScrollTitle as="h2" className="mt-4 font-display text-2xl font-semibold sm:text-3xl">Know your trip before you go</ScrollTitle>
+            <p className="mt-3 text-charcoal-800/80 dark:text-ivory/80">
               Every AI-generated itinerary comes with a real cost breakdown — transport, stay, food, activities
               and a little cushion for shopping — not just a single guessed total.
             </p>
@@ -710,13 +711,13 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
           <div>
-            <span className="chip !border-sage-500/30 !text-sage-700 dark:!text-sage-300">
+            <span className="chip !border-sage-500/30 !text-charcoal-700 dark:!text-sage-300">
               <Leaf size={13} /> Sustainable tourism
             </span>
-            <h2 className="mt-4 font-display text-2xl font-semibold sm:text-3xl">
+            <ScrollTitle as="h2" className="mt-4 font-display text-2xl font-semibold sm:text-3xl">
               Travel better. Leave a smaller footprint.
-            </h2>
-            <p className="mt-3 text-navy-900/65 dark:text-porcelain/80">
+            </ScrollTitle>
+            <p className="mt-3 text-charcoal-800/80 dark:text-ivory/80">
               Every destination carries a sustainability score across environment, local economy, crowd
               management, waste and transport — so you can choose trips that are better for the places you visit.
             </p>
@@ -727,7 +728,7 @@ export default function Home() {
           <div className="card p-6">
             <div className="flex items-center justify-between">
               <span className="font-display text-lg font-semibold">Bhedaghat &amp; Dhuandhar Falls</span>
-              <span className="flex items-center gap-1 text-sage-600 dark:text-sage-300">
+              <span className="flex items-center gap-1 text-charcoal-700 dark:text-sage-300">
                 <Leaf size={14} /> 84/100
               </span>
             </div>
@@ -740,7 +741,7 @@ export default function Home() {
                 ['Transport', 76],
               ].map(([label, val]) => (
                 <div key={label}>
-                  <div className="mb-1 flex justify-between text-xs text-navy-900/65 dark:text-porcelain/80">
+                  <div className="mb-1 flex justify-between text-xs text-charcoal-800/80 dark:text-ivory/80">
                     <span>{label}</span>
                     <span>{val}</span>
                   </div>
@@ -766,8 +767,8 @@ export default function Home() {
             <span className="chip">
               <Store size={13} /> Support local
             </span>
-            <h2 className="mt-4 font-display text-2xl font-semibold sm:text-3xl">Support local. Travel further.</h2>
-            <p className="mt-3 text-navy-900/65 dark:text-porcelain/80">
+            <ScrollTitle as="h2" className="mt-4 font-display text-2xl font-semibold sm:text-3xl">Support local. Travel further.</ScrollTitle>
+            <p className="mt-3 text-charcoal-800/80 dark:text-ivory/80">
               Local guides, homestays, artisans and transport operators get their own listings and a provider
               dashboard for inquiries and analytics — not buried under national chains.
             </p>
@@ -777,18 +778,18 @@ export default function Home() {
           </div>
           <div className="card p-6">
             <p className="flex items-center gap-2 text-sm font-semibold">
-              <Clock size={15} className="text-brass-700" /> Also on our roadmap
+              <Clock size={15} className="text-charcoal-700" /> Also on our roadmap
             </p>
-            <p className="mt-1 text-xs text-navy-900/65 dark:text-porcelain/80">
+            <p className="mt-1 text-xs text-charcoal-800/80 dark:text-ivory/80">
               Being honest about what's built vs. what's next — these aren't live yet.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {ROADMAP_ITEMS.map((item) => (
                 <span
                   key={item.label}
-                  className="flex items-center gap-1.5 rounded-full border border-mist bg-black/[0.02] px-3 py-1.5 text-xs text-navy-900/70 dark:border-white/10 dark:bg-white/5 dark:text-porcelain/80"
+                  className="flex items-center gap-1.5 rounded-full border border-stone bg-black/[0.02] px-3 py-1.5 text-xs text-charcoal-800/80 dark:border-white/10 dark:bg-white/5 dark:text-ivory/80"
                 >
-                  <item.icon size={13} className="text-navy-900/65 dark:text-porcelain/80" />
+                  <item.icon size={13} className="text-charcoal-800/80 dark:text-ivory/80" />
                   {item.label}
                 </span>
               ))}
@@ -798,22 +799,22 @@ export default function Home() {
       </section>
 
       {/* ============ TESTIMONIALS ============ */}
-      <section id="memories" className="bg-navy-950 py-16 text-porcelain">
+      <section id="memories" className="bg-ivory py-16 text-charcoal-950 dark:bg-charcoal-950 dark:text-ivory">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center font-display text-2xl font-semibold sm:text-3xl">Real trips, real plans</h2>
-          <p className="mx-auto mt-2 max-w-lg text-center text-sm text-porcelain/85">
+          <ScrollTitle as="h2" className="text-center font-display text-2xl font-semibold sm:text-3xl">Real trips, real plans</ScrollTitle>
+          <p className="mx-auto mt-2 max-w-lg text-center text-sm text-charcoal-800/80 dark:text-ivory/85">
             Illustrative traveler stories from the Incredible India beta.
           </p>
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
             {TESTIMONIALS.map((t2) => (
               <motion.div
                 key={t2.name}
-                className="rounded-card border border-white/15 bg-navy-900 p-6"
+                className="rounded-card border border-stone bg-white p-6 dark:border-white/15 dark:bg-charcoal-900"
               >
-                <Quote size={20} className="text-brass-400" />
-                <p className="mt-3 text-sm text-porcelain/90">{t2.quote}</p>
+                <Quote size={20} className="text-gold-400" />
+                <p className="mt-3 text-sm text-charcoal-900 dark:text-ivory/90">{t2.quote}</p>
                 <p className="mt-4 text-sm font-semibold">{t2.name}</p>
-                <p className="text-xs text-porcelain/80">{t2.trip}</p>
+                <p className="text-xs text-charcoal-800/80 dark:text-ivory/80">{t2.trip}</p>
               </motion.div>
             ))}
           </div>
@@ -824,12 +825,12 @@ export default function Home() {
       <section className="relative overflow-hidden py-20">
         <div className="absolute inset-0">
           <Scene scene="lakePalace" image={HERO_BACKDROPS[4].src} className="h-full w-full" kenBurns>
-            <div className="absolute inset-0 bg-gradient-to-b from-navy-950/35 via-navy-950/55 to-navy-950/75" />
+            <div className="absolute inset-0 bg-gradient-to-b from-charcoal-950/70 via-charcoal-950/80 to-charcoal-950/90" />
           </Scene>
         </div>
-        <div className="relative mx-auto max-w-3xl px-4 text-center text-porcelain sm:px-6 lg:px-8">
-          <h2 className="font-display text-3xl font-semibold sm:text-4xl">Your next trip is one plan away</h2>
-          <p className="mt-3 text-porcelain/90">Free to plan. No generic checklists. Built for real Indian travel.</p>
+        <div className="relative mx-auto max-w-3xl px-4 text-center text-ivory sm:px-6 lg:px-8">
+          <ScrollTitle as="h2" className="font-display text-3xl font-semibold sm:text-4xl">Your next trip is one plan away</ScrollTitle>
+          <p className="mt-3 text-ivory/90">Free to plan. No generic checklists. Built for real Indian travel.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/planner" className="btn-accent">
               Plan my trip <ArrowRight size={16} />
@@ -838,7 +839,7 @@ export default function Home() {
               Create free account
             </Link>
           </div>
-          <div className="mt-10 flex flex-wrap justify-center gap-6 text-xs text-porcelain/85">
+          <div className="mt-10 flex flex-wrap justify-center gap-6 text-xs text-ivory/85">
             <span className="flex items-center gap-1.5"><ShieldCheck size={14} /> No spam, ever</span>
             <span className="flex items-center gap-1.5"><Wallet size={14} /> Free to plan</span>
             <span className="flex items-center gap-1.5"><MapPinned size={14} /> 20+ real destinations</span>
@@ -857,20 +858,20 @@ function BudgetPreviewCard() {
     ['Activities', 16, 'saffron'],
     ['Shopping / misc.', 10, 'jade'],
   ];
-  const barColor = { saffron: 'bg-brass-500', brand: 'bg-navy-700 dark:bg-navy-400', jade: 'bg-sage-500' };
+  const barColor = { saffron: 'bg-gold-500', brand: 'bg-charcoal-700 dark:bg-charcoal-400', jade: 'bg-sage-500' };
 
   return (
     <motion.div
       className="card p-6"
     >
       <div className="flex items-center justify-between">
-        <span className="text-sm text-navy-900/65 dark:text-porcelain/80">Sample 4-day trip · 2 travelers</span>
+        <span className="text-sm text-charcoal-800/80 dark:text-ivory/80">Sample 4-day trip · 2 travelers</span>
         <span className="font-display text-2xl font-semibold">₹18,500</span>
       </div>
       <div className="mt-5 space-y-3">
         {rows.map(([label, pct, color]) => (
           <div key={label}>
-            <div className="mb-1 flex justify-between text-xs text-navy-900/65 dark:text-porcelain/80">
+            <div className="mb-1 flex justify-between text-xs text-charcoal-800/80 dark:text-ivory/80">
               <span>{label}</span>
               <span>{pct}%</span>
             </div>
@@ -892,15 +893,15 @@ function BudgetPreviewCard() {
 function PlannerStep({ icon: Icon, step, title, text }) {
   return (
     <motion.div
-      className="flex items-start gap-4 rounded-card border border-mist bg-white/60 p-4 dark:border-white/10 dark:bg-white/5"
+      className="flex items-start gap-4 rounded-card border border-stone bg-white/60 p-4 dark:border-white/10 dark:bg-white/5"
     >
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy-800 text-brass-400 dark:bg-white/10 dark:text-brass-300">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-charcoal-800 text-gold-400 dark:bg-white/10 dark:text-gold-300">
         <Icon size={17} />
       </div>
       <div>
-        <p className="text-xs font-semibold text-brass-700 dark:text-brass-300">STEP {step}</p>
+        <p className="text-xs font-semibold text-charcoal-700 dark:text-gold-300">STEP {step}</p>
         <h3 className="font-display text-base font-semibold">{title}</h3>
-        <p className="mt-1 text-sm text-navy-900/65 dark:text-porcelain/80">{text}</p>
+        <p className="mt-1 text-sm text-charcoal-800/80 dark:text-ivory/80">{text}</p>
       </div>
     </motion.div>
   );

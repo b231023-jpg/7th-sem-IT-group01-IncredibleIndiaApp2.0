@@ -17,7 +17,7 @@ export default function IndiaStateMap({ availableStates = [], selectedState = ''
   return (
     <section className="card overflow-hidden" aria-labelledby="india-map-title">
       <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-center">
-        <div className="relative mx-auto w-full max-w-md rounded-card bg-mist/45 p-3 dark:bg-white/[0.03]">
+        <div className="relative mx-auto w-full max-w-md rounded-card bg-ivory/45 p-3 dark:bg-white/[0.03]">
           <svg
             viewBox={INDIA_MAP_VIEW_BOX}
             className="mx-auto h-[24rem] w-full sm:h-[30rem]"
@@ -47,16 +47,16 @@ export default function IndiaStateMap({ availableStates = [], selectedState = ''
                   onMouseLeave={() => setActiveState('')}
                   onFocus={() => setActiveState(state.name)}
                   onBlur={() => setActiveState('')}
-                  className={`stroke-porcelain stroke-[1.1] outline-none transition-colors duration-200 dark:stroke-navy-950 ${
+                  className={`stroke-ivory stroke-[1.1] outline-none transition-colors duration-200 dark:stroke-charcoal-950 ${
                     hasDestinations ? 'cursor-pointer' : 'cursor-default'
-                  } ${isSelected ? 'fill-navy-950 dark:fill-brass-400' : highlighted === state.name && hasDestinations ? 'fill-brass-500' : hasDestinations ? 'fill-brass-300 hover:fill-brass-400 dark:fill-sage-500 dark:hover:fill-sage-400' : 'fill-black/[0.07] dark:fill-white/[0.08]'}`}
+                  } ${isSelected ? 'fill-charcoal-950 dark:fill-gold-400' : highlighted === state.name && hasDestinations ? 'fill-gold-500' : hasDestinations ? 'fill-gold-300 hover:fill-gold-400 dark:fill-sage-500 dark:hover:fill-sage-400' : 'fill-black/[0.07] dark:fill-white/[0.08]'}`}
                 >
                   <title>{state.name}</title>
                 </path>
               );
             })}
           </svg>
-          <div className="pointer-events-none absolute inset-x-4 bottom-4 rounded-control bg-porcelain/95 px-3 py-2 text-center text-xs font-semibold text-navy-950 shadow-sm backdrop-blur-sm dark:bg-navy-900/95 dark:text-porcelain">
+          <div className="pointer-events-none absolute inset-x-4 bottom-4 rounded-control bg-white/95 px-3 py-2 text-center text-xs font-semibold text-charcoal-950 shadow-sm backdrop-blur-sm dark:bg-charcoal-900/95 dark:text-ivory">
             {highlighted || t('map.chooseState')}
           </div>
         </div>
@@ -64,11 +64,11 @@ export default function IndiaStateMap({ availableStates = [], selectedState = ''
         <div>
           <p className="eyebrow">{t('map.eyebrow')}</p>
           <h2 id="india-map-title" className="mt-2 font-display text-3xl font-semibold">{t('map.title')}</h2>
-          <p className="mt-3 text-sm leading-6 text-navy-800/70 dark:text-porcelain/80">{t('map.description')}</p>
+          <p className="mt-3 text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">{t('map.description')}</p>
 
           <label htmlFor="map-state-select" className="mt-6 block text-xs font-semibold">{t('map.selectLabel')}</label>
           <div className="relative mt-2">
-            <MapPin size={16} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-brass-700 dark:text-brass-300" aria-hidden="true" />
+            <MapPin size={16} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-charcoal-700 dark:text-gold-300" aria-hidden="true" />
             <select
               id="map-state-select"
               value={selectedState}
@@ -84,10 +84,10 @@ export default function IndiaStateMap({ availableStates = [], selectedState = ''
               ))}
             </select>
           </div>
-          <p className="mt-3 text-xs leading-5 text-navy-800/70 dark:text-porcelain/80">
+          <p className="mt-3 text-xs leading-5 text-charcoal-800/80 dark:text-ivory/80">
             {loading ? t('map.loading') : t('map.availableCount', { count: availableStates.length })}
           </p>
-          <p className="mt-4 text-[11px] leading-5 text-navy-800/70 dark:text-porcelain/80">
+          <p className="mt-4 text-[11px] leading-5 text-charcoal-800/80 dark:text-ivory/80">
             {t('map.disclaimer')}{' '}
             <a href={INDIA_MAP_ATTRIBUTION.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">{INDIA_MAP_ATTRIBUTION.source}</a>
             {' · '}

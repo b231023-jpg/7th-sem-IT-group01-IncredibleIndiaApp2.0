@@ -108,19 +108,19 @@ export default function AdminReviews() {
           {!error && items && items.length > 0 && (
             <div className="space-y-3">
               {items.map((review) => (
-                <article key={review._id} className="flex flex-wrap items-start justify-between gap-4 rounded-card border border-mist bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
+                <article key={review._id} className="flex flex-wrap items-start justify-between gap-4 rounded-card border border-stone bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
                       {review.userName}
-                      <span className="inline-flex items-center gap-1 rounded-control bg-mist px-2 py-0.5 text-[10px] font-semibold text-navy-800 dark:bg-white/10 dark:text-porcelain">
+                      <span className="inline-flex items-center gap-1 rounded-control bg-ivory px-2 py-0.5 text-[10px] font-semibold text-charcoal-800 dark:bg-white/10 dark:text-ivory">
                         {t('admin.reviewsRating', { rating: review.rating })}
                       </span>
-                      <span className={`rounded-control px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${review.sentiment === 'negative' ? 'bg-danger-50 text-danger-700 dark:bg-danger-500/15 dark:text-danger-300' : review.sentiment === 'positive' ? 'bg-sage-100 text-sage-800 dark:bg-sage-500/15 dark:text-sage-200' : 'bg-mist text-navy-800 dark:bg-white/10 dark:text-porcelain'}`}>
+                      <span className={`rounded-control px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${review.sentiment === 'negative' ? 'bg-danger-50 text-danger-700 dark:bg-danger-500/15 dark:text-danger-300' : review.sentiment === 'positive' ? 'bg-success-100 text-success-800 dark:bg-success-500/15 dark:text-success-200' : 'bg-ivory text-charcoal-800 dark:bg-white/10 dark:text-ivory'}`}>
                         {t(`admin.${review.sentiment}`)}
                       </span>
-                      <span className="text-[10px] uppercase tracking-wider text-navy-800/70 dark:text-porcelain/80">{review.itemType}</span>
+                      <span className="text-[10px] uppercase tracking-wider text-charcoal-800/80 dark:text-ivory/80">{review.itemType}</span>
                     </p>
-                    <p className="mt-2 text-sm text-navy-800/70 dark:text-porcelain/80">{review.comment}</p>
+                    <p className="mt-2 text-sm text-charcoal-800/80 dark:text-ivory/80">{review.comment}</p>
                     {review.hidden && <p className="mt-1 text-xs font-medium text-danger-700">{t('admin.reviewsHidden')}</p>}
                   </div>
                   <div className="flex gap-2">

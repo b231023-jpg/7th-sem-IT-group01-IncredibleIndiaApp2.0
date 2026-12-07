@@ -1,3 +1,4 @@
+import ScrollTitle from '../components/common/ScrollTitle';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -38,35 +39,35 @@ export default function Contact() {
       <main className="page-shell py-12 sm:py-16">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <aside className="space-y-4">
-            <div className="rounded-card border border-mist bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
-              <MessageSquare size={22} className="text-sage-600 dark:text-sage-300" aria-hidden="true" />
-              <h2 className="mt-4 font-display text-xl font-semibold">{t('contact.feedbackTitle')}</h2>
-              <p className="mt-2 text-sm leading-6 text-navy-800/65 dark:text-porcelain/80">{t('contact.feedbackBody')}</p>
+            <div className="rounded-card border border-stone bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
+              <MessageSquare size={22} className="text-success-700 dark:text-success-300" aria-hidden="true" />
+              <ScrollTitle as="h2" className="mt-4 font-display text-xl font-semibold">{t('contact.feedbackTitle')}</ScrollTitle>
+              <p className="mt-2 text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">{t('contact.feedbackBody')}</p>
             </div>
-            <div className="rounded-card border border-mist bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
-              <h2 className="font-display text-xl font-semibold">{t('contact.bookingTitle')}</h2>
-              <p className="mt-2 text-sm leading-6 text-navy-800/65 dark:text-porcelain/80">{t('contact.bookingBody')}</p>
-              <Link to="/hotels" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-sage-700 hover:underline dark:text-sage-200">{t('contact.browseStays')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
+            <div className="rounded-card border border-stone bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
+              <ScrollTitle as="h2" className="font-display text-xl font-semibold">{t('contact.bookingTitle')}</ScrollTitle>
+              <p className="mt-2 text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">{t('contact.bookingBody')}</p>
+              <Link to="/hotels" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal-700 hover:underline dark:text-sage-200">{t('contact.browseStays')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
             </div>
-            <Link to="/safety" className="flex items-start gap-3 rounded-card border border-brass-400/30 bg-brass-50 p-5 text-sm dark:bg-brass-500/10">
-              <ShieldCheck size={19} className="mt-0.5 shrink-0 text-brass-700 dark:text-brass-300" aria-hidden="true" />
+            <Link to="/safety" className="flex items-start gap-3 rounded-card border border-gold-400/30 bg-gold-50 p-5 text-sm dark:bg-gold-500/10">
+              <ShieldCheck size={19} className="mt-0.5 shrink-0 text-charcoal-700 dark:text-gold-300" aria-hidden="true" />
               <span>{t('contact.emergencyNote')}</span>
             </Link>
           </aside>
 
-          <section className="rounded-card border border-mist bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/[0.04] sm:p-8" aria-label={t('contact.formTitle')}>
+          <section className="rounded-card border border-stone bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/[0.04] sm:p-8" aria-label={t('contact.formTitle')}>
             {submitted ? (
               <div className="flex min-h-80 flex-col items-center justify-center text-center">
-                <CheckCircle2 size={42} className="text-sage-600 dark:text-sage-300" aria-hidden="true" />
-                <h2 className="mt-5 font-display text-2xl font-semibold">{t('contact.successTitle')}</h2>
-                <p className="mt-2 max-w-md text-sm leading-6 text-navy-800/65 dark:text-porcelain/80">{t('contact.successBody')}</p>
+                <CheckCircle2 size={42} className="text-success-700 dark:text-success-300" aria-hidden="true" />
+                <ScrollTitle as="h2" className="mt-5 font-display text-2xl font-semibold">{t('contact.successTitle')}</ScrollTitle>
+                <p className="mt-2 max-w-md text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">{t('contact.successBody')}</p>
                 <button type="button" onClick={() => { setSubmitted(false); setForm({ name: '', email: '', topic: 'general', message: '' }); }} className="btn-secondary mt-6">{t('contact.sendAnother')}</button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
-                  <h2 className="font-display text-2xl font-semibold">{t('contact.formTitle')}</h2>
-                  <p className="mt-1 text-sm text-navy-800/70 dark:text-porcelain/80">{t('contact.formSubtitle')}</p>
+                  <ScrollTitle as="h2" className="font-display text-2xl font-semibold">{t('contact.formTitle')}</ScrollTitle>
+                  <p className="mt-1 text-sm text-charcoal-800/80 dark:text-ivory/80">{t('contact.formSubtitle')}</p>
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
@@ -87,7 +88,7 @@ export default function Contact() {
                 <div>
                   <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium">{t('contact.message')}</label>
                   <textarea id="contact-message" name="message" required minLength={10} maxLength={3000} rows={6} value={form.message} onChange={handleChange} className="input resize-y" placeholder={t('contact.messagePlaceholder')} />
-                  <p className="mt-1.5 text-end text-xs text-navy-800/70 dark:text-porcelain/80">{form.message.length}/3000</p>
+                  <p className="mt-1.5 text-end text-xs text-charcoal-800/80 dark:text-ivory/80">{form.message.length}/3000</p>
                 </div>
                 <button type="submit" disabled={submitting} className="btn-primary w-full sm:w-auto"><Send size={15} />{submitting ? t('contact.sending') : t('contact.send')}</button>
               </form>

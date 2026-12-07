@@ -43,8 +43,8 @@ export default function Scene({ scene = 'hillstation', image = null, className =
               <stop offset="100%" stopColor={to} />
             </linearGradient>
             <radialGradient id={`sun-${scene}`} cx="50%" cy="25%" r="45%">
-              <stop offset="0%" stopColor={PALETTE.brass[300]} stopOpacity="0.55" />
-              <stop offset="100%" stopColor={PALETTE.brass[300]} stopOpacity="0" />
+              <stop offset="0%" stopColor={PALETTE.gold[300]} stopOpacity="0.55" />
+              <stop offset="100%" stopColor={PALETTE.gold[300]} stopOpacity="0" />
             </radialGradient>
           </defs>
           <rect width="400" height="300" fill={`url(#sky-${scene})`} />

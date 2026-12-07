@@ -93,7 +93,7 @@ export default function Hotels() {
                 <option value="price-high">{t('catalogue.priceHighLow')}</option>
               </select>
             </div>
-            <label className="flex cursor-pointer items-center gap-3 self-end rounded-control border border-mist p-3 text-sm dark:border-white/15">
+            <label className="flex cursor-pointer items-center gap-3 self-end rounded-control border border-stone p-3 text-sm dark:border-white/15">
               <input type="checkbox" checked={ecoFriendly} onChange={(event) => updateParam('ecoFriendly', event.target.checked ? 'true' : '')} className="h-4 w-4 accent-sage-500" />
               {t('catalogue.ecoFriendlyOnly')}
             </label>
@@ -101,7 +101,7 @@ export default function Hotels() {
         </section>
 
         <section className="mt-10" aria-live="polite">
-          {!error && hotels && <p className="mb-5 text-sm text-navy-800/70 dark:text-porcelain/80">{t('catalogue.hotelsResultsCount', { count: hotels.length })}</p>}
+          {!error && hotels && <p className="mb-5 text-sm text-charcoal-800/80 dark:text-ivory/80">{t('catalogue.hotelsResultsCount', { count: hotels.length })}</p>}
           {error && <ErrorState message={t('catalogue.hotelsLoadError')} onRetry={load} />}
           {!error && !hotels && <SkeletonGrid count={9} />}
           {!error && hotels && hotels.length === 0 && <EmptyState icon={HotelIcon} title={t('catalogue.noHotelsTitle')} description={t('catalogue.noHotelsDescription')} />}

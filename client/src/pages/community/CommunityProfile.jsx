@@ -1,3 +1,4 @@
+import ScrollTitle from '../../components/common/ScrollTitle';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -95,26 +96,26 @@ export default function CommunityProfile() {
 
   return (
     <div className="page-shell py-6 sm:py-8">
-      <header className="rounded-card border border-mist bg-white p-6 dark:border-white/10 dark:bg-white/[0.04] sm:p-8">
+      <header className="rounded-card border border-stone bg-white p-6 dark:border-white/10 dark:bg-white/[0.04] sm:p-8">
         <div className="flex flex-wrap items-start gap-4">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brass-500 font-display text-2xl font-semibold text-navy-950">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gold-500 font-display text-2xl font-semibold text-charcoal-950">
             {(profile.name || 'T')[0].toUpperCase()}
           </span>
           <div className="min-w-0 flex-1">
-            <h1 className="font-display text-3xl font-semibold">{profile.name}</h1>
-            <p className="mt-1 text-sm text-navy-800/70 dark:text-porcelain/80">
+            <ScrollTitle as="h1" className="font-display text-3xl font-semibold">{profile.name}</ScrollTitle>
+            <p className="mt-1 text-sm text-charcoal-800/80 dark:text-ivory/80">
               u/{profile.username || profile.id}
               {profile.joinedAt && <> · {t('community.profile.joined', { date: new Date(profile.joinedAt).toLocaleDateString(i18n.language) })}</>}
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
               {profile.badges?.includes('official') && (
-                <span className="inline-flex items-center gap-1 rounded-control bg-brass-100 px-2 py-1 text-xs font-semibold text-brass-800 dark:bg-brass-500/15 dark:text-brass-200">
+                <span className="inline-flex items-center gap-1 rounded-control bg-gold-100 px-2 py-1 text-xs font-semibold text-charcoal-800 dark:bg-gold-500/15 dark:text-gold-200">
                   <ShieldCheck size={13} aria-hidden="true" />
                   {t('community.profile.badges.official')}
                 </span>
               )}
               {profile.badges?.includes('demo') && (
-                <span className="inline-flex items-center gap-1 rounded-control border border-sage-400/40 px-2 py-1 text-xs font-semibold text-sage-700 dark:text-sage-200">
+                <span className="inline-flex items-center gap-1 rounded-control border border-sage-400/40 px-2 py-1 text-xs font-semibold text-charcoal-700 dark:text-sage-200">
                   <Sparkles size={13} aria-hidden="true" />
                   {t('community.post.demo')}
                 </span>
@@ -123,17 +124,17 @@ export default function CommunityProfile() {
           </div>
           <dl className="flex gap-6">
             <div className="text-center">
-              <dt className="text-xs uppercase tracking-wider text-navy-800/70 dark:text-porcelain/80">{t('community.profile.posts')}</dt>
+              <dt className="text-xs uppercase tracking-wider text-charcoal-800/80 dark:text-ivory/80">{t('community.profile.posts')}</dt>
               <dd className="font-display text-2xl font-semibold">{profile.stats.posts}</dd>
             </div>
             <div className="text-center">
-              <dt className="text-xs uppercase tracking-wider text-navy-800/70 dark:text-porcelain/80">{t('community.profile.comments')}</dt>
+              <dt className="text-xs uppercase tracking-wider text-charcoal-800/80 dark:text-ivory/80">{t('community.profile.comments')}</dt>
               <dd className="font-display text-2xl font-semibold">{profile.stats.comments}</dd>
             </div>
             <div className="text-center">
-              <dt className="text-xs uppercase tracking-wider text-navy-800/70 dark:text-porcelain/80">{t('community.profile.upvotes')}</dt>
+              <dt className="text-xs uppercase tracking-wider text-charcoal-800/80 dark:text-ivory/80">{t('community.profile.upvotes')}</dt>
               <dd className="flex items-center justify-center gap-1 font-display text-2xl font-semibold">
-                <Award size={18} className="text-brass-700 dark:text-brass-300" aria-hidden="true" />
+                <Award size={18} className="text-charcoal-700 dark:text-gold-300" aria-hidden="true" />
                 {profile.stats.upvotesReceived}
               </dd>
             </div>
@@ -141,7 +142,7 @@ export default function CommunityProfile() {
         </div>
       </header>
 
-      <div className="mt-6 flex gap-2 border-b border-mist pb-3 dark:border-white/10" role="tablist" aria-label={t('community.profile.tabsLabel')}>
+      <div className="mt-6 flex gap-2 border-b border-stone pb-3 dark:border-white/10" role="tablist" aria-label={t('community.profile.tabsLabel')}>
         {tabs.map((value) => (
           <button
             key={value}
@@ -149,7 +150,7 @@ export default function CommunityProfile() {
             role="tab"
             aria-selected={tab === value}
             onClick={() => setTab(value)}
-            className={`rounded-control px-4 py-2 text-sm font-semibold ${tab === value ? 'bg-navy-950 text-porcelain dark:bg-porcelain dark:text-navy-950' : 'text-navy-800/70 hover:bg-black/5 dark:text-porcelain/80 dark:hover:bg-white/10'}`}
+            className={`rounded-control px-4 py-2 text-sm font-semibold ${tab === value ? 'bg-charcoal-950 text-ivory dark:bg-white dark:text-charcoal-950' : 'text-charcoal-800/80 hover:bg-black/5 dark:text-ivory/80 dark:hover:bg-white/10'}`}
           >
             {t(`community.profile.tabs.${value}`)}
           </button>
@@ -173,13 +174,13 @@ export default function CommunityProfile() {
           comments.length ? (
             <ul className="space-y-3">
               {comments.map((comment) => (
-                <li key={comment.id} className="rounded-card border border-mist bg-white p-4 dark:border-white/10 dark:bg-white/[0.04]">
-                  <p className="text-xs text-navy-800/70 dark:text-porcelain/80">
+                <li key={comment.id} className="rounded-card border border-stone bg-white p-4 dark:border-white/10 dark:bg-white/[0.04]">
+                  <p className="text-xs text-charcoal-800/80 dark:text-ivory/80">
                     {relativeTime(comment.createdAt, i18n.language)} · {t('community.profile.score', { count: comment.score })}
                   </p>
-                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-navy-900 dark:text-porcelain/90">{comment.body}</p>
+                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-charcoal-900 dark:text-ivory/90">{comment.body}</p>
                   {comment.post && (
-                    <Link to={`/community/post/${comment.post.id}#comment-${comment.id}`} className="mt-2 inline-block text-xs font-semibold text-brass-700 underline dark:text-brass-300">
+                    <Link to={`/community/post/${comment.post.id}#comment-${comment.id}`} className="mt-2 inline-block text-xs font-semibold text-charcoal-700 underline dark:text-gold-300">
                       {t('community.profile.onPost', { title: comment.post.title })}
                     </Link>
                   )}

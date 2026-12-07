@@ -71,14 +71,14 @@ export default function AdminActivity() {
           {!error && items && items.length > 0 && (
             <ol className="space-y-3">
               {items.map((entry) => (
-                <li key={entry._id} className="rounded-card border border-mist bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
+                <li key={entry._id} className="rounded-card border border-stone bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-sm font-medium">
-                      <span className="font-mono text-xs text-brass-700">{entry.action}</span>
-                      <span className="mx-2 text-navy-800/70 dark:text-porcelain/80">·</span>
+                      <span className="font-mono text-xs text-charcoal-700">{entry.action}</span>
+                      <span className="mx-2 text-charcoal-800/80 dark:text-ivory/80">·</span>
                       {entry.targetLabel || entry.targetType}
                     </p>
-                    <time className="text-xs text-navy-800/70 dark:text-porcelain/80" dateTime={entry.createdAt}>
+                    <time className="text-xs text-charcoal-800/80 dark:text-ivory/80" dateTime={entry.createdAt}>
                       {new Date(entry.createdAt).toLocaleString(i18n.resolvedLanguage || 'en', {
                         day: 'numeric',
                         month: 'short',
@@ -88,7 +88,7 @@ export default function AdminActivity() {
                       })}
                     </time>
                   </div>
-                  <p className="mt-1 text-xs text-navy-800/70 dark:text-porcelain/80">
+                  <p className="mt-1 text-xs text-charcoal-800/80 dark:text-ivory/80">
                     {t('admin.activityActor')}: {entry.actorName}
                     {entry.detail ? ` · ${entry.detail}` : ''}
                   </p>

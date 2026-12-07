@@ -163,9 +163,9 @@ export default function AdminDestinations() {
             <EmptyState icon={MapPin} title={t('admin.destinationEmpty')} description={t('admin.emptySearch')} />
           )}
           {!error && items && items.length > 0 && (
-            <div className="overflow-x-auto rounded-card border border-mist bg-white dark:border-white/10 dark:bg-white/[0.04]">
+            <div className="overflow-x-auto rounded-card border border-stone bg-white dark:border-white/10 dark:bg-white/[0.04]">
               <table className="w-full min-w-[44rem] text-start text-sm">
-                <thead className="border-b border-mist text-[10px] uppercase tracking-wider text-navy-800/70 dark:border-white/10 dark:text-porcelain/80">
+                <thead className="border-b border-stone text-[10px] uppercase tracking-wider text-charcoal-800/80 dark:border-white/10 dark:text-ivory/80">
                   <tr>
                     <th scope="col" className="px-4 py-4 font-semibold">{t('admin.destinationName')}</th>
                     <th scope="col" className="px-4 py-4 font-semibold">{t('admin.destinationState')}</th>
@@ -176,17 +176,17 @@ export default function AdminDestinations() {
                 </thead>
                 <tbody>
                   {items.map((destination) => (
-                    <tr key={destination._id} className="border-b border-mist last:border-0 dark:border-white/10">
+                    <tr key={destination._id} className="border-b border-stone last:border-0 dark:border-white/10">
                       <td className="px-4 py-4">
                         <p className="font-medium">{destination.name}</p>
-                        <p className="text-xs text-navy-800/70 dark:text-porcelain/80">/{destination.slug}</p>
+                        <p className="text-xs text-charcoal-800/80 dark:text-ivory/80">/{destination.slug}</p>
                       </td>
-                      <td className="px-4 py-4 text-navy-800/70 dark:text-porcelain/80">{destination.state}</td>
-                      <td className="px-4 py-4 text-navy-800/70 dark:text-porcelain/80">
+                      <td className="px-4 py-4 text-charcoal-800/80 dark:text-ivory/80">{destination.state}</td>
+                      <td className="px-4 py-4 text-charcoal-800/80 dark:text-ivory/80">
                         ₹{Number(destination.avgCostPerDayINR || 0).toLocaleString('en-IN')}
                       </td>
                       <td className="px-4 py-4">
-                        <span className={`rounded-control px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${destination.published === false ? 'bg-mist text-navy-800 dark:bg-white/10 dark:text-porcelain' : 'bg-sage-100 text-sage-800 dark:bg-sage-500/15 dark:text-sage-200'}`}>
+                        <span className={`rounded-control px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${destination.published === false ? 'bg-ivory text-charcoal-800 dark:bg-white/10 dark:text-ivory' : 'bg-success-100 text-success-800 dark:bg-success-500/15 dark:text-success-200'}`}>
                           {destination.published === false ? t('admin.unpublished') : t('admin.published')}
                         </span>
                       </td>
@@ -255,7 +255,7 @@ function EditorDialog({ open, title, form, setForm, saving, onSubmit, onClose })
     <dialog
       ref={ref}
       onCancel={(event) => { event.preventDefault(); onClose(); }}
-      className="w-[min(94vw,34rem)] rounded-card border border-mist bg-white p-6 backdrop:bg-navy-950/50 dark:border-white/10 dark:bg-navy-900"
+      className="w-[min(94vw,34rem)] rounded-card border border-stone bg-white p-6 backdrop:bg-charcoal-950/50 dark:border-white/10 dark:bg-charcoal-900"
     >
       <form onSubmit={onSubmit} className="space-y-4">
         <h2 className="font-display text-xl font-semibold">{title}</h2>
@@ -295,7 +295,7 @@ function EditorDialog({ open, title, form, setForm, saving, onSubmit, onClose })
 
 function Field({ label, children }) {
   return (
-    <label className="block text-xs font-medium text-navy-800/70 dark:text-porcelain/80">
+    <label className="block text-xs font-medium text-charcoal-800/80 dark:text-ivory/80">
       <span className="mb-1 block">{label}</span>
       {children}
     </label>

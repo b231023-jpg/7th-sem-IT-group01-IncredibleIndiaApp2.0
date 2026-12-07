@@ -63,14 +63,14 @@ export default function MyTrips() {
         action={<Link to="/planner" className="btn-primary"><Sparkles size={16} /> {t('trips.planNew')}<ArrowRight size={15} className="rtl:rotate-180" /></Link>}
       />
       <main className="page-shell py-10 sm:py-14">
-        <div className="flex flex-wrap gap-2 border-b border-mist pb-5 dark:border-white/10" aria-label={t('trips.title')}>
+        <div className="flex flex-wrap gap-2 border-b border-stone pb-5 dark:border-white/10" aria-label={t('trips.title')}>
           {TABS.map((value) => (
             <button
               key={value || 'all'}
               type="button"
               aria-pressed={tab === value}
               onClick={() => setTab(value)}
-              className={`rounded-control px-4 py-2 text-sm font-medium transition-colors ${tab === value ? 'bg-navy-950 text-white dark:bg-porcelain dark:text-navy-950' : 'text-navy-800/70 hover:bg-black/5 dark:text-porcelain/80 dark:hover:bg-white/10'}`}
+              className={`rounded-control px-4 py-2 text-sm font-medium transition-colors ${tab === value ? 'bg-charcoal-950 text-white dark:bg-white dark:text-charcoal-950' : 'text-charcoal-800/80 hover:bg-black/5 dark:text-ivory/80 dark:hover:bg-white/10'}`}
             >
               {value ? t(`trips.${value}`) : t('trips.all')}
             </button>

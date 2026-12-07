@@ -5,19 +5,19 @@
 @layer base {
   :root {
     color-scheme: light;
-    --color-midnight: #111c2e;
-    --color-porcelain: #f5f4ef;
-    --color-mist: #dce5e8;
-    --color-brass: #b49a70;
-    --color-sage: #526d66;
-    --color-slate: #758397;
-    --surface-page: var(--color-porcelain);
+    --color-charcoal: #29362f;
+    --color-ivory: #f5f2ea;
+    --color-stone: #e8e4da;
+    --color-gold: #b49a70;
+    --color-sage: #849184;
+    --surface-page: #ffffff;
     --surface-raised: #ffffff;
     /* Status tokens. Keep in sync with tailwind.config.js. */
     --color-danger: #dc2626;
     --color-warning: #d97706;
-    --font-editorial: 'Cormorant Garamond', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Nastaliq Urdu', Georgia, serif;
-    --font-interface: 'Manrope', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Nastaliq Urdu', system-ui, sans-serif;
+    --color-success: #15803d;
+    --font-editorial: 'Cormorant Garamond', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Nastaliq Urdu', ui-serif, Georgia, serif;
+    --font-interface: 'Manrope', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Nastaliq Urdu', ui-sans-serif, system-ui, sans-serif;
     --navbar-height: 68px;
   }
   @media (max-width: 1023px) {
@@ -27,19 +27,19 @@
   }
   html.dark {
     color-scheme: dark;
-    /* Dark mode is derived from midnight navy, not neutral grey. */
-    --surface-page: var(--color-midnight);
+    /* Dark mode derives from evergreen charcoal, not neutral grey. */
+    --surface-page: var(--color-charcoal);
     --surface-raised: rgba(255, 255, 255, 0.04);
   }
 
   * {
-    @apply border-mist dark:border-white/10;
+    @apply border-stone dark:border-white/10;
   }
 
   html,
   body {
     background-color: var(--surface-page);
-    @apply text-navy-950 dark:text-porcelain;
+    @apply text-charcoal-950 dark:text-ivory;
     transition: background-color 0.35s ease, color 0.35s ease;
   }
 
@@ -53,7 +53,7 @@
 
   select option,
   select optgroup {
-    @apply bg-white text-navy-950 dark:bg-navy-950 dark:text-porcelain;
+    @apply bg-white text-charcoal-950 dark:bg-charcoal-950 dark:text-ivory;
   }
 
   h1,
@@ -65,7 +65,7 @@
   }
 
   ::selection {
-    @apply bg-brass-300/60 text-navy-950;
+    @apply bg-gold-300/60 text-charcoal-950;
   }
 
   a,
@@ -78,7 +78,7 @@
   textarea:focus-visible,
   select:focus-visible,
   [tabindex]:focus-visible {
-    @apply ring-2 ring-brass-500 ring-offset-2 ring-offset-porcelain dark:ring-offset-navy-950;
+    @apply ring-2 ring-gold-500 ring-offset-2 ring-offset-white dark:ring-offset-charcoal-950;
   }
 }
 
@@ -92,9 +92,9 @@
   }
 
   .eyebrow {
-    /* Small text never sits in brass on a light surface; brass survives as a
+    /* Small text never sits in gold on a light surface; gold survives as a
        rule, icon or badge instead. */
-    @apply text-xs font-bold uppercase tracking-[0.22em] text-navy-800/70 dark:text-brass-300;
+    @apply text-xs font-bold uppercase tracking-[0.22em] text-charcoal-800/80 dark:text-gold-300;
   }
 
   .display-title {
@@ -102,41 +102,41 @@
   }
 
   .editorial-copy {
-    @apply max-w-2xl text-base leading-7 text-navy-800/75 dark:text-porcelain/80 sm:text-lg sm:leading-8;
+    @apply max-w-2xl text-base leading-7 text-charcoal-800/80 dark:text-ivory/80 sm:text-lg sm:leading-8;
   }
 
   .glass {
-    /* Solid porcelain surface: no glassmorphism, just a thin mist edge. */
-    @apply border border-mist bg-porcelain shadow-sm dark:border-white/10 dark:bg-navy-950/95;
+    /* Solid ivory surface: no glassmorphism, just a thin stone edge. */
+    @apply border border-stone bg-white shadow-sm dark:border-white/10 dark:bg-charcoal-950/95;
   }
 
   .btn {
     @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold tracking-[0.01em] transition-all duration-200 disabled:pointer-events-none disabled:opacity-50;
   }
-  /* Primary: midnight navy fill with porcelain text. Secondary: navy
-     outline. Brass is the single accent CTA per view (fill + navy text). */
+  /* Primary: evergreen charcoal fill with ivory text. Secondary: charcoal
+     outline. Gold is the single accent CTA per view (fill + charcoal text). */
   .btn-primary {
-    @apply btn bg-navy-950 text-porcelain hover:bg-navy-900 active:bg-navy-800 dark:bg-porcelain dark:text-navy-950 dark:hover:bg-mist;
+    @apply btn bg-charcoal-950 text-ivory hover:bg-charcoal-900 active:bg-charcoal-800 dark:bg-ivory dark:text-charcoal-950 dark:hover:bg-white;
   }
   .btn-secondary {
-    @apply btn border border-navy-950 bg-transparent text-navy-950 hover:bg-navy-950 hover:text-porcelain dark:border-porcelain dark:text-porcelain dark:hover:bg-porcelain dark:hover:text-navy-950;
+    @apply btn border border-charcoal-950 bg-transparent text-charcoal-950 hover:bg-charcoal-950 hover:text-ivory dark:border-ivory dark:text-ivory dark:hover:bg-white dark:hover:text-charcoal-950;
   }
   .btn-accent {
-    @apply btn bg-brass-500 text-navy-950 hover:bg-brass-400 active:bg-brass-600;
+    @apply btn bg-gold-500 text-charcoal-950 hover:bg-gold-400 active:bg-gold-600;
   }
   .btn-on-dark {
-    @apply btn border border-porcelain/35 bg-transparent text-porcelain hover:border-porcelain hover:bg-porcelain hover:text-navy-950;
+    @apply btn border border-ivory/35 bg-transparent text-ivory hover:border-ivory hover:bg-white hover:text-charcoal-950;
   }
   .btn-ghost {
-    @apply btn bg-transparent text-navy-800 hover:bg-navy-950/5 dark:text-porcelain dark:hover:bg-white/5;
+    @apply btn bg-transparent text-charcoal-800 hover:bg-charcoal-950/5 dark:text-ivory dark:hover:bg-white/5;
   }
 
   .card {
-    @apply rounded-card border border-mist bg-white shadow-sm transition-colors dark:border-white/10 dark:bg-white/[0.04];
+    @apply rounded-card border border-stone bg-white shadow-sm transition-colors dark:border-white/10 dark:bg-white/[0.04];
   }
 
   .input {
-    @apply min-h-[44px] w-full rounded-control border border-mist bg-white px-4 py-3 text-sm text-navy-950 transition-colors placeholder:text-navy-800/75 focus:border-navy-950 focus:ring-1 focus:ring-navy-950/20 dark:border-white/15 dark:bg-white/[0.04] dark:text-porcelain dark:placeholder:text-porcelain/75 dark:focus:border-brass-300;
+    @apply min-h-[44px] w-full rounded-control border border-stone bg-white px-4 py-3 text-sm text-charcoal-950 transition-colors placeholder:text-charcoal-800/80 focus:border-charcoal-950 focus:ring-1 focus:ring-charcoal-950/20 dark:border-white/15 dark:bg-white/[0.04] dark:text-ivory dark:placeholder:text-ivory/75 dark:focus:border-gold-300;
   }
 
   .skeleton {
@@ -144,11 +144,11 @@
   }
 
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-mist bg-white px-3 py-1 text-sm font-medium text-navy-950 dark:border-white/15 dark:bg-navy-800 dark:text-porcelain;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-stone bg-white px-3 py-1 text-sm font-medium text-charcoal-950 dark:border-white/15 dark:bg-charcoal-800 dark:text-ivory;
   }
 
   .media-control {
-    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-sm transition-colors hover:bg-black/55 focus-visible:ring-brass-300;
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-sm transition-colors hover:bg-black/55 focus-visible:ring-gold-300;
   }
 
   .scrollbar-none {
@@ -212,22 +212,22 @@ html.font-scale-2 {
 /* High contrast keeps the palette but removes low-alpha text and thin edges. */
 html.high-contrast body {
   background-color: #ffffff;
-  color: #0b1420;
+  color: #29362f;
 }
-html.high-contrast .bg-porcelain {
+html.high-contrast .bg-white {
   background-color: #ffffff;
 }
-html.high-contrast [class*='text-navy-800/'],
-html.high-contrast [class*='text-navy-900/'],
-html.high-contrast [class*='text-navy-950/'] {
-  color: #0b1420;
+html.high-contrast [class*='text-charcoal-800/'],
+html.high-contrast [class*='text-charcoal-900/'],
+html.high-contrast [class*='text-charcoal-950/'] {
+  color: #29362f;
 }
-html.high-contrast [class*='border-mist'],
+html.high-contrast [class*='border-stone'],
 html.high-contrast .card,
 html.high-contrast .glass,
 html.high-contrast .chip,
 html.high-contrast .input {
-  border-color: #6b7a8b;
+  border-color: #6d7a6e;
 }
 html.high-contrast .card {
   border-width: 2px;
@@ -245,10 +245,10 @@ html.high-contrast :focus-visible {
   outline-width: 3px;
 }
 html.dark.high-contrast body {
-  background-color: #0b1420;
+  background-color: #1f2a24;
   color: #ffffff;
 }
-html.dark.high-contrast [class*='text-porcelain/'] {
+html.dark.high-contrast [class*='text-ivory/'] {
   color: #ffffff;
 }
 html.dark.high-contrast [class*='border-white/'] {

@@ -30,7 +30,7 @@ export default function DestinationMap({ name, state, latitude, longitude }) {
 
     const icon = L.divIcon({
       className: '',
-      html: `<span style="display:block;width:18px;height:18px;border-radius:9999px;background:${PALETTE.brass[500]};border:3px solid ${PALETTE.navy[950]};box-shadow:0 2px 8px rgba(0,0,0,.35)"></span>`,
+      html: `<span style="display:block;width:18px;height:18px;border-radius:9999px;background:${PALETTE.gold[500]};border:3px solid ${PALETTE.charcoal[950]};box-shadow:0 2px 8px rgba(0,0,0,.35)"></span>`,
       iconSize: [18, 18],
       iconAnchor: [9, 9],
     });
@@ -50,7 +50,7 @@ export default function DestinationMap({ name, state, latitude, longitude }) {
     <section className="card overflow-hidden" aria-labelledby="destination-map-title">
       <div className="p-5 pb-3">
         <h2 id="destination-map-title" className="font-display text-2xl font-semibold">{t('map.destinationMapTitle')}</h2>
-        <p className="mt-1 text-xs leading-5 text-navy-900/65 dark:text-porcelain/80">{t('map.destinationMapNote')}</p>
+        <p className="mt-1 text-xs leading-5 text-charcoal-800/80 dark:text-ivory/80">{t('map.destinationMapNote')}</p>
       </div>
       <div ref={containerRef} className="h-64 w-full" role="img" aria-label={t('map.destinationMapLabel', { name })} />
       <div className="p-4 pt-3">
@@ -58,7 +58,7 @@ export default function DestinationMap({ name, state, latitude, longitude }) {
           href={`https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=11/${latitude}/${longitude}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs font-semibold text-brass-700 underline underline-offset-4 dark:text-brass-300"
+          className="text-xs font-semibold text-charcoal-700 underline underline-offset-4 dark:text-gold-300"
         >
           {t('map.openInOsm')}
         </a>

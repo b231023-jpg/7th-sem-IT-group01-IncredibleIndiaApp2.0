@@ -1,3 +1,4 @@
+import ScrollTitle from '../components/common/ScrollTitle';
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -59,24 +60,24 @@ export default function TripDetails() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-      <section className="rounded-card bg-navy-950 p-6 text-porcelain sm:p-8">
-        <Link to="/my-trips" className="inline-flex items-center gap-1.5 text-sm text-porcelain/85 hover:text-porcelain"><ArrowLeft size={15} className="rtl:rotate-180" /> {t('tripDetails.back')}</Link>
+      <section className="rounded-card bg-charcoal-950 p-6 text-ivory sm:p-8">
+        <Link to="/my-trips" className="inline-flex items-center gap-1.5 text-sm text-ivory/85 hover:text-ivory"><ArrowLeft size={15} className="rtl:rotate-180" /> {t('tripDetails.back')}</Link>
         <div className="mt-5 flex flex-wrap items-start justify-between gap-5">
           <div className="min-w-0">
-            <p className="eyebrow !text-brass-300">{trip.destinationName}</p>
-            <h1 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">{trip.title}</h1>
-            <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-porcelain/85">
+            <p className="eyebrow !text-gold-300">{trip.destinationName}</p>
+            <ScrollTitle as="h1" className="mt-2 font-display text-3xl font-semibold sm:text-4xl">{trip.title}</ScrollTitle>
+            <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-ivory/85">
               <span className="inline-flex items-center gap-1.5"><MapPin size={14} /> {trip.destinationName}</span>
               <span className="inline-flex items-center gap-1.5"><Calendar size={14} /> {t('tripDetails.daysCount', { count: trip.itinerary.length })}</span>
               {trip.startDate && <span>{new Date(trip.startDate).toLocaleDateString(i18n.resolvedLanguage || 'en', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
             </p>
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-porcelain/85">
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ivory/85">
               <span className="inline-flex items-center gap-1.5"><Users size={14} /> {t('trips.travelers', { count: trip.travelers })}</span>
               <span className="inline-flex items-center gap-1.5"><Wallet size={14} /> {formatINR(trip.estimatedTotalCostINR)} {t('tripDetails.estimated')}</span>
             </div>
           </div>
           <div className="flex gap-2 print:hidden">
-            <button type="button" onClick={() => setShareOpen(true)} className="btn-secondary !border-white/20 !bg-white/10 !py-2 !text-porcelain hover:!bg-white/15"><Share2 size={14} /> {t('common.share')}</button>
+            <button type="button" onClick={() => setShareOpen(true)} className="btn-secondary !border-white/20 !bg-white/10 !py-2 !text-ivory hover:!bg-white/15"><Share2 size={14} /> {t('common.share')}</button>
             <button type="button" onClick={() => window.print()} className="btn-accent !py-2 text-sm"><Printer size={14} /> {t('tripDetails.print')}</button>
           </div>
         </div>

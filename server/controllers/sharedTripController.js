@@ -84,7 +84,7 @@ const getSharedTripQr = asyncHandler(async (req, res) => {
     width: size,
     margin: 2,
     errorCorrectionLevel: 'M',
-    color: { dark: '#111c2eff', light: '#f5f4efff' },
+    color: { dark: '#29362fff', light: '#ffffffff' },
   });
 
   res.setHeader('Content-Type', 'image/png');

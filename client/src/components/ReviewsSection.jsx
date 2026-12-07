@@ -28,8 +28,8 @@ function StarInput({ value, onChange }) {
             size={22}
             className={
               (hover || value) >= n
-                ? 'fill-brass-400 text-brass-400'
-                : 'fill-transparent text-navy-900/65 dark:text-porcelain/80'
+                ? 'fill-gold-400 text-gold-400'
+                : 'fill-transparent text-charcoal-800/80 dark:text-ivory/80'
             }
           />
         </button>
@@ -120,7 +120,7 @@ export default function ReviewsSection({ itemType, itemId }) {
         <h2 className="font-display text-xl font-semibold">
           {t('reviews.title')}
           {summary.totalReviews > 0 && (
-            <span className="ms-2 text-sm font-normal text-navy-900/65 dark:text-porcelain/80">
+            <span className="ms-2 text-sm font-normal text-charcoal-800/80 dark:text-ivory/80">
               {t('reviews.summary', { rating: summary.averageRating, count: summary.totalReviews })}
             </span>
           )}
@@ -146,7 +146,7 @@ export default function ReviewsSection({ itemType, itemId }) {
       )}
 
       {isAuthenticated() && editingId && (
-        <form id="reviews-form" onSubmit={handleSubmit} className="card mb-6 space-y-3 border-brass-400 p-5">
+        <form id="reviews-form" onSubmit={handleSubmit} className="card mb-6 space-y-3 border-gold-400 p-5">
           <p className="text-sm font-medium">{t('reviews.editTitle')}</p>
           <StarInput value={form.rating} onChange={(rating) => setForm((f) => ({ ...f, rating }))} />
           <textarea
@@ -176,8 +176,8 @@ export default function ReviewsSection({ itemType, itemId }) {
 
       {!isAuthenticated() && (
         <div className="card mb-6 flex items-center justify-between p-4 text-sm">
-          <span className="text-navy-900/65 dark:text-porcelain/80">{t('reviews.loginPrompt')}</span>
-          <Link to="/login" className="font-medium text-brass-700 hover:underline dark:text-brass-300">
+          <span className="text-charcoal-800/80 dark:text-ivory/80">{t('reviews.loginPrompt')}</span>
+          <Link to="/login" className="font-medium text-charcoal-700 hover:underline dark:text-gold-300">
             {t('reviews.loginCta')}
           </Link>
         </div>
@@ -212,10 +212,10 @@ export default function ReviewsSection({ itemType, itemId }) {
                       <Star
                         key={n}
                         size={13}
-                        className={n <= r.rating ? 'fill-brass-400 text-brass-400' : 'fill-transparent text-navy-900/65 dark:text-porcelain/80'}
+                        className={n <= r.rating ? 'fill-gold-400 text-gold-400' : 'fill-transparent text-charcoal-800/80 dark:text-ivory/80'}
                       />
                     ))}
-                    <span className="ms-1 text-xs text-navy-900/65 dark:text-porcelain/80">
+                    <span className="ms-1 text-xs text-charcoal-800/80 dark:text-ivory/80">
                       {new Date(r.createdAt).toLocaleDateString('en-IN')}
                     </span>
                     {r.sentiment && (
@@ -224,10 +224,10 @@ export default function ReviewsSection({ itemType, itemId }) {
                         aria-label={t('reviews.keywordBadge', { sentiment: t(`reviews.sentiment.${r.sentiment}`) })}
                         className={`ms-2 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                           r.sentiment === 'positive'
-                            ? 'bg-sage-100 text-sage-800 dark:bg-sage-500/20 dark:text-sage-100'
+                            ? 'bg-sage-100 text-charcoal-800 dark:bg-sage-500/20 dark:text-sage-100'
                             : r.sentiment === 'negative'
                               ? 'bg-danger-100 text-danger-800 dark:bg-danger-500/15 dark:text-danger-200'
-                              : 'bg-mist text-navy-900 dark:bg-white/10 dark:text-porcelain'
+                              : 'bg-ivory text-charcoal-900 dark:bg-white/10 dark:text-ivory'
                         }`}
                       >
                         {t(`reviews.sentiment.${r.sentiment}`)}
@@ -246,7 +246,7 @@ export default function ReviewsSection({ itemType, itemId }) {
                   </div>
                 )}
               </div>
-              <p className="mt-2 text-sm text-navy-900/75 dark:text-porcelain/75">{r.comment}</p>
+              <p className="mt-2 text-sm text-charcoal-800/80 dark:text-ivory/75">{r.comment}</p>
             </motion.div>
           ))}
         </AnimatePresence>

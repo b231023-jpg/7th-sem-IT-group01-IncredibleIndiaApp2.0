@@ -41,9 +41,9 @@ export default function Businesses() {
         <section className="card p-4 sm:p-6" aria-label={t('catalogue.filters')}>
           <div className="flex items-center gap-2 text-sm font-semibold"><SlidersHorizontal size={16} aria-hidden="true" /> {t('catalogue.category')}</div>
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" onClick={() => setType('')} aria-pressed={!type} className={`chip ${!type ? '!border-brass-500 !bg-brass-500 !text-navy-950' : ''}`}>{t('catalogue.all')}</button>
+            <button type="button" onClick={() => setType('')} aria-pressed={!type} className={`chip ${!type ? '!border-gold-500 !bg-gold-500 !text-charcoal-950' : ''}`}>{t('catalogue.all')}</button>
             {BUSINESS_TYPES.map((option) => (
-              <button key={option.value} type="button" onClick={() => setType(option.value)} aria-pressed={type === option.value} className={`chip ${type === option.value ? '!border-brass-500 !bg-brass-500 !text-navy-950' : ''}`}>{option.label}</button>
+              <button key={option.value} type="button" onClick={() => setType(option.value)} aria-pressed={type === option.value} className={`chip ${type === option.value ? '!border-gold-500 !bg-gold-500 !text-charcoal-950' : ''}`}>{option.label}</button>
             ))}
           </div>
         </section>

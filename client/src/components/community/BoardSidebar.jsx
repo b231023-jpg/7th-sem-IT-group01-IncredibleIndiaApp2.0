@@ -11,7 +11,7 @@ function Section({ title, children, defaultOpen = true }) {
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between rounded-control px-2 py-2 text-xs font-bold uppercase tracking-[0.18em] text-navy-800/70 hover:bg-black/5 dark:text-porcelain/80 dark:hover:bg-white/5"
+        className="flex w-full items-center justify-between rounded-control px-2 py-2 text-xs font-bold uppercase tracking-[0.18em] text-charcoal-800/80 hover:bg-black/5 dark:text-ivory/80 dark:hover:bg-white/5"
       >
         {title}
         <ChevronDown size={14} aria-hidden="true" className={`transition-transform ${open ? '' : '-rotate-90'}`} />
@@ -28,8 +28,8 @@ function BoardLink({ to, active, children }) {
       aria-current={active ? 'page' : undefined}
       className={`flex items-center justify-between gap-2 rounded-control px-3 py-2 text-sm transition-colors ${
         active
-          ? 'bg-navy-950 text-porcelain dark:bg-porcelain dark:text-navy-950'
-          : 'text-navy-800/80 hover:bg-black/5 dark:text-porcelain/80 dark:hover:bg-white/5'
+          ? 'bg-charcoal-950 text-ivory dark:bg-white dark:text-charcoal-950'
+          : 'text-charcoal-800/80 hover:bg-black/5 dark:text-ivory/80 dark:hover:bg-white/5'
       }`}
     >
       {children}
@@ -53,7 +53,7 @@ export default function BoardSidebar({ boards = [], activeSlug = '', onNavigate 
   return (
     <nav aria-label={t('community.boards.navLabel')} className="space-y-3">
       <div className="relative">
-        <Search size={15} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-navy-800/60 dark:text-porcelain/60" aria-hidden="true" />
+        <Search size={15} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-charcoal-800/80 dark:text-ivory/60" aria-hidden="true" />
         <input
           type="search"
           value={query}
@@ -78,7 +78,7 @@ export default function BoardSidebar({ boards = [], activeSlug = '', onNavigate 
 
       <Section title={t('community.boards.states')}>
         {stateBoards.length === 0 && (
-          <p className="px-3 py-2 text-xs text-navy-800/70 dark:text-porcelain/80">{t('community.boards.noMatch')}</p>
+          <p className="px-3 py-2 text-xs text-charcoal-800/80 dark:text-ivory/80">{t('community.boards.noMatch')}</p>
         )}
         {stateBoards.map((board) => (
           <BoardLink key={board.id} to={`/community?board=${board.slug}`} active={activeSlug === board.slug} onClick={onNavigate}>
@@ -90,12 +90,12 @@ export default function BoardSidebar({ boards = [], activeSlug = '', onNavigate 
 
       <Section title={t('community.boards.themes')}>
         {themeBoards.length === 0 && (
-          <p className="px-3 py-2 text-xs text-navy-800/70 dark:text-porcelain/80">{t('community.boards.noMatch')}</p>
+          <p className="px-3 py-2 text-xs text-charcoal-800/80 dark:text-ivory/80">{t('community.boards.noMatch')}</p>
         )}
         {themeBoards.map((board) => (
           <BoardLink key={board.id} to={`/community?board=${board.slug}`} active={activeSlug === board.slug} onClick={onNavigate}>
             <span className="flex min-w-0 items-center gap-1.5 truncate">
-              {board.official && <Sparkles size={12} aria-hidden="true" className="shrink-0 text-brass-700 dark:text-brass-300" />}
+              {board.official && <Sparkles size={12} aria-hidden="true" className="shrink-0 text-charcoal-700 dark:text-gold-300" />}
               <span className="truncate">c/{board.slug}</span>
             </span>
             <span className="text-[11px] tabular-nums opacity-70">{board.postsCount}</span>

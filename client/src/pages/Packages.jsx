@@ -93,17 +93,17 @@ export default function Packages() {
       <main className="page-shell py-10 sm:py-14">
         <section aria-label={t('packages.filters')}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-navy-900/65 dark:text-porcelain/80">
+            <p className="text-sm text-charcoal-800/80 dark:text-ivory/80">
               {packages ? t('packages.results', { count: packages.length }) : t('common.loading')}
             </p>
             <button type="button" onClick={() => setFiltersOpen((open) => !open)} aria-expanded={filtersOpen} aria-controls="package-filters" className="btn-secondary">
               <SlidersHorizontal size={16} aria-hidden="true" /> {t('packages.filters')}
-              {activeFilters.length > 0 && <span className="rounded-full bg-brass-500 px-2 py-0.5 text-xs text-navy-950">{activeFilters.length}</span>}
+              {activeFilters.length > 0 && <span className="rounded-full bg-gold-500 px-2 py-0.5 text-xs text-charcoal-950">{activeFilters.length}</span>}
             </button>
           </div>
 
           {filtersOpen && (
-            <div id="package-filters" className="mt-4 grid grid-cols-1 gap-4 border-t border-mist pt-6 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            <div id="package-filters" className="mt-4 grid grid-cols-1 gap-4 border-t border-stone pt-6 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4">
               <label className="block">
                 <span className="mb-1.5 block text-xs font-semibold">{t('packages.destination')}</span>
                 <select value={destination} onChange={(event) => updateParam('destination', event.target.value)} className="input">
@@ -139,10 +139,10 @@ export default function Packages() {
           )}
 
           {activeFilters.length > 0 && (
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-mist pt-4 dark:border-white/10">
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-stone pt-4 dark:border-white/10">
               <span className="text-xs font-semibold uppercase tracking-wider opacity-55">{t('packages.activeFilters')}</span>
               {activeFilters.map((filter) => (
-                <button key={filter.key} type="button" onClick={() => updateParam(filter.key, '')} className="chip !bg-navy-950 !text-white dark:!bg-porcelain dark:!text-navy-950">
+                <button key={filter.key} type="button" onClick={() => updateParam(filter.key, '')} className="chip !bg-charcoal-950 !text-white dark:!bg-white dark:!text-charcoal-950">
                   {filter.label}<X size={12} aria-hidden="true" />
                 </button>
               ))}

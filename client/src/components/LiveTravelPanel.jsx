@@ -34,7 +34,7 @@ export default function LiveTravelPanel({ destination }) {
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${destination.name}, ${destination.state}`)}`;
   return <div className="card p-5">
     <div className="flex items-center justify-between gap-3">
-      <h3 className="flex items-center gap-2 font-semibold"><CloudSun size={17} className="text-brass-700"/> Live travel data</h3>
+      <h3 className="flex items-center gap-2 font-semibold"><CloudSun size={17} className="text-charcoal-700"/> Live travel data</h3>
       <button type="button" onClick={load} disabled={loading} className="btn-ghost !p-2" title="Refresh live data"><RefreshCw size={15} className={loading ? 'animate-spin' : ''}/></button>
     </div>
     {live?.nearbyPlaces?.places?.length > 0 && <div className="mt-4"><p className="text-xs font-semibold uppercase tracking-wide opacity-60">Nearby live map places</p><div className="mt-2 flex flex-wrap gap-2">{live.nearbyPlaces.places.slice(0,5).map(p => <span key={`${p.name}-${p.lat}`} className="chip !px-2 !py-1 capitalize">{p.name}</span>)}</div></div>}
