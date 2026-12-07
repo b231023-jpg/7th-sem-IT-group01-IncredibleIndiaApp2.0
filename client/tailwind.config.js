@@ -20,6 +20,8 @@ export default {
         },
         ivory: '#f5f2ea',
         stone: '#e8e4da',
+        // Navbar chrome: a warm near-black that reads as charcoal, not green.
+        'warm-charcoal': '#292a27',
         gold: {
           50: '#fbf8f1',
           100: '#f4ecdd',

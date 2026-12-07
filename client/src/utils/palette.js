@@ -13,6 +13,7 @@ export const PALETTE = {
     700: '#3c4c41',
     500: '#627468',
   },
+  'warm-charcoal': '#292a27',
   ivory: '#f5f2ea',
   stone: '#e8e4da',
   gold: {

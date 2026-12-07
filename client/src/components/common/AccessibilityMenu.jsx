@@ -9,7 +9,7 @@ const SIZES = [
   { value: 2, labelKey: 'a11y.sizeLarger', size: 'text-lg' },
 ];
 
-export default function AccessibilityMenu({ overHero = false, className = '' }) {
+export default function AccessibilityMenu({ className = '' }) {
   const { t } = useTranslation();
   const { fontScale, setFontScale, highContrast, toggleHighContrast } = useAccessibility();
   const [open, setOpen] = useState(false);
@@ -44,11 +44,7 @@ export default function AccessibilityMenu({ overHero = false, className = '' }) 
         aria-expanded={open}
         aria-controls="accessibility-panel"
         aria-label={t('a11y.open')}
-        className={`flex h-9 w-9 items-center justify-center rounded-control border transition-colors ${
-          overHero
-            ? 'border-white/25 text-white hover:bg-white/10'
-            : 'border-stone text-charcoal-800 hover:bg-black/5 dark:border-white/15 dark:text-ivory dark:hover:bg-white/10'
-        }`}
+        className="flex h-9 w-9 items-center justify-center rounded-control border border-stone text-warm-charcoal transition-colors hover:bg-ivory dark:border-white/20 dark:text-ivory dark:hover:bg-white/10"
       >
         <Accessibility size={17} aria-hidden="true" />
       </button>
@@ -72,8 +68,8 @@ export default function AccessibilityMenu({ overHero = false, className = '' }) 
                   aria-pressed={active}
                   className={`flex min-h-[44px] flex-col items-center justify-center rounded-control border text-xs font-medium transition-colors ${
                     active
-                      ? 'border-charcoal-950 bg-charcoal-950 text-ivory'
-                      : 'border-stone bg-white text-charcoal-800 hover:border-charcoal-950/40'
+                      ? 'border-gold-500 bg-ivory font-semibold text-warm-charcoal dark:border-gold-300 dark:bg-white/10 dark:text-ivory'
+                      : 'border-stone bg-white text-warm-charcoal hover:bg-ivory dark:border-white/15 dark:bg-white/[0.04] dark:text-ivory dark:hover:bg-white/10'
                   }`}
                 >
                   <span aria-hidden="true" className={option.size}>

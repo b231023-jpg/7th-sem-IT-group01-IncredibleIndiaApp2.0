@@ -6,6 +6,7 @@
   :root {
     color-scheme: light;
     --color-charcoal: #29362f;
+    --color-warm-charcoal: #292a27;
     --color-ivory: #f5f2ea;
     --color-stone: #e8e4da;
     --color-gold: #b49a70;
@@ -157,6 +158,17 @@
   }
   .scrollbar-none::-webkit-scrollbar {
     display: none;
+  }
+
+  /* Navbar focus: a warm-charcoal outline clears 3:1 on the white bar. The
+     gold halo is decoration only, never the sole indicator. */
+  .site-navbar :focus-visible {
+    outline: 2px solid var(--color-warm-charcoal);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px rgba(180, 154, 112, 0.35);
+  }
+  html.dark .site-navbar :focus-visible {
+    outline-color: var(--color-ivory);
   }
 }
 

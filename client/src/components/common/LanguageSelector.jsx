@@ -4,7 +4,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Globe, Check } from 'lucide-react';
 import { LANGUAGES } from '../../i18n';
 
-export default function LanguageSelector({ overHero = false, compact = false }) {
+export default function LanguageSelector({ compact = false }) {
   const { t, i18n } = useTranslation();
   const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
@@ -28,9 +28,7 @@ export default function LanguageSelector({ overHero = false, compact = false }) 
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={t('language.selectLanguage')}
-        className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-sm transition-colors ${
-          overHero ? 'text-white hover:bg-white/10' : 'text-charcoal-800 hover:bg-black/5 dark:text-ivory dark:hover:bg-white/5'
-        }`}
+        className="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm text-warm-charcoal transition-colors hover:bg-ivory dark:text-ivory dark:hover:bg-white/10"
       >
         <Globe size={16} />
         <span className={compact ? 'sr-only' : 'hidden sm:inline'}>{current.native}</span>
@@ -43,7 +41,7 @@ export default function LanguageSelector({ overHero = false, compact = false }) 
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: reduceMotion ? 0 : 0.15 }}
-            className="glass absolute end-0 z-50 mt-2 max-h-[70vh] w-52 overflow-y-auto rounded-card p-1"
+            className="absolute end-0 z-50 mt-2 max-h-[70vh] w-52 overflow-y-auto rounded-card border border-stone bg-white p-1 text-warm-charcoal shadow-sm dark:border-stone/15 dark:bg-warm-charcoal dark:text-ivory"
           >
             {LANGUAGES.map((lang) => (
               <li key={lang.code}>
@@ -55,13 +53,15 @@ export default function LanguageSelector({ overHero = false, compact = false }) 
                     i18n.changeLanguage(lang.code);
                     setOpen(false);
                   }}
-                  className="flex w-full items-center justify-between rounded-control px-3 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                  className={`flex w-full items-center justify-between rounded-control px-3 py-2 text-sm transition-colors hover:bg-ivory dark:hover:bg-white/10 ${
+                    lang.code === current.code ? 'bg-ivory font-semibold dark:bg-white/10' : ''
+                  }`}
                 >
                   <span className="flex flex-col items-start leading-tight">
                     <span>{lang.native}</span>
-                    <span className="text-xs text-charcoal-800/80 dark:text-ivory/80">{lang.label}</span>
+                    <span className="text-xs text-warm-charcoal/70 dark:text-ivory/75">{lang.label}</span>
                   </span>
-                  {lang.code === current.code && <Check size={14} className="text-charcoal-700" />}
+                  {lang.code === current.code && <Check size={14} className="text-gold-600 dark:text-gold-300" />}
                 </button>
               </li>
             ))}

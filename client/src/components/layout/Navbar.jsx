@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Compass, LayoutDashboard, MapPin, Bookmark, User, LogOut, Ticket } from 'lucide-react';
@@ -14,6 +14,7 @@ export default function Navbar() {
   const [profileOpen, setProfileOpen] = useState(false);
   const { user, token, logout } = useAuthStore();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const headerRef = useRef(null);
 
   useEffect(() => {
@@ -33,8 +34,8 @@ export default function Navbar() {
   const navLinkClass = ({ isActive }) =>
     `relative px-1 py-2 text-sm font-medium transition-colors ${
       isActive
-        ? 'text-gold-300'
-        : 'text-ivory/90 hover:text-ivory'
+        ? 'text-warm-charcoal dark:text-ivory'
+        : 'text-warm-charcoal/80 hover:text-warm-charcoal dark:text-ivory/80 dark:hover:text-ivory'
     }`;
 
   const links = [
@@ -57,17 +58,17 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 border-b border-white/10 bg-charcoal-950 text-ivory shadow-sm"
+      className="site-navbar sticky top-0 z-40 border-b border-stone bg-white text-warm-charcoal shadow-sm dark:border-stone/15 dark:bg-warm-charcoal dark:text-ivory"
     >
       <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="flex items-center gap-2 font-display text-lg font-semibold text-ivory transition-colors"
+          className="flex items-center gap-2 font-display text-lg font-semibold text-warm-charcoal transition-colors dark:text-ivory"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold-500 text-charcoal-950">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold-500 text-warm-charcoal">
             <Compass size={18} />
           </span>
-          Incredible <span className="text-gold-300">India</span>
+          Incredible <span className="text-warm-charcoal dark:text-gold-300">India</span>
         </Link>
 
         <div className="hidden items-center gap-5 lg:flex">
@@ -86,11 +87,11 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <AccessibilityMenu overHero />
-          <LanguageSelector overHero compact />
-          <ThemeToggle overHero />
+          <AccessibilityMenu />
+          <LanguageSelector compact />
+          <ThemeToggle />
           {!token ? (
-            <Link to="/login" className="btn-on-dark ms-2 !py-2">
+            <Link to="/login" className="btn-accent ms-2 border border-gold-500 !py-2 text-warm-charcoal">
               {t('nav.login')}
             </Link>
           ) : (
@@ -98,9 +99,9 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setProfileOpen((o) => !o)}
-                className="flex items-center gap-2 rounded-full border border-white/30 py-1.5 ps-1.5 pe-3 text-ivory transition-colors hover:bg-white/10"
+                className="flex items-center gap-2 rounded-full border border-stone py-1.5 ps-1.5 pe-3 text-warm-charcoal transition-colors hover:bg-ivory dark:border-white/20 dark:text-ivory dark:hover:bg-white/10"
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gold-500 text-sm font-semibold text-charcoal-900">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gold-500 text-sm font-semibold text-warm-charcoal ring-1 ring-warm-charcoal/25">
                   {user?.name?.[0]?.toUpperCase() || 'U'}
                 </span>
                 <span className="text-sm font-medium">{user?.name?.split(' ')[0]}</span>
@@ -112,19 +113,19 @@ export default function Navbar() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.15 }}
-                    className="glass absolute end-0 mt-2 w-52 rounded-card p-1"
+                    className="absolute end-0 mt-2 w-52 rounded-card border border-stone bg-white p-1 text-warm-charcoal shadow-sm dark:border-stone/15 dark:bg-warm-charcoal dark:text-ivory"
                     onMouseLeave={() => setProfileOpen(false)}
                   >
-                    <ProfileLink to="/dashboard" icon={LayoutDashboard} label={t('nav.dashboard')} onClick={() => setProfileOpen(false)} />
-                    <ProfileLink to="/my-trips" icon={MapPin} label={t('nav.myTrips')} onClick={() => setProfileOpen(false)} />
-                    <ProfileLink to="/my-bookings" icon={Ticket} label={t('nav.myBookings')} onClick={() => setProfileOpen(false)} />
-                    <ProfileLink to="/saved" icon={Bookmark} label={t('nav.saved')} onClick={() => setProfileOpen(false)} />
-                    <ProfileLink to="/profile" icon={User} label={t('nav.profile')} onClick={() => setProfileOpen(false)} />
+                    <ProfileLink to="/dashboard" current={pathname} icon={LayoutDashboard} label={t('nav.dashboard')} onClick={() => setProfileOpen(false)} />
+                    <ProfileLink to="/my-trips" current={pathname} icon={MapPin} label={t('nav.myTrips')} onClick={() => setProfileOpen(false)} />
+                    <ProfileLink to="/my-bookings" current={pathname} icon={Ticket} label={t('nav.myBookings')} onClick={() => setProfileOpen(false)} />
+                    <ProfileLink to="/saved" current={pathname} icon={Bookmark} label={t('nav.saved')} onClick={() => setProfileOpen(false)} />
+                    <ProfileLink to="/profile" current={pathname} icon={User} label={t('nav.profile')} onClick={() => setProfileOpen(false)} />
                     {(user?.role === 'admin') && (
-                      <ProfileLink to="/admin" icon={LayoutDashboard} label="Admin" onClick={() => setProfileOpen(false)} />
+                      <ProfileLink to="/admin" current={pathname} icon={LayoutDashboard} label="Admin" onClick={() => setProfileOpen(false)} />
                     )}
                     {(user?.role === 'provider') && (
-                      <ProfileLink to="/provider" icon={LayoutDashboard} label="Provider" onClick={() => setProfileOpen(false)} />
+                      <ProfileLink to="/provider" current={pathname} icon={LayoutDashboard} label="Provider" onClick={() => setProfileOpen(false)} />
                     )}
                     <button
                       type="button"
@@ -142,7 +143,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="text-ivory transition-colors lg:hidden"
+          className="text-warm-charcoal transition-colors dark:text-ivory lg:hidden"
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
@@ -160,7 +161,7 @@ export default function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden bg-charcoal-900 text-ivory lg:hidden"
+            className="overflow-hidden border-t border-stone bg-white text-warm-charcoal dark:border-stone/15 dark:bg-warm-charcoal dark:text-ivory lg:hidden"
           >
             <div className="flex flex-col gap-1 px-4 pb-4">
               {links.map((link) => (
@@ -168,16 +169,22 @@ export default function Navbar() {
                   key={link.to}
                   to={link.to}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-control px-3 py-2.5 text-sm font-medium hover:bg-white/10"
+                  className={({ isActive }) =>
+                    `relative rounded-control px-3 py-2.5 text-sm font-medium hover:bg-ivory dark:hover:bg-white/10 ${
+                      isActive
+                        ? "bg-ivory font-semibold before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-gold-500 before:content-[''] dark:bg-white/10"
+                        : ''
+                    }`
+                  }
                 >
                   {link.label}
                 </NavLink>
               ))}
-              <div className="my-2 flex items-center justify-between border-t border-white/10 pt-3">
-                <LanguageSelector overHero />
+              <div className="my-2 flex items-center justify-between border-t border-stone pt-3 dark:border-stone/15">
+                <LanguageSelector />
                 <div className="flex items-center gap-2">
-                  <AccessibilityMenu overHero />
-                  <ThemeToggle overHero />
+                  <AccessibilityMenu />
+                  <ThemeToggle />
                 </div>
               </div>
               {!token ? (
@@ -186,13 +193,13 @@ export default function Navbar() {
                 </Link>
               ) : (
                 <>
-                  <NavLink to="/dashboard" onClick={() => setMobileOpen(false)} className="rounded-control px-3 py-2.5 text-sm hover:bg-white/10">
+                  <NavLink to="/dashboard" onClick={() => setMobileOpen(false)} className={({ isActive }) => `relative rounded-control px-3 py-2.5 text-sm hover:bg-ivory dark:hover:bg-white/10 ${isActive ? "bg-ivory font-semibold before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-gold-500 before:content-[''] dark:bg-white/10" : ''}`}>
                     {t('nav.dashboard')}
                   </NavLink>
-                  <NavLink to="/my-trips" onClick={() => setMobileOpen(false)} className="rounded-control px-3 py-2.5 text-sm hover:bg-white/10">
+                  <NavLink to="/my-trips" onClick={() => setMobileOpen(false)} className={({ isActive }) => `relative rounded-control px-3 py-2.5 text-sm hover:bg-ivory dark:hover:bg-white/10 ${isActive ? "bg-ivory font-semibold before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-gold-500 before:content-[''] dark:bg-white/10" : ''}`}>
                     {t('nav.myTrips')}
                   </NavLink>
-                  <NavLink to="/my-bookings" onClick={() => setMobileOpen(false)} className="rounded-control px-3 py-2.5 text-sm hover:bg-white/10">
+                  <NavLink to="/my-bookings" onClick={() => setMobileOpen(false)} className={({ isActive }) => `relative rounded-control px-3 py-2.5 text-sm hover:bg-ivory dark:hover:bg-white/10 ${isActive ? "bg-ivory font-semibold before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-gold-500 before:content-[''] dark:bg-white/10" : ''}`}>
                     {t('nav.myBookings')}
                   </NavLink>
                   <button
@@ -215,13 +222,18 @@ export default function Navbar() {
   );
 }
 
-function ProfileLink({ to, icon: Icon, label, onClick }) {
+function ProfileLink({ to, icon: Icon, label, onClick, current }) {
+  const selected = current === to;
   return (
     <Link
       to={to}
       onClick={onClick}
-      className="flex items-center gap-2 rounded-control px-3 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10"
+      aria-current={selected ? 'page' : undefined}
+      className={`relative flex items-center gap-2 rounded-control px-3 py-2 text-sm hover:bg-ivory dark:hover:bg-white/10 ${
+        selected ? 'bg-ivory font-semibold dark:bg-white/10' : ''
+      }`}
     >
+      {selected && <span className="absolute inset-y-2 start-0 w-0.5 rounded-full bg-gold-500" aria-hidden="true" />}
       <Icon size={15} /> {label}
     </Link>
   );
