@@ -59,7 +59,7 @@ export default function LanguageSelector({ overHero = false, compact = false }) 
                 >
                   <span className="flex flex-col items-start leading-tight">
                     <span>{lang.native}</span>
-                    <span className="text-xs text-navy-900/65 dark:text-porcelain/50">{lang.label}</span>
+                    <span className="text-xs text-navy-900/65 dark:text-porcelain/80">{lang.label}</span>
                   </span>
                   {lang.code === current.code && <Check size={14} className="text-brass-700" />}
                 </button>

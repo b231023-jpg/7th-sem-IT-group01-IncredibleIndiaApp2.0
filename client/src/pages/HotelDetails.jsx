@@ -92,7 +92,7 @@ export default function HotelDetails() {
       />
 
       <main className="page-shell py-10 sm:py-14">
-        <Link to="/hotels" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-navy-800/65 hover:text-brass-700 dark:text-porcelain/65 dark:hover:text-brass-300">
+        <Link to="/hotels" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-navy-800/65 hover:text-brass-700 dark:text-porcelain/80 dark:hover:text-brass-300">
           <ArrowLeft size={15} className="rtl:rotate-180" aria-hidden="true" /> {t('nav.hotels')}
         </Link>
 
@@ -140,7 +140,7 @@ export default function HotelDetails() {
             </section>
 
             {!hotel.realTimeAvailabilityIntegrated && (
-              <p className="flex items-start gap-2 rounded-card bg-slate-100 p-4 text-xs leading-5 text-navy-900/70 dark:bg-white/5 dark:text-porcelain/70">
+              <p className="flex items-start gap-2 rounded-card bg-slate-100 p-4 text-xs leading-5 text-navy-900/70 dark:bg-white/5 dark:text-porcelain/80">
                 <Info size={15} className="mt-0.5 shrink-0" aria-hidden="true" /> {t('details.availabilityNotice')}
               </p>
             )}

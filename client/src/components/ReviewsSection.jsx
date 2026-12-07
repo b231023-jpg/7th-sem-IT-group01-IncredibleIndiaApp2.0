@@ -29,7 +29,7 @@ function StarInput({ value, onChange }) {
             className={
               (hover || value) >= n
                 ? 'fill-brass-400 text-brass-400'
-                : 'fill-transparent text-navy-900/65 dark:text-porcelain/50'
+                : 'fill-transparent text-navy-900/65 dark:text-porcelain/80'
             }
           />
         </button>
@@ -120,7 +120,7 @@ export default function ReviewsSection({ itemType, itemId }) {
         <h2 className="font-display text-xl font-semibold">
           {t('reviews.title')}
           {summary.totalReviews > 0 && (
-            <span className="ms-2 text-sm font-normal text-navy-900/65 dark:text-porcelain/50">
+            <span className="ms-2 text-sm font-normal text-navy-900/65 dark:text-porcelain/80">
               {t('reviews.summary', { rating: summary.averageRating, count: summary.totalReviews })}
             </span>
           )}
@@ -176,7 +176,7 @@ export default function ReviewsSection({ itemType, itemId }) {
 
       {!isAuthenticated() && (
         <div className="card mb-6 flex items-center justify-between p-4 text-sm">
-          <span className="text-navy-900/65 dark:text-porcelain/60">{t('reviews.loginPrompt')}</span>
+          <span className="text-navy-900/65 dark:text-porcelain/80">{t('reviews.loginPrompt')}</span>
           <Link to="/login" className="font-medium text-brass-700 hover:underline dark:text-brass-300">
             {t('reviews.loginCta')}
           </Link>
@@ -212,10 +212,10 @@ export default function ReviewsSection({ itemType, itemId }) {
                       <Star
                         key={n}
                         size={13}
-                        className={n <= r.rating ? 'fill-brass-400 text-brass-400' : 'fill-transparent text-navy-900/65 dark:text-porcelain/50'}
+                        className={n <= r.rating ? 'fill-brass-400 text-brass-400' : 'fill-transparent text-navy-900/65 dark:text-porcelain/80'}
                       />
                     ))}
-                    <span className="ms-1 text-xs text-navy-900/65 dark:text-porcelain/50">
+                    <span className="ms-1 text-xs text-navy-900/65 dark:text-porcelain/80">
                       {new Date(r.createdAt).toLocaleDateString('en-IN')}
                     </span>
                     {r.sentiment && (

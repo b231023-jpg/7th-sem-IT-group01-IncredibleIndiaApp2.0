@@ -118,7 +118,7 @@ export default function AdminBookings() {
           {!error && items && items.length > 0 && (
             <div className="overflow-x-auto rounded-card border border-mist bg-white dark:border-white/10 dark:bg-white/[0.04]">
               <table className="w-full min-w-[52rem] text-start text-sm">
-                <thead className="border-b border-mist text-[10px] uppercase tracking-wider text-navy-800/70 dark:border-white/10 dark:text-porcelain/50">
+                <thead className="border-b border-mist text-[10px] uppercase tracking-wider text-navy-800/70 dark:border-white/10 dark:text-porcelain/80">
                   <tr>
                     <th scope="col" className="px-4 py-4 font-semibold">{t('admin.bookingsItem')}</th>
                     <th scope="col" className="px-4 py-4 font-semibold">{t('admin.bookingsTraveller')}</th>
@@ -132,15 +132,15 @@ export default function AdminBookings() {
                     <tr key={booking._id} className="border-b border-mist last:border-0 dark:border-white/10">
                       <td className="px-4 py-4">
                         <p className="font-medium">{booking.itemName}</p>
-                        <p className="text-xs text-navy-800/70 dark:text-porcelain/55">
+                        <p className="text-xs text-navy-800/70 dark:text-porcelain/80">
                           {t(`admin.bookingsType${booking.type === 'guide' ? 'Guide' : 'Package'}`)} · {booking.payment?.status || '—'}
                         </p>
                       </td>
-                      <td className="px-4 py-4 text-navy-800/70 dark:text-porcelain/70">
+                      <td className="px-4 py-4 text-navy-800/70 dark:text-porcelain/80">
                         <p>{booking.user?.name || '—'}</p>
                         <p className="text-xs">{booking.user?.email || ''}</p>
                       </td>
-                      <td className="px-4 py-4 text-navy-800/70 dark:text-porcelain/70">
+                      <td className="px-4 py-4 text-navy-800/70 dark:text-porcelain/80">
                         {booking.travelDate ? new Date(booking.travelDate).toLocaleDateString(i18n.resolvedLanguage || 'en', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'}
                       </td>
                       <td className="px-4 py-4">{`₹${Number(booking.amountINR || 0).toLocaleString('en-IN')}`}</td>

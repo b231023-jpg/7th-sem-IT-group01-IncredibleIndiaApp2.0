@@ -35,7 +35,7 @@ export default function Analytics() {
         </div>
         <section className="mt-6 rounded-card border border-mist bg-white p-5 dark:border-white/10 dark:bg-white/[0.04] sm:p-6" aria-label={t('provider.chartTitle')}>
           <h2 className="font-display text-xl font-semibold">{t('provider.chartTitle')}</h2>
-          {chartData.length === 0 ? <p className="py-12 text-center text-sm text-navy-800/70 dark:text-porcelain/55">{t('provider.emptyChart')}</p> : (
+          {chartData.length === 0 ? <p className="py-12 text-center text-sm text-navy-800/70 dark:text-porcelain/80">{t('provider.emptyChart')}</p> : (
             <div className="mt-5 h-72 w-full" role="img" aria-label={t('provider.chartTitle')}>
               <ResponsiveContainer width="100%" height="100%"><BarChart data={chartData}><CartesianGrid strokeDasharray="3 3" stroke="#dce5e8" /><XAxis dataKey="name" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} allowDecimals={false} /><Tooltip contentStyle={{ borderRadius: 10, fontSize: 12, borderColor: '#dce5e8' }} /><Bar dataKey="views" name={t('provider.viewsLabel')} fill="#b49a70" radius={[4, 4, 0, 0]} /><Bar dataKey="inquiries" name={t('provider.inquiriesLabel')} fill="#526d66" radius={[4, 4, 0, 0]} /></BarChart></ResponsiveContainer>
             </div>
@@ -48,6 +48,6 @@ export default function Analytics() {
 
 function StatCard({ icon: Icon, label, value }) {
   return (
-    <div className="flex items-center gap-4 rounded-card border border-mist bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-mist text-sage-700 dark:bg-white/10 dark:text-sage-200"><Icon size={18} /></span><div><p className="font-display text-2xl font-semibold">{value}</p><p className="mt-1 text-xs text-navy-800/70 dark:text-porcelain/50">{label}</p></div></div>
+    <div className="flex items-center gap-4 rounded-card border border-mist bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-mist text-sage-700 dark:bg-white/10 dark:text-sage-200"><Icon size={18} /></span><div><p className="font-display text-2xl font-semibold">{value}</p><p className="mt-1 text-xs text-navy-800/70 dark:text-porcelain/80">{label}</p></div></div>
   );
 }

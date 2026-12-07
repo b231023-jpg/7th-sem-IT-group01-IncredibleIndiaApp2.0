@@ -27,7 +27,7 @@ export default function AdminConfirmDialog({ open, title, body, confirmLabel, bu
       <h2 id="admin-confirm-title" className="font-display text-xl font-semibold">
         {title}
       </h2>
-      {body && <p className="mt-2 text-sm text-navy-800/70 dark:text-porcelain/60">{body}</p>}
+      {body && <p className="mt-2 text-sm text-navy-800/70 dark:text-porcelain/80">{body}</p>}
       <div className="mt-6 flex justify-end gap-2">
         <button type="button" onClick={onCancel} className="btn-ghost !px-4 !py-2 text-sm">
           {t('admin.cancel')}

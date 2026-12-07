@@ -15,7 +15,7 @@ export default function Footer() {
               </span>
               Incredible <span className="text-brass-300">India</span>
             </Link>
-            <p className="mt-3 max-w-sm text-sm leading-6 text-porcelain/65">
+            <p className="mt-3 max-w-sm text-sm leading-6 text-porcelain/85">
               Discover better. Travel smarter. Support local. An AI-powered tourism ecosystem built for India's
               hidden destinations and local communities.
             </p>
@@ -41,7 +41,7 @@ export default function Footer() {
             ]}
           />
         </div>
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-sm text-porcelain/60 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-sm text-porcelain/80 sm:flex-row sm:items-center">
           <div>
             <p>&copy; {new Date().getFullYear()} Incredible India.</p>
             <p className="mt-1 text-xs text-porcelain/70">
@@ -66,7 +66,7 @@ function FooterColumn({ title, links }) {
       <ul className="mt-3 space-y-2">
         {links.map((link) => (
           <li key={link.to}>
-            <Link to={link.to} className="text-sm text-porcelain/70 transition-colors hover:text-porcelain">
+            <Link to={link.to} className="text-sm text-porcelain/85 transition-colors hover:text-porcelain">
               {link.label}
             </Link>
           </li>

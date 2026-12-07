@@ -108,7 +108,7 @@ export default function BookingDialog({ open, onClose, mode, item }) {
       <div className="max-h-[75vh] overflow-y-auto p-5">
         {!token ? (
           <div className="space-y-4">
-            <p className="text-sm leading-6 text-navy-900/70 dark:text-porcelain/70">{t('bookings.loginRequired')}</p>
+            <p className="text-sm leading-6 text-navy-900/70 dark:text-porcelain/80">{t('bookings.loginRequired')}</p>
             <Link to="/login" className="btn-primary" onClick={close}>{t('nav.login')}</Link>
           </div>
         ) : created ? (
@@ -119,7 +119,7 @@ export default function BookingDialog({ open, onClose, mode, item }) {
                 <p className="text-sm font-semibold">
                   {isGuide ? t('guideBooking.requestedStatus') : t('bookings.pendingStatus')}
                 </p>
-                <p className="mt-1 text-sm leading-6 text-navy-900/65 dark:text-porcelain/65">
+                <p className="mt-1 text-sm leading-6 text-navy-900/65 dark:text-porcelain/80">
                   {isGuide ? t('guideBooking.requestedBody') : t('bookings.pendingBody')}
                 </p>
               </div>
@@ -148,7 +148,7 @@ export default function BookingDialog({ open, onClose, mode, item }) {
             )}
 
             {isGuide && created.amountINR > 0 && (
-              <p className="text-xs leading-5 text-navy-900/65 dark:text-porcelain/60">
+              <p className="text-xs leading-5 text-navy-900/65 dark:text-porcelain/80">
                 {t('guideBooking.feeNote', { amount: formatINR(created.amountINR) })}
               </p>
             )}

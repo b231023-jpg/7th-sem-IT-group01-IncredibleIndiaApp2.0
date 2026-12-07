@@ -20,7 +20,7 @@ export default function TripCard({ trip, onDelete, onShare }) {
           {t(`status.${trip.status}`, { defaultValue: trip.status })}
         </span>
       </div>
-      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-navy-800/65 dark:text-porcelain/65">
+      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-navy-800/65 dark:text-porcelain/80">
         <span className="inline-flex items-center gap-1.5"><MapPin size={14} /> {trip.destinationName}</span>
         {trip.startDate && (
           <span className="inline-flex items-center gap-1.5">

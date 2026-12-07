@@ -65,11 +65,11 @@ export default function SharedTrip() {
 
   return (
     <div className="pb-16">
-      <section className="bg-navy-950 py-12 text-white sm:py-16">
+      <section className="bg-navy-950 py-12 text-porcelain sm:py-16">
         <div className="page-shell mx-auto max-w-4xl">
           <p className="eyebrow !text-brass-300">{t('sharedTrip.eyebrow')}</p>
           <h1 className="display-title mt-3">{trip.title}</h1>
-          <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-porcelain/70">
+          <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-porcelain/85">
             <span className="inline-flex items-center gap-1.5"><MapPin size={14} aria-hidden="true" /> {trip.destinationName}</span>
             <span className="inline-flex items-center gap-1.5"><Calendar size={14} aria-hidden="true" /> {t('tripDetails.daysCount', { count: trip.itinerary?.length || 0 })}</span>
             {trip.startDate && (
@@ -91,7 +91,7 @@ export default function SharedTrip() {
       </section>
 
       <main className="page-shell mx-auto max-w-4xl">
-        <p className="mt-6 rounded-control border border-mist bg-white p-4 text-sm leading-6 text-navy-800/70 dark:border-white/10 dark:bg-white/[0.04] dark:text-porcelain/70">
+        <p className="mt-6 rounded-control border border-mist bg-white p-4 text-sm leading-6 text-navy-800/70 dark:border-white/10 dark:bg-white/[0.04] dark:text-porcelain/80">
           {t('sharedTrip.subtitle')} {t('sharedTrip.privacyNote')}
         </p>
 
@@ -106,12 +106,12 @@ export default function SharedTrip() {
 
         <ItineraryTimeline trip={trip} />
 
-        <section className="mt-10 flex flex-col items-center justify-between gap-4 rounded-card bg-navy-950 p-6 text-white sm:flex-row">
+        <section className="mt-10 flex flex-col items-center justify-between gap-4 rounded-card bg-navy-950 p-6 text-porcelain sm:flex-row">
           <div>
             <p className="font-display text-xl font-semibold">{t('sharedTrip.title')}</p>
-            <p className="mt-1 text-sm text-porcelain/65">{t('common.tagline')}</p>
+            <p className="mt-1 text-sm text-porcelain/85">{t('common.tagline')}</p>
           </div>
-          <Link to="/planner" className="btn-primary shrink-0">
+          <Link to="/planner" className="btn-accent shrink-0">
             <Compass size={16} aria-hidden="true" /> {t('sharedTrip.planOwn')}
           </Link>
         </section>

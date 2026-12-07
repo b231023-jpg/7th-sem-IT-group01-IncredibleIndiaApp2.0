@@ -34,7 +34,7 @@ export default function Navbar() {
     `relative px-1 py-2 text-sm font-medium transition-colors ${
       isActive
         ? 'text-brass-300'
-        : 'text-porcelain/80 hover:text-porcelain'
+        : 'text-porcelain/90 hover:text-porcelain'
     }`;
 
   const links = [
@@ -64,7 +64,7 @@ export default function Navbar() {
           to="/"
           className="flex items-center gap-2 font-display text-lg font-semibold text-porcelain transition-colors"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-800 text-brass-400 dark:bg-brass-500 dark:text-navy-900">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brass-500 text-navy-950">
             <Compass size={18} />
           </span>
           Incredible <span className="text-brass-300">India</span>
@@ -98,7 +98,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setProfileOpen((o) => !o)}
-                className="flex items-center gap-2 rounded-full border border-white/30 py-1.5 ps-1.5 pe-3 text-white transition-colors hover:bg-white/10"
+                className="flex items-center gap-2 rounded-full border border-white/30 py-1.5 ps-1.5 pe-3 text-porcelain transition-colors hover:bg-white/10"
               >
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brass-500 text-sm font-semibold text-navy-900">
                   {user?.name?.[0]?.toUpperCase() || 'U'}
@@ -181,7 +181,7 @@ export default function Navbar() {
                 </div>
               </div>
               {!token ? (
-                <Link to="/login" onClick={() => setMobileOpen(false)} className="btn-primary mt-2 w-full">
+                <Link to="/login" onClick={() => setMobileOpen(false)} className="btn-accent mt-2 w-full">
                   {t('nav.login')}
                 </Link>
               ) : (

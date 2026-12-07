@@ -55,19 +55,19 @@ export default function Profile() {
         <section className="rounded-card border border-mist bg-white p-5 dark:border-white/10 dark:bg-white/[0.04] sm:p-6">
           <div className="flex items-center gap-4">
             <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-control bg-navy-950 font-display text-2xl font-semibold text-brass-300 dark:bg-porcelain dark:text-navy-950">{user?.name?.[0]?.toUpperCase() || <Award size={23} />}</span>
-            <div className="min-w-0"><h2 className="truncate font-display text-xl font-semibold">{user?.name}</h2><p className="truncate text-sm text-navy-800/70 dark:text-porcelain/55">{user?.email}</p></div>
+            <div className="min-w-0"><h2 className="truncate font-display text-xl font-semibold">{user?.name}</h2><p className="truncate text-sm text-navy-800/70 dark:text-porcelain/80">{user?.email}</p></div>
           </div>
         </section>
 
         <section className="mt-8">
           <div className="flex items-center gap-2"><Trophy size={19} className="text-brass-700 dark:text-brass-300" /><h2 className="font-display text-2xl font-semibold">{t('profile.achievementsTitle')}</h2></div>
-          <p className="mt-2 text-sm text-navy-800/70 dark:text-porcelain/55">{t('profile.achievementsBody')}</p>
+          <p className="mt-2 text-sm text-navy-800/70 dark:text-porcelain/80">{t('profile.achievementsBody')}</p>
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {badges.map((badge) => (
               <article key={badge.id} className={`rounded-card border p-4 ${badge.earned ? 'border-brass-400/35 bg-brass-50 dark:bg-brass-500/10' : 'border-mist bg-white/50 dark:border-white/10 dark:bg-white/[0.02]'}`}>
                 <div className="flex items-start gap-3">
-                  <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-control ${badge.earned ? 'bg-brass-500 text-navy-950' : 'bg-black/5 text-navy-800/70 dark:bg-white/10 dark:text-porcelain/50'}`}>{badge.earned ? <Trophy size={16} /> : <LockKeyhole size={16} />}</span>
-                  <div><p className="text-sm font-semibold">{t(`profile.badges.${badge.id}.label`)}</p><p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/55">{t(`profile.badges.${badge.id}.description`)}</p><p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-sage-700 dark:text-sage-300">{badge.earned ? t('profile.earned') : t('profile.locked')}</p></div>
+                  <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-control ${badge.earned ? 'bg-brass-500 text-navy-950' : 'bg-black/5 text-navy-800/70 dark:bg-white/10 dark:text-porcelain/80'}`}>{badge.earned ? <Trophy size={16} /> : <LockKeyhole size={16} />}</span>
+                  <div><p className="text-sm font-semibold">{t(`profile.badges.${badge.id}.label`)}</p><p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/80">{t(`profile.badges.${badge.id}.description`)}</p><p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-sage-700 dark:text-sage-300">{badge.earned ? t('profile.earned') : t('profile.locked')}</p></div>
                 </div>
               </article>
             ))}
@@ -75,7 +75,7 @@ export default function Profile() {
         </section>
 
         <form onSubmit={handleSave} className="mt-10 space-y-7 rounded-card border border-mist bg-white p-5 dark:border-white/10 dark:bg-white/[0.04] sm:p-7">
-          <div><h2 className="font-display text-2xl font-semibold">{t('profile.formTitle')}</h2><p className="mt-1 text-sm text-navy-800/70 dark:text-porcelain/55">{t('profile.formSubtitle')}</p></div>
+          <div><h2 className="font-display text-2xl font-semibold">{t('profile.formTitle')}</h2><p className="mt-1 text-sm text-navy-800/70 dark:text-porcelain/80">{t('profile.formSubtitle')}</p></div>
           <div>
             <label htmlFor="profile-name" className="mb-1.5 block text-sm font-medium">{t('auth.name')}</label>
             <input id="profile-name" required minLength={2} maxLength={80} value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} className="input" autoComplete="name" />

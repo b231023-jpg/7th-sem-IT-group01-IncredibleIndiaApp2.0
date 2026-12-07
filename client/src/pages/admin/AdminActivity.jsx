@@ -75,10 +75,10 @@ export default function AdminActivity() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-sm font-medium">
                       <span className="font-mono text-xs text-brass-700">{entry.action}</span>
-                      <span className="mx-2 text-navy-800/70 dark:text-porcelain/55">·</span>
+                      <span className="mx-2 text-navy-800/70 dark:text-porcelain/80">·</span>
                       {entry.targetLabel || entry.targetType}
                     </p>
-                    <time className="text-xs text-navy-800/70 dark:text-porcelain/55" dateTime={entry.createdAt}>
+                    <time className="text-xs text-navy-800/70 dark:text-porcelain/80" dateTime={entry.createdAt}>
                       {new Date(entry.createdAt).toLocaleString(i18n.resolvedLanguage || 'en', {
                         day: 'numeric',
                         month: 'short',
@@ -88,7 +88,7 @@ export default function AdminActivity() {
                       })}
                     </time>
                   </div>
-                  <p className="mt-1 text-xs text-navy-800/70 dark:text-porcelain/55">
+                  <p className="mt-1 text-xs text-navy-800/70 dark:text-porcelain/80">
                     {t('admin.activityActor')}: {entry.actorName}
                     {entry.detail ? ` · ${entry.detail}` : ''}
                   </p>

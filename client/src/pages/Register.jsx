@@ -40,7 +40,7 @@ export default function Register() {
     <div>
       <p className="eyebrow">{t('auth.registerEyebrow')}</p>
       <h1 className="mt-2 font-display text-3xl font-semibold">{t('auth.register')}</h1>
-      <p className="mt-2 text-sm leading-6 text-navy-800/70 dark:text-porcelain/60">{t('auth.registerSubtitle')}</p>
+      <p className="mt-2 text-sm leading-6 text-navy-800/70 dark:text-porcelain/80">{t('auth.registerSubtitle')}</p>
 
       <form onSubmit={handleSubmit} className="mt-7 space-y-5">
         <div>
@@ -56,7 +56,7 @@ export default function Register() {
             <label htmlFor="password" className="mb-1.5 block text-sm font-medium">{t('auth.password')}</label>
             <div className="relative">
               <input id="password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" required minLength={6} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="input !pe-10" />
-              <button type="button" onClick={() => setShowPassword((s) => !s)} className="absolute end-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-navy-800/70 hover:bg-navy-950/5 dark:text-porcelain/50 dark:hover:bg-white/5" aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}>
+              <button type="button" onClick={() => setShowPassword((s) => !s)} className="absolute end-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-navy-800/70 hover:bg-navy-950/5 dark:text-porcelain/80 dark:hover:bg-white/5" aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}>
                 {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
               </button>
             </div>
@@ -91,7 +91,7 @@ export default function Register() {
         <button type="submit" disabled={loading} className="btn-primary w-full"><UserPlus size={16} /> {loading ? t('common.loading') : t('auth.register')}</button>
       </form>
 
-      <p className="mt-7 border-t border-mist pt-6 text-center text-sm text-navy-800/70 dark:border-white/10 dark:text-porcelain/60">
+      <p className="mt-7 border-t border-mist pt-6 text-center text-sm text-navy-800/70 dark:border-white/10 dark:text-porcelain/80">
         {t('auth.hasAccount')}{' '}
         <Link to="/login" className="font-semibold text-sage-700 hover:underline dark:text-sage-200">{t('auth.login')}</Link>
       </p>

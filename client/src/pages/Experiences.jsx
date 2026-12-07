@@ -88,7 +88,7 @@ export default function Experiences() {
         </section>
 
         <section className="mt-10" aria-live="polite">
-          {!error && experiences && <p className="mb-5 text-sm text-navy-800/70 dark:text-porcelain/60">{t('catalogue.experiencesResultsCount', { count: experiences.length })}</p>}
+          {!error && experiences && <p className="mb-5 text-sm text-navy-800/70 dark:text-porcelain/80">{t('catalogue.experiencesResultsCount', { count: experiences.length })}</p>}
           {error && <ErrorState message={t('catalogue.experiencesLoadError')} onRetry={load} />}
           {!error && !experiences && <SkeletonGrid count={9} />}
           {!error && experiences && experiences.length === 0 && <EmptyState icon={Sparkles} title={t('catalogue.noExperiencesTitle')} description={t('catalogue.noExperiencesDescription')} />}

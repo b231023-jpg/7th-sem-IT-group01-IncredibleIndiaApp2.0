@@ -182,9 +182,9 @@ export default function AdminOverview() {
                         {index + 1}
                       </span>
                       <span className="truncate font-medium">{destination.name}</span>
-                      <span className="shrink-0 text-xs text-navy-800/70 dark:text-porcelain/55">{destination.state}</span>
+                      <span className="shrink-0 text-xs text-navy-800/70 dark:text-porcelain/80">{destination.state}</span>
                     </span>
-                    <span className="shrink-0 text-xs text-navy-800/70 dark:text-porcelain/55">
+                    <span className="shrink-0 text-xs text-navy-800/70 dark:text-porcelain/80">
                       {t('admin.savesCount', { count: destination.saves })}
                     </span>
                   </div>
@@ -205,8 +205,8 @@ function StatCard({ icon: Icon, label, value, note }) {
         <Icon size={16} />
       </span>
       <p className="mt-4 font-display text-2xl font-semibold">{value}</p>
-      <p className="mt-1 text-[11px] leading-4 text-navy-800/70 dark:text-porcelain/50">{label}</p>
-      {note && <p className="mt-1 text-[10px] leading-4 text-navy-800/70 dark:text-porcelain/55">{note}</p>}
+      <p className="mt-1 text-[11px] leading-4 text-navy-800/70 dark:text-porcelain/80">{label}</p>
+      {note && <p className="mt-1 text-[10px] leading-4 text-navy-800/70 dark:text-porcelain/80">{note}</p>}
     </div>
   );
 }
@@ -221,5 +221,5 @@ function Section({ title, className = '', children }) {
 }
 
 function Empty({ text }) {
-  return <p className="py-16 text-center text-sm text-navy-800/70 dark:text-porcelain/55">{text}</p>;
+  return <p className="py-16 text-center text-sm text-navy-800/70 dark:text-porcelain/80">{text}</p>;
 }

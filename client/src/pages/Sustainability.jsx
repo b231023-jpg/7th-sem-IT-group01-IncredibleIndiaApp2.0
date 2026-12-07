@@ -81,7 +81,7 @@ export default function Sustainability() {
               <article key={index} className="rounded-card border border-mist bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
                 <Icon size={22} className="text-sage-600 dark:text-sage-300" aria-hidden="true" />
                 <h3 className="mt-4 font-display text-lg font-semibold">{t(`sustainability.tips.${index}.title`)}</h3>
-                <p className="mt-2 text-sm leading-6 text-navy-800/65 dark:text-porcelain/65">{t(`sustainability.tips.${index}.body`)}</p>
+                <p className="mt-2 text-sm leading-6 text-navy-800/65 dark:text-porcelain/80">{t(`sustainability.tips.${index}.body`)}</p>
               </article>
             );
           })}

@@ -187,7 +187,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
           <h2 id="share-trip-title" className="mt-1 font-display text-2xl font-semibold">
             {t('share.title')}
           </h2>
-          <p className="mt-1 text-sm text-navy-800/65 dark:text-porcelain/65">
+          <p className="mt-1 text-sm text-navy-800/65 dark:text-porcelain/80">
             {t('share.subtitle', { title: trip?.title || '' })}
           </p>
         </div>
@@ -203,7 +203,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
 
       <div className="space-y-5 p-5 sm:p-6">
         {loading && (
-          <p role="status" className="flex items-center gap-2 text-sm text-navy-800/65 dark:text-porcelain/65">
+          <p role="status" className="flex items-center gap-2 text-sm text-navy-800/65 dark:text-porcelain/80">
             <Loader2 size={16} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
             {t('share.loading')}
           </p>
@@ -235,7 +235,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
               <p className="flex items-center gap-2 text-sm font-semibold">
                 {share.enabled
                   ? <Check size={16} className="text-sage-600 dark:text-sage-300" aria-hidden="true" />
-                  : <Lock size={16} className="text-navy-800/70 dark:text-porcelain/50" aria-hidden="true" />}
+                  : <Lock size={16} className="text-navy-800/70 dark:text-porcelain/80" aria-hidden="true" />}
                 {share.enabled ? t('share.enabled') : t('share.disabled')}
               </p>
               {share.enabled ? (
@@ -277,7 +277,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                       />
                       <span>
                         <span className="font-medium">{t('share.linkOption')}</span>
-                        <span className="mt-0.5 block text-xs leading-5 text-navy-800/70 dark:text-porcelain/60">
+                        <span className="mt-0.5 block text-xs leading-5 text-navy-800/70 dark:text-porcelain/80">
                           {t('share.linkOptionHint')}
                         </span>
                       </span>
@@ -294,7 +294,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                       />
                       <span>
                         <span className="font-medium">{t('share.privateOption')}</span>
-                        <span className="mt-0.5 block text-xs leading-5 text-navy-800/70 dark:text-porcelain/60">
+                        <span className="mt-0.5 block text-xs leading-5 text-navy-800/70 dark:text-porcelain/80">
                           {t('share.privateOptionHint')}
                         </span>
                       </span>
@@ -335,7 +335,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                     <QrCode size={17} className="text-brass-700 dark:text-brass-300" aria-hidden="true" />
                     <h3 className="font-display text-lg font-semibold">{t('share.qrTitle')}</h3>
                   </div>
-                  <p className="mt-1 text-xs text-navy-800/70 dark:text-porcelain/60">{t('share.qrHint')}</p>
+                  <p className="mt-1 text-xs text-navy-800/70 dark:text-porcelain/80">{t('share.qrHint')}</p>
 
                   <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
                     <div className="flex h-44 w-44 shrink-0 items-center justify-center rounded-control bg-white p-2">
@@ -367,7 +367,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                       >
                         <RefreshCw size={14} aria-hidden="true" /> {t('share.regenerate')}
                       </button>
-                      <p className="flex items-start gap-1.5 text-[11px] leading-4 text-navy-800/70 dark:text-porcelain/55">
+                      <p className="flex items-start gap-1.5 text-[11px] leading-4 text-navy-800/70 dark:text-porcelain/80">
                         <Link2 size={12} className="mt-0.5 shrink-0" aria-hidden="true" />
                         {t('share.privacyNote')}
                       </p>

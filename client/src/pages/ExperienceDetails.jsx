@@ -94,7 +94,7 @@ export default function ExperienceDetails() {
       />
 
       <main className="page-shell py-10 sm:py-14">
-        <Link to="/experiences" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-navy-800/65 hover:text-brass-700 dark:text-porcelain/65 dark:hover:text-brass-300">
+        <Link to="/experiences" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-navy-800/65 hover:text-brass-700 dark:text-porcelain/80 dark:hover:text-brass-300">
           <ArrowLeft size={15} className="rtl:rotate-180" aria-hidden="true" /> {t('nav.experiences')}
         </Link>
 

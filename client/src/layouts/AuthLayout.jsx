@@ -26,8 +26,8 @@ export default function AuthLayout() {
               <span className="block h-px w-16 bg-brass-600" aria-hidden="true" />
               <p className="eyebrow mt-6">{t('auth.layoutEyebrow')}</p>
               <p className="mt-5 font-display text-5xl font-semibold leading-[1.02]">{t('auth.layoutTitle')}</p>
-              <p className="mt-5 max-w-md text-base leading-7 text-navy-800/75 dark:text-porcelain/70">{t('auth.layoutBody')}</p>
-              <p className="mt-10 flex items-center gap-2 text-sm text-navy-800/60 dark:text-porcelain/55"><MapPin size={15} aria-hidden="true" /> Jaipur, Rajasthan</p>
+              <p className="mt-5 max-w-md text-base leading-7 text-navy-800/75 dark:text-porcelain/80">{t('auth.layoutBody')}</p>
+              <p className="mt-10 flex items-center gap-2 text-sm text-navy-800/60 dark:text-porcelain/80"><MapPin size={15} aria-hidden="true" /> Jaipur, Rajasthan</p>
             </div>
           </div>
         </Scene>
@@ -43,7 +43,7 @@ export default function AuthLayout() {
           <div className="rounded-card border border-mist bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/[0.04] sm:p-8">
             <Outlet />
           </div>
-          <p className="mt-6 text-center text-xs leading-5 text-navy-800/70 dark:text-porcelain/50">{t('auth.layoutFooter')}</p>
+          <p className="mt-6 text-center text-xs leading-5 text-navy-800/70 dark:text-porcelain/80">{t('auth.layoutFooter')}</p>
         </div>
       </main>
     </div>

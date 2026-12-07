@@ -102,7 +102,7 @@
   }
 
   .editorial-copy {
-    @apply max-w-2xl text-base leading-7 text-navy-800/75 dark:text-porcelain/70 sm:text-lg sm:leading-8;
+    @apply max-w-2xl text-base leading-7 text-navy-800/75 dark:text-porcelain/80 sm:text-lg sm:leading-8;
   }
 
   .glass {
@@ -136,7 +136,7 @@
   }
 
   .input {
-    @apply min-h-[44px] w-full rounded-control border border-mist bg-white px-4 py-3 text-sm text-navy-950 transition-colors placeholder:text-navy-800/60 focus:border-navy-950 focus:ring-1 focus:ring-navy-950/20 dark:border-white/15 dark:bg-white/[0.04] dark:text-porcelain dark:placeholder:text-porcelain/50 dark:focus:border-brass-300;
+    @apply min-h-[44px] w-full rounded-control border border-mist bg-white px-4 py-3 text-sm text-navy-950 transition-colors placeholder:text-navy-800/75 focus:border-navy-950 focus:ring-1 focus:ring-navy-950/20 dark:border-white/15 dark:bg-white/[0.04] dark:text-porcelain dark:placeholder:text-porcelain/75 dark:focus:border-brass-300;
   }
 
   .skeleton {
@@ -144,7 +144,7 @@
   }
 
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-control border border-mist bg-porcelain px-3 py-1 text-sm text-navy-800/80 dark:border-white/15 dark:bg-white/[0.04] dark:text-porcelain/80;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-mist bg-white px-3 py-1 text-sm font-medium text-navy-950 dark:border-white/15 dark:bg-navy-800 dark:text-porcelain;
   }
 
   .media-control {

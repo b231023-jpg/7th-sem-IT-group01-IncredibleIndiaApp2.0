@@ -72,7 +72,7 @@ export default function ItineraryTimeline({ trip, editable = false, onReordered 
   return (
     <div className="mt-6 space-y-4">
       {editable && days.length > 1 && (
-        <p className="print:hidden text-xs text-navy-800/70 dark:text-porcelain/55">{t('tripTools.reorderHint')}</p>
+        <p className="print:hidden text-xs text-navy-800/70 dark:text-porcelain/80">{t('tripTools.reorderHint')}</p>
       )}
 
       {days.map((day, index) => {
@@ -96,12 +96,12 @@ export default function ItineraryTimeline({ trip, editable = false, onReordered 
           >
             <div className="flex items-center justify-between gap-3">
               <h2 className="flex items-center gap-2 font-display text-xl font-semibold">
-                {editable && <GripVertical size={16} aria-hidden="true" className="text-navy-800/70 dark:text-porcelain/55" />}
+                {editable && <GripVertical size={16} aria-hidden="true" className="text-navy-800/70 dark:text-porcelain/80" />}
                 {t('itinerary.day', { day: index + 1 })}
               </h2>
               <div className="flex items-center gap-3">
                 {day.estimatedDistanceKm !== undefined && (
-                  <span className="text-xs text-navy-800/70 dark:text-porcelain/50">
+                  <span className="text-xs text-navy-800/70 dark:text-porcelain/80">
                     ~{day.estimatedDistanceKm} km
                   </span>
                 )}
@@ -139,7 +139,7 @@ export default function ItineraryTimeline({ trip, editable = false, onReordered 
                     </p>
                     <p className="mt-2 text-sm font-semibold">{activity.title}</p>
                     {activity.description && (
-                      <p className="mt-1 text-xs leading-5 text-navy-800/65 dark:text-porcelain/65">
+                      <p className="mt-1 text-xs leading-5 text-navy-800/65 dark:text-porcelain/80">
                         {activity.description}
                       </p>
                     )}

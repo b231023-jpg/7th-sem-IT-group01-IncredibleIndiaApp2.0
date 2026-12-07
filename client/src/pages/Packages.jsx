@@ -93,7 +93,7 @@ export default function Packages() {
       <main className="page-shell py-10 sm:py-14">
         <section aria-label={t('packages.filters')}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-navy-900/65 dark:text-porcelain/60">
+            <p className="text-sm text-navy-900/65 dark:text-porcelain/80">
               {packages ? t('packages.results', { count: packages.length }) : t('common.loading')}
             </p>
             <button type="button" onClick={() => setFiltersOpen((open) => !open)} aria-expanded={filtersOpen} aria-controls="package-filters" className="btn-secondary">

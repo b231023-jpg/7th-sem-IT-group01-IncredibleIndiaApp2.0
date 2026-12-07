@@ -64,7 +64,7 @@ export default function IndiaStateMap({ availableStates = [], selectedState = ''
         <div>
           <p className="eyebrow">{t('map.eyebrow')}</p>
           <h2 id="india-map-title" className="mt-2 font-display text-3xl font-semibold">{t('map.title')}</h2>
-          <p className="mt-3 text-sm leading-6 text-navy-800/70 dark:text-porcelain/70">{t('map.description')}</p>
+          <p className="mt-3 text-sm leading-6 text-navy-800/70 dark:text-porcelain/80">{t('map.description')}</p>
 
           <label htmlFor="map-state-select" className="mt-6 block text-xs font-semibold">{t('map.selectLabel')}</label>
           <div className="relative mt-2">
@@ -84,10 +84,10 @@ export default function IndiaStateMap({ availableStates = [], selectedState = ''
               ))}
             </select>
           </div>
-          <p className="mt-3 text-xs leading-5 text-navy-800/70 dark:text-porcelain/55">
+          <p className="mt-3 text-xs leading-5 text-navy-800/70 dark:text-porcelain/80">
             {loading ? t('map.loading') : t('map.availableCount', { count: availableStates.length })}
           </p>
-          <p className="mt-4 text-[11px] leading-5 text-navy-800/70 dark:text-porcelain/50">
+          <p className="mt-4 text-[11px] leading-5 text-navy-800/70 dark:text-porcelain/80">
             {t('map.disclaimer')}{' '}
             <a href={INDIA_MAP_ATTRIBUTION.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">{INDIA_MAP_ATTRIBUTION.source}</a>
             {' · '}

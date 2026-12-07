@@ -118,9 +118,9 @@ export default function AdminReviews() {
                       <span className={`rounded-control px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${review.sentiment === 'negative' ? 'bg-danger-50 text-danger-700 dark:bg-danger-500/15 dark:text-danger-300' : review.sentiment === 'positive' ? 'bg-sage-100 text-sage-800 dark:bg-sage-500/15 dark:text-sage-200' : 'bg-mist text-navy-800 dark:bg-white/10 dark:text-porcelain'}`}>
                         {t(`admin.${review.sentiment}`)}
                       </span>
-                      <span className="text-[10px] uppercase tracking-wider text-navy-800/70 dark:text-porcelain/55">{review.itemType}</span>
+                      <span className="text-[10px] uppercase tracking-wider text-navy-800/70 dark:text-porcelain/80">{review.itemType}</span>
                     </p>
-                    <p className="mt-2 text-sm text-navy-800/70 dark:text-porcelain/70">{review.comment}</p>
+                    <p className="mt-2 text-sm text-navy-800/70 dark:text-porcelain/80">{review.comment}</p>
                     {review.hidden && <p className="mt-1 text-xs font-medium text-danger-700">{t('admin.reviewsHidden')}</p>}
                   </div>
                   <div className="flex gap-2">

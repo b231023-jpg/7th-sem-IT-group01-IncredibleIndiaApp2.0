@@ -46,16 +46,24 @@ export const HERO_BACKDROPS = [
   { src: wikimediaImage('Goa_beautiful_beach.JPG', 1920), label: 'Goa coastline' },
 ];
 
-/** Mood-picker thumbnails on the homepage — reuses curated destination
- * photos where the mood maps cleanly onto one; moods without a natural
- * real-photo match use `null`, which renders the illustrated fallback. */
+/**
+ * Travel-mood section artwork. The keys match the mood `tag` used by
+ * Home.jsx, so a new batch of photographs is swapped in by changing one
+ * path below — no component edits needed.
+ *
+ * Supplied in this batch: heritage, photography, beach and spiritual.
+ * Nature, adventure and nightlife keep their existing curated photos.
+ * Food has no photograph yet (`null` renders the existing emoji placeholder).
+ */
+export const MOOD_BACKGROUND = '/images/moods/travel-mood-background.webp';
+
 export const MOOD_IMAGES = {
   nature: wikimediaImage('Pachmarhi_valley_Madhya_Pradesh_INDIA.jpg', 640),
   adventure: wikimediaImage('Dhuandhar_falls_at_Bhedaghat,_Madhya_Pradesh,_India.jpg', 640),
-  culture: wikimediaImage('Architecture_of_the_Khajuraho_temples.jpg', 640),
+  heritage: '/images/moods/mood-history-culture.webp',
   food: null,
-  spiritual: wikimediaImage('Mahakal_Temple_Ujjain.JPG', 640),
-  relax: wikimediaImage('Goa_beautiful_beach.JPG', 640),
-  photography: wikimediaImage('Lake_Pichola_at_sunset,_Udaipur,_Rajasthan,_India.jpg', 640),
+  spiritual: '/images/moods/mood-peace-spirituality.webp',
+  beach: '/images/moods/mood-relax-unwind.webp',
+  photography: '/images/moods/mood-photography.webp',
   nightlife: wikimediaImage('Wide_Angle_view_of_Indore_Rajwada_at_night.jpg', 640),
 };

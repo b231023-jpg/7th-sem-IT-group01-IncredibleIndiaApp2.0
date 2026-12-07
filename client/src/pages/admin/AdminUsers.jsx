@@ -109,7 +109,7 @@ export default function AdminUsers() {
             <div className="overflow-x-auto rounded-card border border-mist bg-white dark:border-white/10 dark:bg-white/[0.04]">
               <table className="w-full min-w-[44rem] text-start text-sm">
                 <caption className="sr-only">{t('admin.usersTitle')}</caption>
-                <thead className="border-b border-mist text-[10px] uppercase tracking-wider text-navy-800/70 dark:border-white/10 dark:text-porcelain/50">
+                <thead className="border-b border-mist text-[10px] uppercase tracking-wider text-navy-800/70 dark:border-white/10 dark:text-porcelain/80">
                   <tr>
                     <th scope="col" className="px-4 py-4 font-semibold">{t('admin.name')}</th>
                     <th scope="col" className="px-4 py-4 font-semibold">{t('auth.email')}</th>
@@ -127,7 +127,7 @@ export default function AdminUsers() {
                           {user.blocked && <span className="rounded-control bg-danger-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-danger-700 dark:bg-danger-500/15 dark:text-danger-300">{t('admin.usersBlocked')}</span>}
                         </p>
                       </td>
-                      <td className="px-4 py-4 text-navy-800/70 dark:text-porcelain/70">{user.email}</td>
+                      <td className="px-4 py-4 text-navy-800/70 dark:text-porcelain/80">{user.email}</td>
                       <td className="px-4 py-4">
                         <div className="flex items-center gap-2">
                           <select
@@ -145,7 +145,7 @@ export default function AdminUsers() {
                           </span>
                         </div>
                       </td>
-                      <td className="px-4 py-4 text-navy-800/70 dark:text-porcelain/50">
+                      <td className="px-4 py-4 text-navy-800/70 dark:text-porcelain/80">
                         {new Date(user.createdAt).toLocaleDateString(i18n.resolvedLanguage || 'en', { day: 'numeric', month: 'short', year: 'numeric' })}
                       </td>
                       <td className="px-4 py-4">

@@ -31,7 +31,7 @@ export default function Login() {
     <div>
       <p className="eyebrow">{t('auth.loginEyebrow')}</p>
       <h1 className="mt-2 font-display text-3xl font-semibold">{t('auth.login')}</h1>
-      <p className="mt-2 text-sm leading-6 text-navy-800/70 dark:text-porcelain/60">{t('auth.loginSubtitle')}</p>
+      <p className="mt-2 text-sm leading-6 text-navy-800/70 dark:text-porcelain/80">{t('auth.loginSubtitle')}</p>
 
       <form onSubmit={handleSubmit} className="mt-7 space-y-5">
         <div>
@@ -42,7 +42,7 @@ export default function Login() {
           <label htmlFor="password" className="mb-1.5 block text-sm font-medium">{t('auth.password')}</label>
           <div className="relative">
             <input id="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="input !pe-11" />
-            <button type="button" onClick={() => setShowPassword((s) => !s)} className="absolute end-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-navy-800/70 hover:bg-navy-950/5 dark:text-porcelain/50 dark:hover:bg-white/5" aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}>
+            <button type="button" onClick={() => setShowPassword((s) => !s)} className="absolute end-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-navy-800/70 hover:bg-navy-950/5 dark:text-porcelain/80 dark:hover:bg-white/5" aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}>
               {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
           </div>
@@ -55,7 +55,7 @@ export default function Login() {
         <button type="submit" disabled={loading} className="btn-primary w-full"><LogIn size={16} /> {loading ? t('common.loading') : t('auth.login')}</button>
       </form>
 
-      <p className="mt-7 border-t border-mist pt-6 text-center text-sm text-navy-800/70 dark:border-white/10 dark:text-porcelain/60">
+      <p className="mt-7 border-t border-mist pt-6 text-center text-sm text-navy-800/70 dark:border-white/10 dark:text-porcelain/80">
         {t('auth.noAccount')}{' '}
         <Link to="/register" className="font-semibold text-sage-700 hover:underline dark:text-sage-200">{t('auth.register')}</Link>
       </p>

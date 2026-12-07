@@ -117,7 +117,7 @@ export default function CinematicHero() {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/40 via-transparent to-black/10" />
       </div>
 
-      <div className="hero-content relative w-full px-4 pb-24 pt-28 sm:px-6 lg:px-[4%]">
+      <div className="hero-content relative w-full px-4 pb-16 pt-28 sm:px-6 lg:px-[3%]">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -127,7 +127,7 @@ export default function CinematicHero() {
           <h1 className="hero-title whitespace-pre-line font-display text-4xl font-semibold leading-[1.04] sm:text-6xl lg:text-7xl">
             {t('home.heroTitle')}
           </h1>
-          <p className="hero-subtitle mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+          <p className="hero-subtitle mt-6 max-w-xl text-base leading-relaxed text-porcelain/90 sm:text-lg">
             {t('home.heroSubtitle')}
           </p>
 
@@ -154,27 +154,17 @@ export default function CinematicHero() {
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute bottom-24 left-1/2 hidden -translate-x-1/2 text-white/60 sm:block"
+          className="pointer-events-none absolute bottom-24 left-1/2 hidden -translate-x-1/2 text-porcelain/85 sm:block"
           aria-hidden="true"
         >
           <ChevronDown size={22} />
         </motion.div>
       )}
 
-      <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 pe-16 sm:bottom-6 sm:left-6 sm:right-6 sm:pe-20 lg:left-8 lg:right-8">
-        <a
-          href={asset('ATTRIBUTION.md')}
-          target="_blank"
-          rel="noreferrer"
-          title={t('home.footageCreditsTitle')}
-          className="max-w-[58%] text-[11px] leading-relaxed text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline sm:text-xs"
-        >
-          {t('home.footageCredit')}
-        </a>
-
+      <div className="absolute bottom-4 right-4 flex items-end gap-2 sm:bottom-6 sm:right-6 lg:right-8">
         <div className="flex shrink-0 items-center gap-2">
           {mediaFailed ? (
-            <span role="status" className="rounded-full bg-black/35 px-3 py-2 text-[11px] text-white/80 backdrop-blur-sm">
+            <span role="status" className="rounded-full bg-black/35 px-3 py-2 text-[11px] text-porcelain/90 backdrop-blur-sm">
               {t('home.videoUnavailable')}
             </span>
           ) : (

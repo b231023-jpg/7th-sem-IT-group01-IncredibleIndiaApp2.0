@@ -66,20 +66,20 @@ export default function Dashboard() {
         {error && <div className="mt-8"><ErrorState message={t('dashboard.loadError')} onRetry={load} /></div>}
 
         <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <section className="overflow-hidden rounded-card bg-navy-950 p-6 text-white sm:p-7">
+          <section className="overflow-hidden rounded-card bg-navy-950 p-6 text-porcelain sm:p-7">
             <p className="eyebrow !text-brass-300">{t('dashboard.upcomingEyebrow')}</p>
             <h2 className="mt-2 font-display text-2xl font-semibold">{t('dashboard.upcomingTitle')}</h2>
             {!trips && <SkeletonLine className="mt-5 h-20 bg-white/10" />}
             {trips && !upcomingTrip && (
               <div className="mt-5">
-                <p className="text-sm leading-6 text-porcelain/65">{t('dashboard.upcomingEmptyBody')}</p>
+                <p className="text-sm leading-6 text-porcelain/85">{t('dashboard.upcomingEmptyBody')}</p>
                 <Link to="/planner" className="btn-accent mt-5"><Sparkles size={15} /> {t('dashboard.planCta')}</Link>
               </div>
             )}
             {upcomingTrip && (
               <div className="mt-5 border-t border-white/10 pt-5">
                 <h3 className="font-display text-xl font-semibold">{upcomingTrip.title}</h3>
-                <p className="mt-2 text-sm text-porcelain/65">{upcomingTrip.destinationName} · {t('dashboard.daysCount', { count: upcomingTrip.itinerary?.length || 0 })} · {formatINR(upcomingTrip.estimatedTotalCostINR)}</p>
+                <p className="mt-2 text-sm text-porcelain/85">{upcomingTrip.destinationName} · {t('dashboard.daysCount', { count: upcomingTrip.itinerary?.length || 0 })} · {formatINR(upcomingTrip.estimatedTotalCostINR)}</p>
                 <Link to={`/trip/${upcomingTrip._id}`} className="btn-on-dark mt-5">{t('trips.view')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
               </div>
             )}
@@ -91,9 +91,9 @@ export default function Dashboard() {
               <Link to="/profile" aria-label={t('dashboard.editProfile')} className="text-sage-700 hover:text-navy-950 dark:text-sage-200"><Pencil size={16} /></Link>
             </div>
             <dl className="mt-5 space-y-4 text-sm">
-              <div className="flex items-center justify-between gap-3"><dt className="text-navy-800/70 dark:text-porcelain/55">{t('dashboard.budgetPreference')}</dt><dd className="font-medium">{user?.budgetPreference ? t(`planner.budgetTiers.${user.budgetPreference}.label`) : '—'}</dd></div>
-              <div className="flex items-center justify-between gap-3"><dt className="text-navy-800/70 dark:text-porcelain/55">{t('dashboard.travelStyle')}</dt><dd className="font-medium">{user?.travelStyle ? t(`planner.travelStyles.${user.travelStyle}`) : '—'}</dd></div>
-              <div><dt className="text-navy-800/70 dark:text-porcelain/55">{t('dashboard.interests')}</dt><dd className="mt-2 flex flex-wrap gap-1.5">{(user?.interests || []).length ? user.interests.map((interest) => <span key={interest} className="rounded-control bg-mist px-2.5 py-1 text-xs dark:bg-white/10">{t(`interests.${interest}`, { defaultValue: interest })}</span>) : <span className="text-navy-800/70 dark:text-porcelain/50">—</span>}</dd></div>
+              <div className="flex items-center justify-between gap-3"><dt className="text-navy-800/70 dark:text-porcelain/80">{t('dashboard.budgetPreference')}</dt><dd className="font-medium">{user?.budgetPreference ? t(`planner.budgetTiers.${user.budgetPreference}.label`) : '—'}</dd></div>
+              <div className="flex items-center justify-between gap-3"><dt className="text-navy-800/70 dark:text-porcelain/80">{t('dashboard.travelStyle')}</dt><dd className="font-medium">{user?.travelStyle ? t(`planner.travelStyles.${user.travelStyle}`) : '—'}</dd></div>
+              <div><dt className="text-navy-800/70 dark:text-porcelain/80">{t('dashboard.interests')}</dt><dd className="mt-2 flex flex-wrap gap-1.5">{(user?.interests || []).length ? user.interests.map((interest) => <span key={interest} className="rounded-control bg-mist px-2.5 py-1 text-xs dark:bg-white/10">{t(`interests.${interest}`, { defaultValue: interest })}</span>) : <span className="text-navy-800/70 dark:text-porcelain/80">—</span>}</dd></div>
             </dl>
             <Link to="/profile" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-sage-700 hover:underline dark:text-sage-200">{t('dashboard.editProfile')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
           </section>
@@ -128,7 +128,7 @@ function StatCard({ icon: Icon, label, value }) {
     <div className="rounded-card border border-mist bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
       <span className="flex h-9 w-9 items-center justify-center rounded-control bg-mist text-sage-700 dark:bg-white/10 dark:text-sage-200"><Icon size={17} /></span>
       <p className="mt-4 font-display text-2xl font-semibold">{value}</p>
-      <p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/50">{label}</p>
+      <p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/80">{label}</p>
     </div>
   );
 }

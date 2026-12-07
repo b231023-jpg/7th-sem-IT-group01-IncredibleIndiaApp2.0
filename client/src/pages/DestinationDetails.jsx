@@ -132,7 +132,7 @@ export default function DestinationDetails() {
       />
 
       <div className="page-shell py-10 sm:py-14">
-        <Link to="/explore" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-navy-800/65 hover:text-brass-700 dark:text-porcelain/65 dark:hover:text-brass-300">
+        <Link to="/explore" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-navy-800/65 hover:text-brass-700 dark:text-porcelain/80 dark:hover:text-brass-300">
           <ArrowLeft size={15} className="rtl:rotate-180" aria-hidden="true" /> {t('nav.explore')}
         </Link>
 
@@ -160,7 +160,7 @@ export default function DestinationDetails() {
             {hiddenGemAlternative && (
               <aside className="mt-8 rounded-card border border-sage-500/30 bg-sage-50 p-5 dark:bg-sage-500/10">
                 <p className="flex items-center gap-2 text-sm font-semibold text-sage-700 dark:text-sage-300"><Leaf size={16} aria-hidden="true" /> {t('details.quieterAlternative')}</p>
-                <p className="mt-2 text-sm leading-6 text-navy-900/70 dark:text-porcelain/70">
+                <p className="mt-2 text-sm leading-6 text-navy-900/70 dark:text-porcelain/80">
                   {t('details.quieterAlternativeBody', { destination: destination.name, alternative: hiddenGemAlternative.name })}
                 </p>
                 <Link to={`/destination/${hiddenGemAlternative.slug}`} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-sage-700 underline dark:text-sage-300">
@@ -183,7 +183,7 @@ export default function DestinationDetails() {
                       {attraction.image && <img src={attraction.image} alt={attraction.name} loading="lazy" className="h-40 w-full object-cover" />}
                       <div className="p-5">
                         <h3 className="font-display text-xl font-semibold">{attraction.name}</h3>
-                        <p className="mt-2 text-sm leading-6 text-navy-900/65 dark:text-porcelain/65">{attraction.description}</p>
+                        <p className="mt-2 text-sm leading-6 text-navy-900/65 dark:text-porcelain/80">{attraction.description}</p>
                       </div>
                     </article>
                   ))}
@@ -237,9 +237,9 @@ export default function DestinationDetails() {
             <section className="card p-6">
               <h2 className="font-display text-2xl font-semibold">{t('details.tripEssentials')}</h2>
               <dl className="mt-5 space-y-4 text-sm">
-                <div className="flex items-center justify-between gap-4"><dt className="text-navy-900/65 dark:text-porcelain/60">{t('details.averageCost')}</dt><dd className="font-semibold">{formatINR(destination.avgCostPerDayINR)}</dd></div>
-                <div className="flex items-center justify-between gap-4"><dt className="text-navy-900/65 dark:text-porcelain/60">{t('common.budget')}</dt><dd className="font-semibold capitalize">{t(`common.${destination.budgetLevel}`)}</dd></div>
-                <div className="flex items-start justify-between gap-4"><dt className="text-navy-900/65 dark:text-porcelain/60">{t('details.bestSeason')}</dt><dd className="text-end font-semibold capitalize">{destination.bestSeason?.join(', ')}</dd></div>
+                <div className="flex items-center justify-between gap-4"><dt className="text-navy-900/65 dark:text-porcelain/80">{t('details.averageCost')}</dt><dd className="font-semibold">{formatINR(destination.avgCostPerDayINR)}</dd></div>
+                <div className="flex items-center justify-between gap-4"><dt className="text-navy-900/65 dark:text-porcelain/80">{t('common.budget')}</dt><dd className="font-semibold capitalize">{t(`common.${destination.budgetLevel}`)}</dd></div>
+                <div className="flex items-start justify-between gap-4"><dt className="text-navy-900/65 dark:text-porcelain/80">{t('details.bestSeason')}</dt><dd className="text-end font-semibold capitalize">{destination.bestSeason?.join(', ')}</dd></div>
               </dl>
             </section>
 
@@ -274,7 +274,7 @@ export default function DestinationDetails() {
             {destination.safetyNotes && (
               <section className="rounded-card border border-brass-500/25 bg-brass-50 p-6 dark:bg-brass-500/10">
                 <h2 className="flex items-center gap-2 font-display text-2xl font-semibold"><ShieldAlert size={18} className="text-brass-700" aria-hidden="true" /> {t('details.safetyNote')}</h2>
-                <p className="mt-3 text-sm leading-6 text-navy-900/70 dark:text-porcelain/70">{destination.safetyNotes}</p>
+                <p className="mt-3 text-sm leading-6 text-navy-900/70 dark:text-porcelain/80">{destination.safetyNotes}</p>
               </section>
             )}
 

@@ -85,7 +85,7 @@ export default function AdminBusinesses() {
                 <article key={business._id} className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-mist bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
                   <div className="min-w-0">
                     <h2 className="font-display text-lg font-semibold">{business.name}</h2>
-                    <p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/50">
+                    <p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/80">
                       {t(`businessTypes.${business.type}`)} · {business.destinationName}
                     </p>
                     <span className="mt-2 inline-flex rounded-control bg-mist px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-navy-800 dark:bg-white/10 dark:text-porcelain">

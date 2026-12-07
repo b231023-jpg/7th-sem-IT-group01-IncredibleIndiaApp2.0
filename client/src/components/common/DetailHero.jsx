@@ -53,7 +53,7 @@ export default function DetailHero({
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           {gallery}
-          {visualLabel && <span className="text-xs text-white/70">{visualLabel}</span>}
+          {visualLabel && <span className="text-xs text-porcelain/85">{visualLabel}</span>}
         </div>
       </div>
     </Scene>

@@ -21,14 +21,14 @@ export default function ExperienceCard({ experience }) {
         </div>
         <div className="p-5">
           <h3 className="font-display text-xl font-semibold leading-snug">{experience.title}</h3>
-          <p className="mt-2 flex items-center gap-1.5 text-xs text-navy-900/65 dark:text-porcelain/60"><MapPin size={12} aria-hidden="true" /> {experience.destinationName}</p>
+          <p className="mt-2 flex items-center gap-1.5 text-xs text-navy-900/65 dark:text-porcelain/80"><MapPin size={12} aria-hidden="true" /> {experience.destinationName}</p>
           <div className="mt-4 flex items-center justify-between gap-3 text-sm">
-            <span className="flex items-center gap-1.5 text-navy-900/70 dark:text-porcelain/70"><Clock size={13} aria-hidden="true" /> {experience.durationHours}{t('details.hours')}</span>
+            <span className="flex items-center gap-1.5 text-navy-900/70 dark:text-porcelain/80"><Clock size={13} aria-hidden="true" /> {experience.durationHours}{t('details.hours')}</span>
             <span className="flex items-center gap-1 text-brass-700 dark:text-brass-300"><Star size={13} fill="currentColor" aria-hidden="true" /> {experience.rating?.toFixed(1)}</span>
           </div>
           <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-mist pt-4 dark:border-white/10">
             <span className="font-display text-2xl font-semibold">{formatINR(experience.priceINR)}</span>
-            <span className="truncate text-xs text-navy-900/65 dark:text-porcelain/55">{t('details.hostedBy', { name: experience.host })}</span>
+            <span className="truncate text-xs text-navy-900/65 dark:text-porcelain/80">{t('details.hostedBy', { name: experience.host })}</span>
           </div>
         </div>
       </Link>

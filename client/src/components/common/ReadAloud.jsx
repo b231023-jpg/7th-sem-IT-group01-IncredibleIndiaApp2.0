@@ -7,7 +7,7 @@ export default function ReadAloud({ text, language, className = '' }) {
   const { supported, status, speak, pause, resume, stop } = useReadAloud(text, language || i18n.resolvedLanguage);
 
   if (!supported) {
-    return <p className={`text-xs leading-5 text-navy-800/70 dark:text-porcelain/60 ${className}`}>{t('speech.unsupported')}</p>;
+    return <p className={`text-xs leading-5 text-navy-800/70 dark:text-porcelain/80 ${className}`}>{t('speech.unsupported')}</p>;
   }
 
   return (
@@ -37,7 +37,7 @@ export default function ReadAloud({ text, language, className = '' }) {
           {t('speech.retry')}
         </button>
       )}
-      <span className="w-full text-xs leading-5 text-navy-800/70 dark:text-porcelain/55 sm:w-auto">
+      <span className="w-full text-xs leading-5 text-navy-800/70 dark:text-porcelain/80 sm:w-auto">
         {status === 'error' ? t('speech.error') : t('speech.deviceVoiceNotice')}
       </span>
     </div>

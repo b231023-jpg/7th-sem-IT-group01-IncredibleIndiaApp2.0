@@ -162,7 +162,7 @@ export default function AdminPackages() {
                 <article key={pkg._id} className="flex flex-wrap items-start justify-between gap-4 rounded-card border border-mist bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
                   <div className="min-w-0">
                     <h2 className="font-display text-lg font-semibold">{pkg.title}</h2>
-                    <p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/55">
+                    <p className="mt-1 text-xs leading-5 text-navy-800/70 dark:text-porcelain/80">
                       {pkg.durationDays} {t('admin.packageDuration')} · ₹{Number(pkg.priceINR).toLocaleString('en-IN')} · {pkg.destinations?.map((destination) => destination.name).join(', ') || '—'}
                     </p>
                     <span className={`mt-2 inline-flex rounded-control px-2 py-1 text-[10px] font-semibold uppercase tracking-wider ${pkg.active === false ? 'bg-mist text-navy-800 dark:bg-white/10 dark:text-porcelain' : 'bg-sage-100 text-sage-800 dark:bg-sage-500/15 dark:text-sage-200'}`}>
@@ -234,20 +234,20 @@ function EditorDialog({ open, title, form, setForm, saving, onSubmit, onClose })
     >
       <form onSubmit={onSubmit} className="space-y-4">
         <h2 className="font-display text-xl font-semibold">{title}</h2>
-        <label className="block text-xs font-medium text-navy-800/70 dark:text-porcelain/60">
+        <label className="block text-xs font-medium text-navy-800/70 dark:text-porcelain/80">
           <span className="mb-1 block">{t('admin.packageTitle')}</span>
           <input required minLength={3} value={form.title} onChange={update('title')} className="input !py-2 text-sm" />
         </label>
-        <label className="block text-xs font-medium text-navy-800/70 dark:text-porcelain/60">
+        <label className="block text-xs font-medium text-navy-800/70 dark:text-porcelain/80">
           <span className="mb-1 block">{t('admin.packageDescription')}</span>
           <textarea required minLength={20} rows={4} value={form.description} onChange={update('description')} className="input !py-2 text-sm" />
         </label>
         <div className="grid grid-cols-2 gap-3">
-          <label className="block text-xs font-medium text-navy-800/70 dark:text-porcelain/60">
+          <label className="block text-xs font-medium text-navy-800/70 dark:text-porcelain/80">
             <span className="mb-1 block">{t('admin.packageDuration')}</span>
             <input type="number" min="1" max="60" value={form.durationDays} onChange={update('durationDays')} className="input !py-2 text-sm" />
           </label>
-          <label className="block text-xs font-medium text-navy-800/70 dark:text-porcelain/60">
+          <label className="block text-xs font-medium text-navy-800/70 dark:text-porcelain/80">
             <span className="mb-1 block">{t('admin.packagePrice')}</span>
             <input type="number" min="1" required value={form.priceINR} onChange={update('priceINR')} className="input !py-2 text-sm" />
           </label>

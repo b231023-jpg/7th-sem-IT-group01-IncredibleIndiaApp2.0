@@ -50,7 +50,7 @@ export default function DestinationMap({ name, state, latitude, longitude }) {
     <section className="card overflow-hidden" aria-labelledby="destination-map-title">
       <div className="p-5 pb-3">
         <h2 id="destination-map-title" className="font-display text-2xl font-semibold">{t('map.destinationMapTitle')}</h2>
-        <p className="mt-1 text-xs leading-5 text-navy-900/65 dark:text-porcelain/55">{t('map.destinationMapNote')}</p>
+        <p className="mt-1 text-xs leading-5 text-navy-900/65 dark:text-porcelain/80">{t('map.destinationMapNote')}</p>
       </div>
       <div ref={containerRef} className="h-64 w-full" role="img" aria-label={t('map.destinationMapLabel', { name })} />
       <div className="p-4 pt-3">

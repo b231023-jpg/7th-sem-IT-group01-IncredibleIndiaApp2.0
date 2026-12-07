@@ -91,7 +91,7 @@ export default function CompareModal({ items, onClose }) {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[500px] text-start text-sm">
             <thead><tr><th className="w-32 pb-3 pe-3"><span className="sr-only">{t('compare.attribute')}</span></th>{details.map((item) => <th key={item._id} scope="col" className="pb-3 pe-3 text-start font-display text-base font-semibold">{item.name || item.title}</th>)}</tr></thead>
-            <tbody>{buildAttrs(details[0], t).map(([key], rowIndex) => <tr key={key} className="border-t border-mist dark:border-white/10"><th scope="row" className="py-3 pe-3 text-start text-xs font-medium text-navy-800/70 dark:text-porcelain/55">{t(`compare.attributes.${key}`)}</th>{details.map((item) => <td key={item._id} className="py-3 pe-3">{buildAttrs(item, t)[rowIndex][1]}</td>)}</tr>)}</tbody>
+            <tbody>{buildAttrs(details[0], t).map(([key], rowIndex) => <tr key={key} className="border-t border-mist dark:border-white/10"><th scope="row" className="py-3 pe-3 text-start text-xs font-medium text-navy-800/70 dark:text-porcelain/80">{t(`compare.attributes.${key}`)}</th>{details.map((item) => <td key={item._id} className="py-3 pe-3">{buildAttrs(item, t)[rowIndex][1]}</td>)}</tr>)}</tbody>
           </table>
         </div>
       )}
