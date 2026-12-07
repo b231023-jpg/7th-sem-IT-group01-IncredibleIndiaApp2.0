@@ -88,8 +88,8 @@ the scale above).
   icon, a thin rule, a small badge or a star numeral. Eyebrow labels are navy, not brass. Brass text
   is allowed only on midnight (`brass-300`).
 - **Slate on porcelain is limited to large text and icons.** Small copy uses navy or `navy-800/70`.
-- **Muted text floors:** `text-navy-800/70`, `text-navy-900/65`, `text-navy-950/65`,
-  `text-porcelain/50`. Anything lower fails AA and must not be added.
+- **Muted text floors:** light surfaces use `text-navy-800/70` or darker; supporting copy on midnight
+  uses `text-porcelain/80` or brighter so small labels remain easy to read.
 - **Dark mode is derived from midnight navy**, not neutral grey: page `navy-950`, raised surface
   `white/[0.04]`, border `white/10`, body text `porcelain`.
 - Dialogs are native `<dialog>` with a labelled title, focus trap and Escape handling; reduced motion
@@ -116,8 +116,12 @@ service worker so a deploy cannot serve a stale stylesheet.
   border and `shadow-sm`.
 - Midnight navy is limited to the navigation bar, the footer, the cinematic hero
   overlay, one or two dark feature/CTA bands per page, and the dashboard/provider/admin sidebars.
+- Navbar and footer share the midnight surface, brass compass mark and bright porcelain links.
+- Dark-band cards use raised navy surfaces with porcelain copy; supporting text stays bright enough
+  to read at small sizes. Brass-filled CTAs provide the primary action on dark surfaces.
 - Brass is sparing: one accent CTA per view, thin rules, icons, small badges, hover accents.
 - Sage belongs to nature, sustainability and hidden-gem accents; slate to secondary/muted UI.
+- Chips use white with navy text in light mode and raised navy with porcelain text in dark mode.
 - No heavy gradients, no glassmorphism (`backdrop-blur` on surfaces), no oversized pills, no
   entrance animation. Cards are visible on first paint — they do not wait for an intersection
   observer.
@@ -133,6 +137,30 @@ service worker so a deploy cannot serve a stale stylesheet.
 | `.btn-ghost` | text only | quiet inline actions |
 
 Navy fills never sit on navy bands; use `.btn-accent` or `.btn-on-dark` there.
+
+## Community components
+
+The community uses the same tokens as the rest of the product: porcelain page, white cards with
+thin mist borders, navy text, sage board chips, slate metadata and one brass CTA per view.
+
+| Component | Visual rules |
+| --- | --- |
+| Feed layout | Max-width three-column grid on desktop (`16rem` boards / fluid feed / `20rem` panel). The board list and panel are sticky below the navbar. Tablet drops the right panel; mobile stacks to one column. |
+| Board sidebar | White card, search field at the top, collapsible section labels in uppercase tracking, active board as a navy pill, post counts in slate. Unread/zero counts stay quiet. |
+| Sort bar | Mist-filled segmented control; active tab is a white raised chip (navy chip in dark mode). Filters are compact selects. The bar sticks under the navbar on mobile. |
+| Post card | White card, `rounded-card`, thin mist border. Vote column is a separate narrow column with a bordered up-arrow button and the score; board chip is sage; Official uses brass, Demo uses an outlined sage badge. Title in display type, preview in navy/90, images in a 1- or 2-column rounded grid. Footer actions are ghost buttons with icons. Cards are identical in light and dark apart from surface/border tokens. |
+| Vote button | 40 px minimum target, up-arrow only, `aria-pressed`, brass when voted, score announced through a polite live region. No downvote. |
+| Comment tree | Indent guides use a 2 px mist border; each level adds one guide and caps at three. Comment bodies use the same sanitised prose styles as posts. Collapse, reply, edit and delete are quiet text buttons. Best/New/Old uses the same segmented control as the feed. |
+| Composer | Page with a white card, type tabs, board/title/body fields, a dashed drop zone, thumbnails with remove controls and a required alt-text field per image. The single brass action is Publish/Save. |
+| Board panel | White card with a display-serif board name, description, rules list with sage bullets, follower count and a brass Create post button. |
+| Badges | Official: brass-100/brass-800 (dark: brass-500/15 + brass-200). Demo: outlined sage. Language/destination: mist or white with navy text at 10 px uppercase. Badges never carry meaning by colour alone; each has a text label. |
+| Empty/error/loading | `EmptyState`/`ErrorState` inside the feed column; skeletons mirror the card footprint (vote column, title bar, three text lines, image block) so layout does not jump. |
+| Drawer and dialogs | Navy-tinted overlay at 40–50%, white surface, focus trapped, Escape closes, labelled close button. Mobile board drawer slides from the inline-start edge and mirrors in RTL. |
+| RTL | Use logical properties (`ms-`, `me-`, `start-`, `end-`) so the vote column, drawer, chips and footer actions mirror without extra CSS. |
+
+Community pages keep one brass primary action per view: Create post on the feed, Publish on the
+composer, Save on an edit. Report, Save, Share and Reply are ghost actions. Muted metadata uses
+`navy-800/70` or slate-600, never slate-500 at small sizes.
 
 ## Contrast notes (WCAG AA)
 

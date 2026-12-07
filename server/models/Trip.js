@@ -69,6 +69,9 @@ const tripSchema = new mongoose.Schema(
     shareVisibility: { type: String, enum: ['private', 'link'], default: 'private' },
     shareToken: { type: String, unique: true, sparse: true },
     shareUpdatedAt: { type: Date },
+    // Demo content created by seedCommunityDemo.js. Excluded from analytics by
+    // default and removed by `npm run unseed:community-demo`.
+    isDemo: { type: Boolean, default: false, index: true },
   },
   { timestamps: true }
 );

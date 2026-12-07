@@ -27,6 +27,9 @@ const sharedRoutes = require('./routes/sharedRoutes');
 const packageRoutes = require('./routes/packageRoutes');
 const bookingRoutes = require('./routes/bookingRoutes');
 const docsRoutes = require('./routes/docsRoutes');
+const communityRoutes = require('./routes/communityRoutes');
+const adminCommunityRoutes = require('./routes/adminCommunityRoutes');
+const { LOCAL_DIR } = require('./services/storageAdapter');
 
 const app = express();
 app.disable('x-powered-by');
@@ -59,6 +62,19 @@ app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'Incredible India API is running', timestamp: new Date().toISOString() });
 });
 
+// Community images are served read-only from the local storage adapter.
+// (Production should set CLOUDINARY_URL; a free local disk is not persistent.)
+app.use(
+  '/uploads/community',
+  express.static(LOCAL_DIR, {
+    index: false,
+    dotfiles: 'deny',
+    maxAge: '1y',
+    immutable: true,
+    setHeaders: (res) => res.setHeader('X-Content-Type-Options', 'nosniff'),
+  })
+);
+
 app.use('/api/auth', authRoutes);
 app.use('/api/destinations', destinationRoutes);
 app.use('/api/hotels', hotelRoutes);
@@ -67,6 +83,8 @@ app.use('/api/businesses', businessRoutes);
 app.use('/api/trips', tripRoutes);
 app.use('/api/saved', savedRoutes);
 app.use('/api/ai', aiRoutes);
+app.use('/api/community', communityRoutes);
+app.use('/api/admin/community', adminCommunityRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/payments', paymentRoutes);

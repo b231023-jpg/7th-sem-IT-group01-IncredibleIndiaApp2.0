@@ -1,6 +1,7 @@
 const asyncHandler = require('express-async-handler');
 const User = require('../models/User');
 const generateToken = require('../utils/generateToken');
+const { generateUniqueUsername } = require('../utils/username');
 
 const cookieOptions = {
   httpOnly: true,
@@ -26,10 +27,13 @@ const registerUser = asyncHandler(async (req, res) => {
     throw new Error('An account with this email already exists');
   }
 
+  const username = await generateUniqueUsername(name);
+
   const user = await User.create({
     name,
     email,
     password,
+    username,
     preferredLanguage: preferredLanguage || 'en',
     interests: interests || [],
     travelStyle: travelStyle || 'solo',

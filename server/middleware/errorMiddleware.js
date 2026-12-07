@@ -6,7 +6,9 @@ const notFound = (req, res, next) => {
 
 // eslint-disable-next-line no-unused-vars
 const errorHandler = (err, req, res, next) => {
-  let statusCode = res.statusCode === 200 ? 500 : res.statusCode;
+  // Service-layer errors (image validation, storage) may carry an explicit
+  // status; otherwise fall back to the status set on the response.
+  let statusCode = err.statusCode || (res.statusCode === 200 ? 500 : res.statusCode);
   let message = err.message;
 
   if (err.name === 'CastError' && err.kind === 'ObjectId') {

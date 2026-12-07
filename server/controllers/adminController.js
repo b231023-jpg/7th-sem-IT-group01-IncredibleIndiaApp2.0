@@ -65,6 +65,11 @@ const asBool = (value) => value === true || value === 'true';
 // @route   GET /api/admin/stats
 // @access  Private (admin)
 const getStats = asyncHandler(async (req, res) => {
+  // Demo community accounts are excluded from every KPI and chart unless an
+  // admin explicitly asks to include them.
+  const includeDemo = req.query.includeDemo === 'true';
+  const realUserFilter = includeDemo ? {} : { isDemo: { $ne: true } };
+
   const sixMonthsAgo = new Date();
   sixMonthsAgo.setDate(1);
   sixMonthsAgo.setHours(0, 0, 0, 0);
@@ -77,13 +82,13 @@ const getStats = asyncHandler(async (req, res) => {
 
   const [users, destinations, packages, hotels, experiences, businesses, trips, bookings, openFeedback] =
     await Promise.all([
-      User.countDocuments(),
+      User.countDocuments(realUserFilter),
       Destination.countDocuments(),
       Package.countDocuments(),
       Hotel.countDocuments(),
       Experience.countDocuments(),
       Business.countDocuments(),
-      Trip.countDocuments(),
+      Trip.countDocuments(realUserFilter),
       Booking.countDocuments(),
       Feedback.countDocuments({ status: 'new' }),
     ]);
@@ -99,7 +104,7 @@ const getStats = asyncHandler(async (req, res) => {
         { $group: { _id: null, average: { $avg: '$rating' }, rated: { $sum: 1 } } },
       ]),
       User.aggregate([
-        { $match: { createdAt: { $gte: sixMonthsAgo } } },
+        { $match: { ...realUserFilter, createdAt: { $gte: sixMonthsAgo } } },
         {
           $group: {
             _id: { year: { $year: '$createdAt' }, month: { $month: '$createdAt' } },
@@ -149,6 +154,7 @@ const getStats = asyncHandler(async (req, res) => {
         { $group: { _id: '$sentiment', count: { $sum: 1 } } },
       ]),
       User.aggregate([
+        { $match: realUserFilter },
         { $group: { _id: '$preferredLanguage', count: { $sum: 1 } } },
         { $sort: { count: -1 } },
         { $limit: 8 },
@@ -174,6 +180,7 @@ const getStats = asyncHandler(async (req, res) => {
       topDestinations,
       sentiment,
       languages,
+      includeDemo,
     },
   });
 });

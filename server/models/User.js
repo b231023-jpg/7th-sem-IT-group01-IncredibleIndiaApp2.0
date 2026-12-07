@@ -8,6 +8,16 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true, minlength: 6, select: false },
     role: { type: String, enum: ['traveler', 'provider', 'admin'], default: 'traveler' },
     avatar: { type: String, default: '' },
+    // Public community handle. Assigned at registration, or lazily for
+    // accounts created before the community existed.
+    username: {
+      type: String,
+      unique: true,
+      sparse: true,
+      lowercase: true,
+      trim: true,
+      match: /^[a-z0-9_]{3,24}$/,
+    },
     preferredLanguage: { type: String, default: 'en' },
     interests: [{ type: String }],
     travelStyle: { type: String, enum: ['solo', 'couple', 'family', 'friends', 'business'], default: 'solo' },
@@ -16,6 +26,14 @@ const userSchema = new mongoose.Schema(
     // still-valid token.
     blocked: { type: Boolean, default: false },
     isProvider: { type: Boolean, default: false },
+    // Admin moderation: a blocked-from-posting account can still read the
+    // community but cannot create posts or comments.
+    communityBlocked: { type: Boolean, default: false },
+    communityBlockedAt: { type: Date },
+    communityBlockedReason: { type: String, default: '', trim: true, maxlength: 300 },
+    // Demo accounts created by seedCommunityDemo.js; excluded from real
+    // analytics by default and hidden on the public site by unseed.
+    isDemo: { type: Boolean, default: false, index: true },
     businessId: { type: mongoose.Schema.Types.ObjectId, ref: 'Business' },
   },
   { timestamps: true }

@@ -34,7 +34,7 @@ export default function Footer() {
           <FooterColumn
             title="Company"
             links={[
-              { to: '/about', label: 'About' },
+              { to: '/community', label: 'Community' },
               { to: '/businesses', label: 'Local Businesses' },
               { to: '/safety', label: 'Travel Safety' },
               { to: '/contact', label: 'Contact' },
@@ -42,7 +42,12 @@ export default function Footer() {
           />
         </div>
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-sm text-porcelain/60 sm:flex-row sm:items-center">
-          <p>&copy; {new Date().getFullYear()} Incredible India.</p>
+          <div>
+            <p>&copy; {new Date().getFullYear()} Incredible India.</p>
+            <p className="mt-1 text-xs text-porcelain/70">
+              Built on the open-source YatraMitra AI project (MIT licence).
+            </p>
+          </div>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5">
               <MapPin size={14} className="text-brass-300" /> Jaipur, Rajasthan

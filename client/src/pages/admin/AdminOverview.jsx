@@ -28,18 +28,19 @@ export default function AdminOverview() {
   const { t } = useTranslation();
   const [stats, setStats] = useState(null);
   const [error, setError] = useState(false);
+  const [includeDemo, setIncludeDemo] = useState(false);
 
   async function load() {
     setError(false);
     try {
-      const { data } = await api.get('/admin/stats');
+      const { data } = await api.get('/admin/stats', { params: includeDemo ? { includeDemo: 'true' } : {} });
       setStats(data.data);
     } catch {
       setError(true);
     }
   }
 
-  useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { load(); }, [includeDemo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error) return <ErrorState message={t('admin.loadError')} onRetry={load} />;
   if (!stats) return <SkeletonGrid count={6} />;
@@ -70,6 +71,10 @@ export default function AdminOverview() {
         subtitle={t('admin.overviewSubtitle')}
       />
       <main className="mt-8 space-y-6">
+        <label className="flex w-fit items-center gap-2 rounded-control border border-mist bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-white/[0.04]">
+          <input type="checkbox" checked={includeDemo} onChange={(event) => setIncludeDemo(event.target.checked)} className="h-4 w-4 accent-brass-500" />
+          {t('admin.includeDemo')}
+        </label>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           <StatCard icon={Users} label={t('admin.kpisUsers')} value={kpis.users} />
           <StatCard icon={CalendarCheck2} label={t('admin.kpisBookings')} value={kpis.bookings} />

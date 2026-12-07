@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { ThemeProvider } from './context/ThemeContext';
 import { AccessibilityProvider } from './context/AccessibilityContext';
@@ -29,8 +29,12 @@ const PackageDetails = lazy(() => import('./pages/PackageDetails'));
 const Businesses = lazy(() => import('./pages/Businesses'));
 const Sustainability = lazy(() => import('./pages/Sustainability'));
 const Safety = lazy(() => import('./pages/Safety'));
-const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
+const CommunityFeed = lazy(() => import('./pages/community/CommunityFeed'));
+const CommunityPost = lazy(() => import('./pages/community/PostDetail'));
+const CommunityCreate = lazy(() => import('./pages/community/CreatePost'));
+const CommunityProfile = lazy(() => import('./pages/community/CommunityProfile'));
+const CommunityGuidelines = lazy(() => import('./pages/community/CommunityGuidelines'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 const Login = lazy(() => import('./pages/Login'));
@@ -61,6 +65,7 @@ const AdminActivity = lazy(() => import('./pages/admin/AdminActivity'));
 const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'));
 const AdminBusinesses = lazy(() => import('./pages/admin/AdminBusinesses'));
 const AdminFeedback = lazy(() => import('./pages/admin/AdminFeedback'));
+const AdminCommunity = lazy(() => import('./pages/admin/AdminCommunity'));
 
 function RouteFallback() {
   return (
@@ -100,7 +105,13 @@ export default function App() {
           <Route path="/businesses" element={<Businesses />} />
           <Route path="/sustainability" element={<Sustainability />} />
           <Route path="/safety" element={<Safety />} />
-          <Route path="/about" element={<About />} />
+          <Route path="/community" element={<CommunityFeed />} />
+          <Route path="/community/post/:id" element={<CommunityPost />} />
+          <Route path="/community/new" element={<CommunityCreate />} />
+          <Route path="/community/u/:username" element={<CommunityProfile />} />
+          <Route path="/community/guidelines" element={<CommunityGuidelines />} />
+          {/* The old About page was folded into the community guidelines. */}
+          <Route path="/about" element={<Navigate to="/community" replace />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/shared/trip/:token" element={<SharedTrip />} />
 
@@ -171,6 +182,7 @@ export default function App() {
           <Route path="/admin/users" element={<AdminUsers />} />
           <Route path="/admin/businesses" element={<AdminBusinesses />} />
           <Route path="/admin/feedback" element={<AdminFeedback />} />
+          <Route path="/admin/community" element={<AdminCommunity />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

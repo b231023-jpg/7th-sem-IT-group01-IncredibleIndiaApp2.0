@@ -8,7 +8,11 @@ export default function PhotoGallery({ images = [], title, variant = 'preview', 
   const triggerRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [open, setOpen] = useState(false);
-  const photos = [...new Set(images.filter((image) => typeof image === 'string' && image.trim()))];
+  // Accept plain URL strings (catalogue images) or {url, alt} objects (community
+  // posts), so each photo keeps its own alt text where one exists.
+  const photos = images
+    .map((image) => (typeof image === 'string' ? { url: image, alt: title } : image))
+    .filter((image, index, list) => image?.url && list.findIndex((entry) => entry?.url === image.url) === index);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -57,7 +61,7 @@ export default function PhotoGallery({ images = [], title, variant = 'preview', 
           className={`group relative block min-h-44 w-full overflow-hidden rounded-card bg-navy-950 text-start ${triggerClassName}`}
           aria-label={t('details.openGallery', { title })}
         >
-          <img src={photos[0]} alt={title} loading="lazy" className="h-full min-h-44 w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+          <img src={photos[0].url} alt={photos[0].alt || title} loading="lazy" className="h-full min-h-44 w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
           <span className="absolute inset-0 bg-gradient-to-t from-navy-950/65 via-transparent to-transparent" />
           <span className="absolute bottom-4 start-4 inline-flex items-center gap-2 rounded-control bg-navy-950/70 px-3 py-2 text-sm font-semibold text-white backdrop-blur-sm">
             <Images size={15} aria-hidden="true" /> {t('details.viewGallery', { count: photos.length })}
@@ -80,9 +84,9 @@ export default function PhotoGallery({ images = [], title, variant = 'preview', 
       >
         <div className="relative flex min-h-[60svh] items-center justify-center sm:min-h-[75svh]">
           <img
-            key={photos[activeIndex]}
-            src={photos[activeIndex]}
-            alt={`${title} — ${activeIndex + 1}`}
+            key={photos[activeIndex].url}
+            src={photos[activeIndex].url}
+            alt={photos[activeIndex].alt || `${title} — ${activeIndex + 1}`}
             className="max-h-[86svh] w-full object-contain"
           />
           <button type="button" onClick={() => setOpen(false)} className="media-control absolute end-4 top-4" aria-label={t('common.close')}>

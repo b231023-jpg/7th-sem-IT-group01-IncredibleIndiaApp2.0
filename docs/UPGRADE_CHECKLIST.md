@@ -601,3 +601,65 @@ Closes the mass-assignment hole in section 9 and the unchecked review target.
 - `npm test` — **60/60**.
 - Live API: `/api/docs/openapi.json` and `/api/docs/` both return 200.
 - Browser (installed Chrome at 1280×900): Swagger UI titled “Incredible India API” rendered **95 operations in 19 tags**, Authorize control present, **0 console errors**.
+
+---
+
+## 20. Phase E1 — Chaupal community MVP (finished 2026-12-07)
+
+The About page was retired as approved: it left the navbar and footer, `/about` redirects to `/community`, and the page component was deleted. The MIT credit line now lives in the footer and on `/community/guidelines`, along with the contact route for takedown requests.
+
+### Backend
+
+| Area | Implementation |
+| --- | --- |
+| Models | `Board` (state/theme, rules, official, follower and post counts), `Post` (five types, sanitised body + server-rendered `bodyHtml`, four images with alt/credit, language, destination, score, hot score, status, reports, soft delete, edit marker), `Comment` (parent, depth 1–3, score, status), `Vote` (unique per user and target, upvote-only toggle), `Report` (five reasons, pending/actioned/dismissed, handler), `CommunityUpload` (ownership, dimensions, credit, used-by-post). `SavedItem` accepts `post`; `User` gained `username`, community-block fields and `isDemo`; `AdminActivity` gained post/comment/board targets; `Trip` gained `isDemo`. |
+| Routes | Public reads for boards, feeds, posts, comments, profiles and guidelines; authenticated writes for posts, comments, votes, saves, reports and uploads; author-only edit/delete with field whitelists. Admin routes are mounted separately at `/api/admin/community` (queue, actions, boards) and documented in OpenAPI. |
+| Feeds | Cursor pagination; Hot (`log10(max(score,1)) + age/45000`), New and Top with today/week/month/all ranges; board, type, language, destination filters; `$text` search on title and body with title weight 5. |
+| Abuse controls | Login required to write, guests read everything; hourly post/comment and per-minute vote limits with stricter limits under 24 hours, including link allowances; duplicate-content and banned-word checks; blocked accounts cannot write; three distinct pending reports auto-hide and queue the item (`COMMUNITY_REPORT_HIDE_THRESHOLD`, default 3). |
+| Uploads | JPEG/PNG/WebP verified by magic bytes, 5 MB each, four per post, re-encoded to WebP at most 1600 px, EXIF/GPS removed by re-encoding; Cloudinary when `CLOUDINARY_URL` is set, otherwise local disk (`COMMUNITY_UPLOAD_DIR`). Local disk is **not persistent** on free hosting. |
+| Text safety | Raw HTML stripped, small Markdown subset rendered server-side, external links `rel="noopener noreferrer nofollow ugc"`, same-site links stay internal. |
+| Admin | Moderation queue grouped by item with Hide, Restore, Remove, Block author and Dismiss; board create/edit/archive; every action recorded in the existing activity log. Admin analytics exclude demo users and demo trips unless “include demo data” is checked. |
+| Seed | `npm run seed:community` (additive, no fake members): all 36 states/UTs, nine theme boards and three official posts by the real admin account. |
+
+### Frontend
+
+| Area | Implementation |
+| --- | --- |
+| Feed `/community` | Three columns on desktop (sticky board list, feed, sticky board panel), two columns with a board drawer on tablet, one column with a slide-over and floating create button on mobile; Hot/New/Top tabs, Top ranges, card/compact toggle, language/type/destination filters, skeletons, empty/error states, back-to-top and infinite cursor loading. |
+| Post card | Vote column with screen-reader announcement, board chip, author handle, Official/Demo badges, relative time, edited marker, language and destination chips, title, three-line preview, up to four images, comments, Save, Share (copy link) and Report. |
+| Post detail | Full sanitised body, `PhotoGallery` lightbox, save/share/report, reply box, threaded comments to three levels with indent guides, collapse, Best/New/Old sorting, inline reply/edit/delete, “load more replies” and comment deep links. |
+| Create/edit | Type tabs, board picker, 150-character title, Markdown subset, drag-and-drop images with previews, remove and required alt text, destination, language, local draft autosave. |
+| Profile | `/community/u/:username` with posts, comments, owner-only private Saved tab, upvotes received and badges (including Demo). |
+| Guidelines | `/community/guidelines` with rules, report reasons, delete-my-content explanation, takedown contact and the MIT credit. |
+| Accessibility | Labelled vote/save/reply/menu controls, visible focus, `aria-pressed`/`aria-selected`, live vote announcements, keyboard-operable dialogs and drawers, RTL mirroring for Urdu/Sindhi/Kashmiri, reduced-motion respect. |
+| Admin UI | `/admin/community` moderation queue and boards manager; `/admin` overview has the include-demo toggle. |
+
+### Multilingual text index fix
+
+The first demo seed failed with `language override unsupported: bn`. MongoDB treats a field named `language` as the text index language override, so the post content language (`hi`, `bn`, `ta`, …) was being read as a search language. The `post_text` index now uses `default_language: 'none'` and `language_override: 'searchLanguage'`; the existing dev index was dropped and rebuilt. A regression test creates Hindi, Bengali and Tamil posts and searches Devanagari text.
+
+### Demo content (opt-in)
+
+| Item | Result |
+| --- | --- |
+| Scripts | `npm run seed:community-demo` and `npm run unseed:community-demo`; everything carries `isDemo: true`. Reruns are idempotent (fixed seed keys, cached downloads, deterministic UTC-day timestamps). |
+| Users | Eight `demo_traveller_1…8` accounts with random 64-character passwords that are never printed; none can sign in. |
+| Posts | 30 posts across 13 boards in all five types: 23 English, 4 Hindi, 2 Bengali, 1 Tamil; 67 threaded comments up to three levels and 194 votes. Includes questions, long threads, unanswered posts and one trip report linked to a demo shared trip. |
+| Images | 50 Pexels photos, each downloaded through the normal pipeline (WebP, ≤1600 px, EXIF stripped, ≤5 MB) with meaningful alt text, photographer, source URL and licence stored on the image. Credits: `docs/DEMO_CONTENT_CREDITS.md`. |
+| Analytics | Demo users and trips are excluded from admin KPIs and charts by default; the overview toggle changes the user KPI from 5 to 13 with the demo data present. |
+| Unseed | Removed 30 posts, 67 comments, 194 votes, 50 images, one trip and eight users. Real posts, comments, users and votes were unchanged before and after; a second sweep also removes leftover local `demo-*.webp` files if an earlier run was interrupted. |
+
+### Verification
+
+- `server && npm test` — **76/76** pass (75 previous + the multilingual/search regression).
+- `client && npm test` — **11/11** pass (VoteButton, PostCard, CommentTree); Vitest prints two `act(...)` warnings from the async reply test but the assertions pass.
+- `client && npm run build` — pass; `npm run lint` — **0 errors, 49 warnings** (pre-existing `set-state-in-effect`/hook notes and one unused import, unchanged in kind).
+- Browser (installed Chrome, guest + admin): at **1440**, **768** and **375** px the feed had **0 horizontal overflow and 0 console errors**. Desktop showed 12 cards initially with 10 Demo badges, all three sort tabs, Top ranges (Today/This week/This month/All time), sidebar and right panel; tablet hid the sidebar behind a working drawer; mobile showed the slide-over and floating create control. Post detail loaded both gallery images, four comment items and three reply controls; Hindi/Bengali/Tamil posts showed the `HI`/`BN`/`TA` tag and Demo badge; the demo profile showed 13 Demo markers, the upvotes-received stat and Demo badge; the trip-report post opened; admin toggle loaded.
+- `seed:community-demo` → `unseed:community-demo` → `seed:community-demo` was run in that order; the final state leaves the 30 demo posts, 67 comments, 50 images, eight users and one demo trip in the dev database for review.
+
+### Remaining risks
+
+- Local image storage is not persistent on free hosting; set `CLOUDINARY_URL` (or attach a persistent disk) and `PUBLIC_SERVER_URL` before deploying.
+- Pexels does not require attribution, but credits are stored per image and listed in `docs/DEMO_CONTENT_CREDITS.md`; if the demo is ever published, keep that file with the project.
+- The demo trip is stored and linked from the trip-report post, but the visible “shared trip” card is an E2 item.
+- E2 work (follows/My feed, notifications, destination discussions, dashboard Saved, activity badges, read-aloud, delete-my-content) is not part of this pass.

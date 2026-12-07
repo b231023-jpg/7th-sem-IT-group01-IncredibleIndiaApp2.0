@@ -1,6 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BarChart3, Users, Building2, MessageSquare, MapPin, Package, CalendarCheck2, Star, History } from 'lucide-react';
+import { BarChart3, Users, Building2, MessageSquare, MapPin, Package, CalendarCheck2, Star, History, Shield } from 'lucide-react';
 import Navbar from '../components/layout/Navbar';
 
 const links = [
@@ -11,6 +11,7 @@ const links = [
   { to: '/admin/reviews', labelKey: 'admin.navReviews', icon: Star },
   { to: '/admin/users', labelKey: 'admin.navUsers', icon: Users },
   { to: '/admin/businesses', labelKey: 'admin.navBusinesses', icon: Building2 },
+  { to: '/admin/community', labelKey: 'admin.navCommunity', icon: Shield },
   { to: '/admin/feedback', labelKey: 'admin.navFeedback', icon: MessageSquare },
   { to: '/admin/activity', labelKey: 'admin.navActivity', icon: History },
 ];

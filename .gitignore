@@ -6,4 +6,9 @@ dist/
 coverage/
 .DS_Store
 *.log
+<<<<<<< HEAD
+=======
+
+# Community uploads are content, not source: use CLOUDINARY_URL in production.
+>>>>>>> cf2ffd5 (phase E1: add the Chaupal community with moderation and demo content)
 server/uploads/

@@ -9,7 +9,7 @@ const adminActivitySchema = new mongoose.Schema(
     action: { type: String, required: true, trim: true, maxlength: 80 },
     targetType: {
       type: String,
-      enum: ['destination', 'package', 'booking', 'user', 'business', 'review'],
+      enum: ['destination', 'package', 'booking', 'user', 'business', 'review', 'post', 'comment', 'board'],
       required: true,
     },
     targetId: { type: mongoose.Schema.Types.ObjectId },
