@@ -31,12 +31,12 @@ function isPastDate(date) {
   return date.getTime() < todayUtc().getTime();
 }
 
-function canManageBusiness(user, business) {
-  return Boolean(
-    user &&
-      business &&
-      (user.role === 'admin' || business.owner?.toString() === user._id.toString())
-  );
+// Listing ownership is resolved from the database instead of a populated
+// `owner` field, so booking payloads never have to expose the provider's id.
+async function userOwnsBusiness(user, businessId) {
+  if (!user || !businessId) return false;
+  const owned = await Business.exists({ _id: businessId, owner: user._id });
+  return Boolean(owned);
 }
 
 function pushHistory(booking, status, userId, note = '') {
@@ -132,6 +132,11 @@ const createBooking = asyncHandler(async (req, res) => {
     throw new Error('Guide not found or not available');
   }
 
+  if (business.owner?.toString() === req.user._id.toString()) {
+    res.status(400);
+    throw new Error('You cannot request a booking for your own listing');
+  }
+
   const blocked = await GuideAvailability.findOne({
     business: business._id,
     dateKey: dateKey(date),
@@ -212,14 +217,16 @@ const getProviderBookings = asyncHandler(async (req, res) => {
 const getBookingById = asyncHandler(async (req, res) => {
   const booking = await Booking.findById(req.params.id)
     .populate('package', 'title slug durationDays priceINR images')
-    .populate('business', 'name type destinationName contact guideFeeINR owner');
+    .populate('business', 'name type destinationName contact guideFeeINR');
   if (!booking) {
     res.status(404);
     throw new Error('Booking not found');
   }
 
   const isOwner = booking.user.toString() === req.user._id.toString();
-  const isProvider = booking.business && canManageBusiness(req.user, booking.business);
+  const isProvider = booking.business
+    ? await userOwnsBusiness(req.user, booking.business._id)
+    : false;
   if (!isOwner && !isProvider && req.user.role !== 'admin') {
     res.status(403);
     throw new Error('Not authorized to view this booking');
@@ -233,14 +240,16 @@ const getBookingById = asyncHandler(async (req, res) => {
 // @access  Private
 const updateBookingStatus = asyncHandler(async (req, res) => {
   const { status } = req.body;
-  const booking = await Booking.findById(req.params.id).populate('business', 'owner name');
+  const booking = await Booking.findById(req.params.id).populate('business', 'name');
   if (!booking) {
     res.status(404);
     throw new Error('Booking not found');
   }
 
   const isOwner = booking.user.toString() === req.user._id.toString();
-  const isProvider = booking.business && canManageBusiness(req.user, booking.business);
+  const isProvider = booking.business
+    ? await userOwnsBusiness(req.user, booking.business._id)
+    : false;
   const isAdmin = req.user.role === 'admin';
 
   if (!isOwner && !isProvider && !isAdmin) {
@@ -358,6 +367,10 @@ const verifyBookingPayment = asyncHandler(async (req, res) => {
   if (booking.user.toString() !== req.user._id.toString()) {
     res.status(403);
     throw new Error('Not authorized to verify this booking');
+  }
+  if (booking.type !== 'package') {
+    res.status(400);
+    throw new Error('Online payment is only available for package bookings');
   }
   if (booking.status === 'confirmed') {
     res.status(400);

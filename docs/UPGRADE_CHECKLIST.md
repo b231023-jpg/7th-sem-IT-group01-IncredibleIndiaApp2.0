@@ -1,6 +1,6 @@
 # Incredible India — Upgrade Completion Checklist
 
-Last audited: 2026-12-06
+Last audited: 2026-12-07
 Repository: `C:\Users\shiva\Desktop\GP\Incredible India`
 
 This is the working checklist for the full project-upgrade brief. Status is based on
@@ -338,10 +338,10 @@ Privacy model:
 | Input validation/sanitisation | 🟡 | Mongoose validation + some manual checks; not centralised |
 | File upload security | ➖ | No upload feature |
 | Review ownership/existence validation | ✅ | Ownership enforced; create now validates the target id and requires the destination/hotel/experience/business to exist, plus a 1–5 rating |
-| Booking ownership/access | ⛔ | No booking model |
+| Booking ownership/access | ✅ | **Phase F:** read, status change and payment routes are limited to the traveller, the listing owner and admins; a provider cannot book their own listing; payment confirmation is package-only; booking payloads no longer carry the provider's account id. 7 tests in `server/test/bookingAccess.test.js`. |
 | Protected admin APIs | ✅ | Router-level `protect + authorize('admin')` |
 | Production error handling | 🟡 | Stack hidden in production; no structured error codes |
-| Dependency vulnerabilities | 🟡 | `npm audit` reports 8 issues (1 critical) in server tree; not remediated in this pass |
+| Dependency vulnerabilities | 🟡 | **Phase F:** server 8 (1 critical) → 4 moderate; client 15 (1 critical) → 4 moderate. The remainder need an Express 5 major on the server and an upstream `vite-plugin-pwa`/`glob` release for Vite 8 on the client. |
 | Never trust client prices/roles/status | 🟡 | Payments derive amount; trip sharing is server-controlled; other endpoints still need audit |
 
 ---
@@ -351,7 +351,7 @@ Privacy model:
 | Requirement | Status | Notes |
 | --- | --- | --- |
 | OpenAPI/Swagger docs + UI | ⛔ | No spec or Swagger UI |
-| Backend tests | 🟡 | **Now 24:** 10 sharing/QR/privacy tests plus 14 for packages, bookings, payments, guide requests, availability, feedback validation and review sentiment |
+| Backend tests | ✅ | **55 integration tests:** sharing/QR/privacy, admin console, trip tools, packages, bookings, payments, guide requests, availability, feedback validation, review sentiment and booking access rules |
 | Frontend tests | ⛔ | No test runner configured |
 | Auth/permission tests | 🟡 | Share tests cover 401/403 |
 | Booking/payment workflow tests | ⛔ | No booking workflow |
@@ -553,3 +553,33 @@ Closes the mass-assignment hole in section 9 and the unchecked review target.
 - `node --test test/security.test.js` — 6/6 pass; full `npm test` — 48/48 pass.
 - Browser: provider signs in, edits a listing in `/provider/:id/edit`, saves; the description changed while `status`, `rating` and `verified` stayed as they were. The test edit was reverted in the dev database afterwards.
 - `npm run build` pass; `npm run lint` 0 errors, 43 warnings (unchanged).
+
+---
+
+## 18. Phase F — dependency audit and booking access (finished 2026-12-07)
+
+### Dependency audit
+
+| Tree | Before | After | Remaining |
+| --- | --- | --- | --- |
+| `server` | 8 (3 moderate, 4 high, 1 critical: `proxy-addr` IP spoofing) | 4 moderate | `express` → `qs` advisories; `npm audit fix` offers no non-breaking path (Express 5 is a major upgrade) |
+| `client` | 15 (1 low, 8 moderate, 5 high, 1 critical: `cross-spawn` Windows command injection) | 4 moderate | `vite-plugin-pwa` → `glob`/`minimatch`/`workbox-build` chain; the suggested 1.1.0 version conflicts with Vite 8 (its peer range ends at 7) |
+
+`npm audit fix` was applied in both trees (lockfiles updated, `package.json` ranges unchanged) and the server suite, client build and lint were re-run afterwards.
+
+### Booking ownership and access
+
+| Area | Change |
+| --- | --- |
+| Guide self-booking | A provider can no longer request a booking on a listing they own (`400`). |
+| Booking read | Traveller, owning provider or admin only (`403` otherwise). Listing ownership is resolved with a `Business.exists({ _id, owner })` lookup, and the populated listing no longer includes `owner`, so booking payloads never carry the provider's account id. |
+| Status transitions | Same ownership lookup; traveller-only cancel, provider-only accept/decline/complete, admins may apply any valid transition. |
+| Payment confirmation | `verify-payment` now refuses non-package bookings before touching payment state. |
+| Tests | `server/test/bookingAccess.test.js` (7 tests): anonymous `401`s, cross-traveller read/cancel/pay/verify `403`, cross-provider read/accept `403` and provider-list scoping, no provider id in payloads, own-listing `400`, guide payment `400`, unknown and malformed ids `404`. |
+
+### Verification
+
+- `npm test` — **55/55** pass (48 previous + 7 new).
+- `npm run build` — pass; `npm run lint` — 0 errors, 43 warnings (unchanged).
+- Browser (installed Chrome at 1440×900 with the demo traveller and provider): `/my-bookings` rendered the package booking and guide request, `/provider/bookings` rendered guide requests and the availability calendar; **0 console errors, 0 horizontal overflow**.
+- `server/.env` currently sets `PORT=0`, so the dev API was started with `PORT=5000 npm run dev` for the browser check.
