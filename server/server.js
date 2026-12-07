@@ -26,6 +26,7 @@ const eventRoutes = require('./routes/eventRoutes');
 const sharedRoutes = require('./routes/sharedRoutes');
 const packageRoutes = require('./routes/packageRoutes');
 const bookingRoutes = require('./routes/bookingRoutes');
+const docsRoutes = require('./routes/docsRoutes');
 
 const app = express();
 app.disable('x-powered-by');
@@ -77,6 +78,7 @@ app.use('/api/events', eventRoutes);
 app.use('/api/shared', sharedRoutes);
 app.use('/api/packages', packageRoutes);
 app.use('/api/bookings', bookingRoutes);
+app.use('/api/docs', docsRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

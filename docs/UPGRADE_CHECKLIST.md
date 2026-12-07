@@ -350,7 +350,7 @@ Privacy model:
 
 | Requirement | Status | Notes |
 | --- | --- | --- |
-| OpenAPI/Swagger docs + UI | ⛔ | No spec or Swagger UI |
+| OpenAPI/Swagger docs + UI | ✅ | **Phase G:** `server/docs/openapi.js` describes every served route (95 operations, tag groups, bearer auth, path parameters); Swagger UI at `/api/docs` and JSON at `/api/docs/openapi.json`; `server/test/openapi.test.js` fails when the router and the spec drift. |
 | Backend tests | ✅ | **55 integration tests:** sharing/QR/privacy, admin console, trip tools, packages, bookings, payments, guide requests, availability, feedback validation, review sentiment and booking access rules |
 | Frontend tests | ⛔ | No test runner configured |
 | Auth/permission tests | 🟡 | Share tests cover 401/403 |
@@ -456,7 +456,7 @@ Privacy model:
 5. **Safety services** — OSM hospitals/police/ATMs + state-specific emergency contacts from authoritative sources.
 6. **Reviews/admin** — sentiment badge and feedback inbox are done; admin review moderation (with a sentiment filter), destination/package management and an activity log remain.
 7. **Security** — business mass-assignment and review item existence are fixed; booking ownership, dependency audit and upload security (when uploads exist) remain.
-8. **Engineering** — OpenAPI/Swagger, frontend/E2E tests, Dockerfiles/Compose, deployment verification.
+8. **Engineering** — OpenAPI/Swagger is done; frontend/E2E tests, Dockerfiles/Compose and deployment verification remain.
 9. **Data quality** — per-photo licence/attribution records, annual festival update workflow, crowd estimates labelled as estimates.
 10. **Performance/PWA** — measure mobile Core Web Vitals, refine API caching for authenticated data.
 
@@ -583,3 +583,21 @@ Closes the mass-assignment hole in section 9 and the unchecked review target.
 - `npm run build` — pass; `npm run lint` — 0 errors, 43 warnings (unchanged).
 - Browser (installed Chrome at 1440×900 with the demo traveller and provider): `/my-bookings` rendered the package booking and guide request, `/provider/bookings` rendered guide requests and the availability calendar; **0 console errors, 0 horizontal overflow**.
 - `server/.env` currently sets `PORT=0`, so the dev API was started with `PORT=5000 npm run dev` for the browser check.
+
+---
+
+## 19. Phase G — API documentation (finished 2026-12-07)
+
+| Area | Change |
+| --- | --- |
+| Spec | `server/docs/openapi.js` — OpenAPI 3.0.3, **95 operations** in 19 tags, bearer security on protected routes, optional auth on trip sharing and recommendations, path parameters generated from each route template, `Error` schema and CSV response for the bookings export. |
+| UI | `/api/docs` serves Swagger UI (authorization persisted between reloads); `/api/docs/openapi.json` serves the raw spec. Mounted after the API routers. |
+| Drift test | `server/test/openapi.test.js` compares the Express router stack with the spec **in both directions**, checks security on representative public/protected/optional routes, checks path parameters and asserts both endpoints respond. A new undocumented route fails the suite. |
+| Dependency | `swagger-ui-express` added as a runtime dependency; `npm audit` stays at 4 moderate (the Express/`qs` advisories from Phase F). |
+
+### Verification
+
+- `node --test test/openapi.test.js` — 5/5.
+- `npm test` — **60/60**.
+- Live API: `/api/docs/openapi.json` and `/api/docs/` both return 200.
+- Browser (installed Chrome at 1280×900): Swagger UI titled “Incredible India API” rendered **95 operations in 19 tags**, Authorize control present, **0 console errors**.
