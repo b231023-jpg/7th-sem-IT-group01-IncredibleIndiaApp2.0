@@ -23,6 +23,7 @@ const impactRoutes = require('./routes/impactRoutes');
 const evaluationRoutes = require('./routes/evaluationRoutes');
 const feedbackRoutes = require('./routes/feedbackRoutes');
 const eventRoutes = require('./routes/eventRoutes');
+const sharedRoutes = require('./routes/sharedRoutes');
 
 const app = express();
 app.disable('x-powered-by');
@@ -71,6 +72,7 @@ app.use('/api/impact', impactRoutes);
 app.use('/api/ai/evaluation', evaluationRoutes);
 app.use('/api/feedback', feedbackRoutes);
 app.use('/api/events', eventRoutes);
+app.use('/api/shared', sharedRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

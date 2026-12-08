@@ -30,6 +30,13 @@ const tripSchema = new mongoose.Schema(
     status: { type: String, enum: ['upcoming', 'completed', 'cancelled'], default: 'upcoming' },
     safetyNotes: { type: String, default: '' },
     generatedBy: { type: String, enum: ['local-engine', 'external-ai'], default: 'local-engine' },
+    // Trip sharing. A share link is only live while shareEnabled is true.
+    // shareVisibility controls whether anyone with the link can open it
+    // ('link') or only the owner/an admin ('private').
+    shareEnabled: { type: Boolean, default: false },
+    shareVisibility: { type: String, enum: ['private', 'link'], default: 'private' },
+    shareToken: { type: String, unique: true, sparse: true },
+    shareUpdatedAt: { type: Date },
   },
   { timestamps: true }
 );

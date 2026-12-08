@@ -37,6 +37,7 @@ const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const MyTrips = lazy(() => import('./pages/MyTrips'));
 const TripDetails = lazy(() => import('./pages/TripDetails'));
+const SharedTrip = lazy(() => import('./pages/SharedTrip'));
 const Saved = lazy(() => import('./pages/Saved'));
 const Profile = lazy(() => import('./pages/Profile'));
 
@@ -87,6 +88,7 @@ export default function App() {
           <Route path="/safety" element={<Safety />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/shared/trip/:token" element={<SharedTrip />} />
 
           {/* Traveler account area (protected, but rendered inside MainLayout's
               nav for simplicity — DashboardLayout below handles the sidebar) */}

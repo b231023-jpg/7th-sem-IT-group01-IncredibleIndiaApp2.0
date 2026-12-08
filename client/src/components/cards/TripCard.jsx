@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Calendar, Users, Wallet, MapPin, ArrowRight, Trash2 } from 'lucide-react';
+import { Calendar, Users, Wallet, MapPin, ArrowRight, Trash2, Share2 } from 'lucide-react';
 import { formatINR } from '../../utils/constants';
 
 const STATUS_STYLES = {
@@ -10,7 +10,7 @@ const STATUS_STYLES = {
   cancelled: 'bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300',
 };
 
-export default function TripCard({ trip, index = 0, onDelete }) {
+export default function TripCard({ trip, index = 0, onDelete, onShare }) {
   const { t, i18n } = useTranslation();
   const reducedMotion = useReducedMotion();
 
@@ -37,11 +37,21 @@ export default function TripCard({ trip, index = 0, onDelete }) {
         )}
         <span className="inline-flex items-center gap-1.5"><Users size={14} /> {t('trips.travelers', { count: trip.travelers })}</span>
         <span className="inline-flex items-center gap-1.5"><Wallet size={14} /> {formatINR(trip.estimatedTotalCostINR)}</span>
+        {trip.shareEnabled && trip.shareVisibility === 'link' && (
+          <span className="inline-flex items-center gap-1.5 rounded-control bg-sage-100 px-2 py-0.5 text-xs font-semibold text-sage-800 dark:bg-sage-500/15 dark:text-sage-200">
+            <Share2 size={12} aria-hidden="true" /> {t('trips.shared')}
+          </span>
+        )}
       </div>
       <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-black/[0.07] pt-4 dark:border-white/10">
         <Link to={`/trip/${trip._id}`} className="btn-secondary !px-4 !py-2 text-sm">
           {t('trips.view')}<ArrowRight size={14} className="rtl:rotate-180" />
         </Link>
+        {onShare && (
+          <button type="button" onClick={() => onShare(trip)} className="btn-ghost !px-4 !py-2 text-sm">
+            <Share2 size={14} /> {t('common.share')}
+          </button>
+        )}
         {onDelete && (
           <button type="button" onClick={() => onDelete(trip._id)} className="btn-ghost !px-4 !py-2 text-sm text-red-600 dark:text-red-300" aria-label={`${t('common.delete')}: ${trip.title}`}>
             <Trash2 size={14} /> {t('common.delete')}

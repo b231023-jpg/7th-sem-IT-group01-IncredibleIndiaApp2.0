@@ -9,6 +9,7 @@ import { SkeletonGrid } from '../components/common/Skeleton';
 import EmptyState from '../components/common/EmptyState';
 import ErrorState from '../components/common/ErrorState';
 import CatalogueIntro from '../components/common/CatalogueIntro';
+import ShareTripDialog from '../components/trip/ShareTripDialog';
 
 const TABS = ['', 'upcoming', 'completed'];
 
@@ -17,6 +18,7 @@ export default function MyTrips() {
   const [tab, setTab] = useState('');
   const [trips, setTrips] = useState(null);
   const [error, setError] = useState(false);
+  const [shareTrip, setShareTrip] = useState(null);
 
   async function load() {
     setError(false);
@@ -42,6 +44,14 @@ export default function MyTrips() {
     } catch {
       toast.error(t('trips.deleteError'));
     }
+  }
+
+  function handleShareUpdated(nextShare) {
+    setTrips((current) => current.map((trip) => (
+      trip._id === shareTrip?._id
+        ? { ...trip, shareEnabled: nextShare.enabled, shareVisibility: nextShare.visibility, shareToken: nextShare.token }
+        : trip
+    )));
   }
 
   return (
@@ -81,12 +91,19 @@ export default function MyTrips() {
           {!error && trips && trips.length > 0 && (
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               {trips.map((trip, index) => (
-                <TripCard key={trip._id} trip={trip} index={index} onDelete={handleDelete} />
+                <TripCard key={trip._id} trip={trip} index={index} onDelete={handleDelete} onShare={setShareTrip} />
               ))}
             </div>
           )}
         </div>
       </main>
+
+      <ShareTripDialog
+        trip={shareTrip}
+        open={Boolean(shareTrip)}
+        onClose={() => setShareTrip(null)}
+        onUpdated={handleShareUpdated}
+      />
     </div>
   );
 }

@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, MapPin, Clock, Printer, Share2, Wallet, Users, Calendar } from 'lucide-react';
-import toast from 'react-hot-toast';
+import { ArrowLeft, MapPin, Printer, Share2, Wallet, Users, Calendar } from 'lucide-react';
 import api from '../services/api';
 import { formatINR } from '../utils/constants';
 import { SkeletonLine } from '../components/common/Skeleton';
 import ErrorState from '../components/common/ErrorState';
+import ItineraryTimeline from '../components/trip/ItineraryTimeline';
+import ShareTripDialog from '../components/trip/ShareTripDialog';
 
 export default function TripDetails() {
   const { t, i18n } = useTranslation();
   const { id } = useParams();
   const [trip, setTrip] = useState(null);
   const [error, setError] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -26,13 +28,13 @@ export default function TripDetails() {
     return () => { active = false; };
   }, [id]);
 
-  async function handleShare() {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      toast.success(t('tripDetails.shareSuccess'));
-    } catch {
-      toast.error(t('tripDetails.shareError'));
-    }
+  function handleShareUpdated(nextShare) {
+    setTrip((current) => current ? {
+      ...current,
+      shareEnabled: nextShare.enabled,
+      shareVisibility: nextShare.visibility,
+      shareToken: nextShare.token,
+    } : current);
   }
 
   if (error) {
@@ -72,33 +74,20 @@ export default function TripDetails() {
             </div>
           </div>
           <div className="flex gap-2 print:hidden">
-            <button type="button" onClick={handleShare} className="btn-secondary !border-white/20 !bg-white/10 !py-2 !text-white hover:!bg-white/15"><Share2 size={14} /> {t('common.share')}</button>
+            <button type="button" onClick={() => setShareOpen(true)} className="btn-secondary !border-white/20 !bg-white/10 !py-2 !text-white hover:!bg-white/15"><Share2 size={14} /> {t('common.share')}</button>
             <button type="button" onClick={() => window.print()} className="btn-primary !py-2 text-sm"><Printer size={14} /> {t('tripDetails.print')}</button>
           </div>
         </div>
       </section>
 
-      <div className="mt-6 space-y-4">
-        {trip.itinerary.map((day) => (
-          <article key={day.day} className="card p-4 sm:p-6">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="font-display text-xl font-semibold">{t('itinerary.day', { day: day.day })}</h2>
-              {day.estimatedDistanceKm !== undefined && <span className="text-xs text-navy-800/50 dark:text-porcelain/50">~{day.estimatedDistanceKm} km</span>}
-            </div>
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {['morning', 'afternoon', 'evening'].map((slot) => (
-                <div key={slot} className="rounded-control bg-porcelain p-4 dark:bg-white/[0.06]">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sage-700 dark:text-sage-300"><Clock size={12} /> {t(`itinerary.${slot}`)}</p>
-                  <p className="mt-2 text-sm font-semibold">{day[slot].title}</p>
-                  <p className="mt-1 text-xs leading-5 text-navy-800/65 dark:text-porcelain/65">{day[slot].description}</p>
-                  <p className="mt-2 text-xs font-medium">{formatINR(day[slot].cost)}</p>
-                </div>
-              ))}
-            </div>
-            {day.localTip && <p className="mt-4 rounded-control bg-sage-50 p-3 text-xs leading-5 text-sage-800 dark:bg-sage-500/10 dark:text-sage-200">{t('planner.localTip')}: {day.localTip}</p>}
-          </article>
-        ))}
-      </div>
+      <ItineraryTimeline trip={trip} />
+
+      <ShareTripDialog
+        trip={trip}
+        open={shareOpen}
+        onClose={() => setShareOpen(false)}
+        onUpdated={handleShareUpdated}
+      />
     </div>
   );
 }
