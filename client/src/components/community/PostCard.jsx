@@ -81,7 +81,7 @@ export default function PostCard({ post, compact = false, onVote, onSave, canInt
             {post.board && (
               <Link
                 to={`/community?board=${post.board.slug}`}
-                className="rounded-full bg-sage-100 px-2.5 py-1 font-semibold text-charcoal-800 hover:bg-sage-200 dark:bg-sage-500/15 dark:text-sage-200"
+                className="rounded-full bg-ivory px-2.5 py-1 font-semibold text-charcoal-800 hover:bg-stone dark:bg-ivory0/15 dark:text-stone"
               >
                 c/{post.board.slug}
               </Link>
@@ -97,7 +97,7 @@ export default function PostCard({ post, compact = false, onVote, onSave, canInt
                 </span>
               )}
               {post.isDemo && (
-                <span className="rounded-control border border-sage-400/40 px-1.5 py-0.5 text-[10px] font-semibold text-charcoal-700 dark:text-sage-200">
+                <span className="rounded-control border border-stone/40 px-1.5 py-0.5 text-[10px] font-semibold text-charcoal-700 dark:text-stone">
                   {t('community.post.demo')}
                 </span>
               )}

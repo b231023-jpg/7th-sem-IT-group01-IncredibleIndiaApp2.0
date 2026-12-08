@@ -28,12 +28,12 @@ export default function Safety() {
         </div>
 
         <section className="mt-12">
-          <div className="flex items-center gap-2"><Phone size={19} className="text-charcoal-700 dark:text-sage-300" aria-hidden="true" /><ScrollTitle as="h2" className="font-display text-2xl font-semibold">{t('safety.numbersTitle')}</ScrollTitle></div>
+          <div className="flex items-center gap-2"><Phone size={19} className="text-charcoal-700 dark:text-stone" aria-hidden="true" /><ScrollTitle as="h2" className="font-display text-2xl font-semibold">{t('safety.numbersTitle')}</ScrollTitle></div>
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {EMERGENCY_NUMBERS.map((number) => (
               <a key={number.value} href={`tel:${number.value}`} className="group flex items-center justify-between rounded-card border border-stone bg-white p-5 transition-colors hover:border-gold-400 dark:border-white/10 dark:bg-white/[0.04]">
                 <span className="text-sm font-medium">{t(`safety.numbers.${number.value}`)}</span>
-                <span className="font-display text-2xl font-semibold text-charcoal-700 group-hover:underline dark:text-sage-200">{number.value}</span>
+                <span className="font-display text-2xl font-semibold text-charcoal-700 group-hover:underline dark:text-stone">{number.value}</span>
               </a>
             ))}
           </div>
@@ -41,21 +41,21 @@ export default function Safety() {
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
           <section>
-            <div className="flex items-center gap-2"><ShieldCheck size={19} className="text-charcoal-700 dark:text-sage-300" aria-hidden="true" /><ScrollTitle as="h2" className="font-display text-2xl font-semibold">{t('safety.tipsTitle')}</ScrollTitle></div>
+            <div className="flex items-center gap-2"><ShieldCheck size={19} className="text-charcoal-700 dark:text-stone" aria-hidden="true" /><ScrollTitle as="h2" className="font-display text-2xl font-semibold">{t('safety.tipsTitle')}</ScrollTitle></div>
             <ul className="mt-5 space-y-3">
               {[0, 1, 2, 3, 4, 5].map((index) => (
-                <li key={index} className="flex gap-3 rounded-card border border-stone bg-white p-4 text-sm leading-6 dark:border-white/10 dark:bg-white/[0.04]"><ShieldCheck size={16} className="mt-1 shrink-0 text-charcoal-700 dark:text-sage-300" aria-hidden="true" />{t(`safety.tips.${index}`)}</li>
+                <li key={index} className="flex gap-3 rounded-card border border-stone bg-white p-4 text-sm leading-6 dark:border-white/10 dark:bg-white/[0.04]"><ShieldCheck size={16} className="mt-1 shrink-0 text-charcoal-700 dark:text-stone" aria-hidden="true" />{t(`safety.tips.${index}`)}</li>
               ))}
             </ul>
           </section>
 
           <section>
-            <div className="flex items-center gap-2"><ListChecks size={19} className="text-charcoal-700 dark:text-sage-300" aria-hidden="true" /><ScrollTitle as="h2" className="font-display text-2xl font-semibold">{t('safety.checklistTitle')}</ScrollTitle></div>
+            <div className="flex items-center gap-2"><ListChecks size={19} className="text-charcoal-700 dark:text-stone" aria-hidden="true" /><ScrollTitle as="h2" className="font-display text-2xl font-semibold">{t('safety.checklistTitle')}</ScrollTitle></div>
             <p className="mt-2 text-sm text-charcoal-800/80 dark:text-ivory/80">{t('safety.checklistSubtitle')}</p>
             <div className="mt-5 divide-y divide-black/5 rounded-card border border-stone bg-white dark:divide-white/10 dark:border-white/10 dark:bg-white/[0.04]">
               {CHECKLIST.map((item) => (
                 <label key={item} className="flex cursor-pointer items-center gap-3 p-4 text-sm">
-                  <input type="checkbox" checked={!!checked[item]} onChange={() => setChecked((current) => ({ ...current, [item]: !current[item] }))} className="h-4 w-4 accent-sage-600" />
+                  <input type="checkbox" checked={!!checked[item]} onChange={() => setChecked((current) => ({ ...current, [item]: !current[item] }))} className="h-4 w-4 accent-warm-charcoal" />
                   <span className={checked[item] ? 'text-charcoal-800/80 line-through dark:text-ivory/80' : ''}>{t(`safety.checklist.${item}`)}</span>
                 </label>
               ))}

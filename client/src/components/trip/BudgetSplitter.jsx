@@ -299,7 +299,7 @@ export default function BudgetSplitter({ tripId }) {
               {budget.balances.map((entry) => (
                 <li key={entry.id} className="flex items-center justify-between gap-3 text-sm">
                   <span className="truncate">{entry.name}</span>
-                  <span className={`shrink-0 font-medium ${entry.balance > 0 ? 'text-charcoal-700 dark:text-sage-300' : entry.balance < 0 ? 'text-danger-700 dark:text-danger-300' : 'text-charcoal-800/80 dark:text-ivory/80'}`}>
+                  <span className={`shrink-0 font-medium ${entry.balance > 0 ? 'text-charcoal-700 dark:text-stone' : entry.balance < 0 ? 'text-danger-700 dark:text-danger-300' : 'text-charcoal-800/80 dark:text-ivory/80'}`}>
                     {entry.balance > 0
                       ? t('tripTools.isOwed', { amount: formatINR(entry.balance) })
                       : entry.balance < 0
@@ -317,7 +317,7 @@ export default function BudgetSplitter({ tripId }) {
             ) : (
               <ul className="mt-2 space-y-1.5">
                 {budget.settlements.map((entry) => (
-                  <li key={`${entry.fromId}-${entry.toId}`} className="flex items-center gap-2 rounded-control bg-sage-50 px-3 py-2 text-sm dark:bg-sage-500/10">
+                  <li key={`${entry.fromId}-${entry.toId}`} className="flex items-center gap-2 rounded-control bg-ivory px-3 py-2 text-sm dark:bg-ivory0/10">
                     <span className="min-w-0 truncate font-medium">{entry.from}</span>
                     <ArrowRight size={13} aria-hidden="true" className="shrink-0 text-charcoal-800/80 rtl:rotate-180 dark:text-ivory/80" />
                     <span className="min-w-0 truncate font-medium">{entry.to}</span>

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { EXTERNAL_BOOKING_LINKS } from '../../utils/externalBookingLinks';
 
 /**
- * A clearly-labelled exit point from YatraMitra. Every link opens in a new tab
+ * A clearly-labelled exit point from Incredible India. Every link opens in a new tab
  * with rel="noopener noreferrer" and the notice is visible before the links.
  */
 export default function ExternalBookingLinks({ destinationName }) {

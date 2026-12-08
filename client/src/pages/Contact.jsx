@@ -47,7 +47,7 @@ export default function Contact() {
             <div className="rounded-card border border-stone bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
               <ScrollTitle as="h2" className="font-display text-xl font-semibold">{t('contact.bookingTitle')}</ScrollTitle>
               <p className="mt-2 text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">{t('contact.bookingBody')}</p>
-              <Link to="/hotels" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal-700 hover:underline dark:text-sage-200">{t('contact.browseStays')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
+              <Link to="/hotels" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal-700 hover:underline dark:text-stone">{t('contact.browseStays')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
             </div>
             <Link to="/safety" className="flex items-start gap-3 rounded-card border border-gold-400/30 bg-gold-50 p-5 text-sm dark:bg-gold-500/10">
               <ShieldCheck size={19} className="mt-0.5 shrink-0 text-charcoal-700 dark:text-gold-300" aria-hidden="true" />

@@ -53,14 +53,14 @@ export default function DestinationCard({ destination, onSave, saved, size = 'md
         <p className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-charcoal-800/80 dark:text-ivory/80"><MapPin size={12} aria-hidden="true" /> {destination.state}{category && <><span aria-hidden="true">·</span> {category}</>}</p>
         {destination.bestSeason?.length > 0 && <p className="mt-2 flex items-center gap-1.5 text-[11px] text-charcoal-800/80 dark:text-ivory/80"><CalendarDays size={11} aria-hidden="true" /> {t('cards.bestIn', { seasons: destination.bestSeason.slice(0, 2).join(', ') })}</p>}
         {reason && (
-          <p className="mt-3 flex items-start gap-1.5 rounded-control bg-sage-50 p-2 text-[11px] leading-5 text-charcoal-800 dark:bg-sage-500/10 dark:text-sage-100">
+          <p className="mt-3 flex items-start gap-1.5 rounded-control bg-ivory p-2 text-[11px] leading-5 text-charcoal-800 dark:bg-ivory0/10 dark:text-ivory">
             <Sparkles size={12} className="mt-0.5 shrink-0" aria-hidden="true" />
             <span><strong>{t('dashboard.whySuggested')}</strong> {reason}</span>
           </p>
         )}
         <div className="mt-4 flex items-center justify-between gap-3 border-t border-stone pt-4 text-sm dark:border-white/10">
           <span className="text-charcoal-800/80 dark:text-ivory/80">~{formatINR(destination.avgCostPerDayINR)}<span className="text-xs opacity-60"> / {t('cards.day')}</span></span>
-          {destination.sustainability?.score && <span className="flex items-center gap-1 text-xs text-charcoal-700 dark:text-sage-300"><Leaf size={12} aria-hidden="true" /> {destination.sustainability.score}/100</span>}
+          {destination.sustainability?.score && <span className="flex items-center gap-1 text-xs text-charcoal-700 dark:text-stone"><Leaf size={12} aria-hidden="true" /> {destination.sustainability.score}/100</span>}
         </div>
       </Link>
     </article>

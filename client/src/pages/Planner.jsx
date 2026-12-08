@@ -195,7 +195,7 @@ export default function Planner() {
                       className={`input !ps-9 ${voiceSupported ? '!pe-11' : ''}`}
                     />
                     {voiceSupported && (
-                      <button type="button" onClick={startListening} aria-label={t('planner.voiceSearch')} title={t('planner.voiceSearch')} className={`absolute end-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-control ${listening ? 'bg-sage-300 text-charcoal-950' : 'text-charcoal-800/80 hover:bg-black/5 dark:text-ivory/80 dark:hover:bg-white/10'}`}><Mic size={15} /></button>
+                      <button type="button" onClick={startListening} aria-label={t('planner.voiceSearch')} title={t('planner.voiceSearch')} className={`absolute end-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-control ${listening ? 'bg-stone text-charcoal-950' : 'text-charcoal-800/80 hover:bg-black/5 dark:text-ivory/80 dark:hover:bg-white/10'}`}><Mic size={15} /></button>
                     )}
                   </div>
                   <div className="mt-4 grid max-h-80 grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2">
@@ -210,7 +210,7 @@ export default function Planner() {
                         }}
                         className={`flex items-center justify-between gap-3 rounded-control border px-4 py-3 text-start text-sm transition-colors ${
                           form.destinationId === destination._id
-                            ? 'border-sage-600 bg-sage-50 dark:bg-sage-500/15'
+                            ? 'border-warm-charcoal bg-ivory dark:bg-ivory0/15'
                             : 'border-stone hover:border-black/25 dark:border-white/10 dark:hover:border-white/25'
                         }`}
                       >
@@ -265,7 +265,7 @@ export default function Planner() {
                         onClick={() => setField('budgetTier', tier.value)}
                         className={`rounded-control border p-4 text-start transition-colors ${
                           form.budgetTier === tier.value
-                            ? 'border-sage-600 bg-sage-50 dark:bg-sage-500/15'
+                            ? 'border-warm-charcoal bg-ivory dark:bg-ivory0/15'
                             : 'border-stone hover:border-black/25 dark:border-white/10 dark:hover:border-white/25'
                         }`}
                       >
@@ -316,7 +316,7 @@ export default function Planner() {
                         onClick={() => setField('travelStyle', style.value)}
                         className={`rounded-control border p-4 text-center text-sm font-medium transition-colors ${
                           form.travelStyle === style.value
-                            ? 'border-sage-600 bg-sage-50 dark:bg-sage-500/15'
+                            ? 'border-warm-charcoal bg-ivory dark:bg-ivory0/15'
                             : 'border-stone hover:border-black/25 dark:border-white/10 dark:hover:border-white/25'
                         }`}
                       >
@@ -431,7 +431,7 @@ function GeneratedItinerary({ trip, onSave, onRegenerate, onNewTrip, saving }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} id="itinerary-print-area">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-charcoal-700 dark:text-sage-300"><Sparkles size={13} /> {t('planner.personalized')}</span>
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-charcoal-700 dark:text-stone"><Sparkles size={13} /> {t('planner.personalized')}</span>
           <p className="mt-2 text-xs text-charcoal-800/80 dark:text-ivory/80">
             {trip.generatedBy && trip.generatedBy !== 'local-engine'
               ? t('planner.generatedBy', { provider: AI_PROVIDER_LABELS[trip.generatedBy] || t('planner.generatedByUnknown') })
@@ -460,7 +460,7 @@ function GeneratedItinerary({ trip, onSave, onRegenerate, onNewTrip, saving }) {
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {['morning', 'afternoon', 'evening'].map((slot) => (
                 <div key={slot} className="rounded-control bg-white p-4 dark:bg-white/[0.06]">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-charcoal-700 dark:text-sage-300"><Clock size={12} /> {t(`itinerary.${slot}`)}</p>
+                  <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-charcoal-700 dark:text-stone"><Clock size={12} /> {t(`itinerary.${slot}`)}</p>
                   <p className="mt-2 text-sm font-semibold">{day[slot].title}</p>
                   <p className="mt-1 text-xs leading-5 text-charcoal-800/80 dark:text-ivory/80">{day[slot].description}</p>
                   <p className="mt-2 text-xs font-medium">{formatINR(day[slot].cost)}</p>
@@ -471,7 +471,7 @@ function GeneratedItinerary({ trip, onSave, onRegenerate, onNewTrip, saving }) {
               <span>{t('planner.suggestedStay')}: {day.suggestedHotel}</span>
               <span>~{t('planner.distance', { distance: day.estimatedDistanceKm })}</span>
             </div>
-            {day.localTip && <p className="mt-3 rounded-control bg-sage-50 p-3 text-xs leading-5 text-charcoal-800 dark:bg-sage-500/10 dark:text-sage-200">{t('planner.localTip')}: {day.localTip}</p>}
+            {day.localTip && <p className="mt-3 rounded-control bg-ivory p-3 text-xs leading-5 text-charcoal-800 dark:bg-ivory0/10 dark:text-stone">{t('planner.localTip')}: {day.localTip}</p>}
           </article>
         ))}
       </div>

@@ -126,7 +126,7 @@ export default function MyBookings() {
                     </button>
                   )}
                   {booking.status === 'completed' && (
-                    <span className="flex items-center gap-1 text-xs text-charcoal-700 dark:text-sage-300"><CheckCircle2 size={14} aria-hidden="true" /> {t('bookings.completedNote')}</span>
+                    <span className="flex items-center gap-1 text-xs text-charcoal-700 dark:text-stone"><CheckCircle2 size={14} aria-hidden="true" /> {t('bookings.completedNote')}</span>
                   )}
                   {booking.status === 'pending' && booking.type === 'package' && (
                     <span className="flex items-center gap-1 text-xs text-charcoal-800/80 dark:text-ivory/80"><Clock size={14} aria-hidden="true" /> {t('bookings.awaitingPayment')}</span>

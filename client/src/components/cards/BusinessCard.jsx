@@ -16,7 +16,7 @@ export default function BusinessCard({ business, action = null }) {
           <div className="min-w-0">
             <h3 className="flex items-center gap-1.5 font-display text-xl font-semibold leading-snug">
               {business.name}
-              {business.verified && <BadgeCheck size={15} className="shrink-0 text-sage-500" aria-label={t('cards.verified')} />}
+              {business.verified && <BadgeCheck size={15} className="shrink-0 text-ivory0" aria-label={t('cards.verified')} />}
             </h3>
             <p className="mt-1 text-xs capitalize text-charcoal-800/80 dark:text-ivory/80">{business.type?.replace('-', ' ')}</p>
           </div>

@@ -12,7 +12,7 @@ import AdminConfirmDialog from '../../components/admin/AdminConfirmDialog';
 
 const ROLE_STYLE = {
   admin: 'bg-charcoal-950 text-white dark:bg-white dark:text-charcoal-950',
-  provider: 'bg-sage-100 text-charcoal-800 dark:bg-sage-500/15 dark:text-sage-200',
+  provider: 'bg-ivory text-charcoal-800 dark:bg-ivory0/15 dark:text-stone',
   traveler: 'bg-ivory text-charcoal-800 dark:bg-white/10 dark:text-ivory',
 };
 

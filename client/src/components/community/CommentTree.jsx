@@ -83,7 +83,7 @@ function CommentItem({ comment, onVote, onReply, onEdit, onDelete, onRequireAuth
               <span className="font-semibold italic">{t('community.comments.deletedAuthor')}</span>
             )}
             {comment.isDemo && (
-              <span className="rounded-control border border-sage-400/40 px-1.5 py-0.5 text-[10px] font-semibold text-charcoal-700 dark:text-sage-200">
+              <span className="rounded-control border border-stone/40 px-1.5 py-0.5 text-[10px] font-semibold text-charcoal-700 dark:text-stone">
                 {t('community.post.demo')}
               </span>
             )}

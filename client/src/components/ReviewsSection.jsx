@@ -224,7 +224,7 @@ export default function ReviewsSection({ itemType, itemId }) {
                         aria-label={t('reviews.keywordBadge', { sentiment: t(`reviews.sentiment.${r.sentiment}`) })}
                         className={`ms-2 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                           r.sentiment === 'positive'
-                            ? 'bg-sage-100 text-charcoal-800 dark:bg-sage-500/20 dark:text-sage-100'
+                            ? 'bg-ivory text-charcoal-800 dark:bg-ivory0/20 dark:text-ivory'
                             : r.sentiment === 'negative'
                               ? 'bg-danger-100 text-danger-800 dark:bg-danger-500/15 dark:text-danger-200'
                               : 'bg-ivory text-charcoal-900 dark:bg-white/10 dark:text-ivory'

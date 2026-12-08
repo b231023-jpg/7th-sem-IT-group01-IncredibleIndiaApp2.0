@@ -43,17 +43,17 @@ export const REAL_IMAGES = {
 
 // scene keys -> [primary, secondary] tailwind-safe hex colors used for the sky gradient
 export const SCENE_PALETTES = {
-  waterfall: ['#2f3c34', '#849184'],
+  waterfall: ['#2f3c34', '#b49a70'],
   hillstation: ['#29362f', '#819286'],
-  wildlife: ['#354038', '#849184'],
+  wildlife: ['#354038', '#b49a70'],
   heritageTemple: ['#463a2a', '#b49a70'],
   heritageFort: ['#5f4e38', '#b49a70'],
-  backwater: ['#354038', '#849184'],
+  backwater: ['#354038', '#b49a70'],
   beach: ['#29362f', '#819286'],
   ghat: ['#463a2a', '#b49a70'],
   desertCity: ['#5f4e38', '#b49a70'],
   lakePalace: ['#29362f', '#819286'],
-  cityLakes: ['#29362f', '#849184'],
+  cityLakes: ['#29362f', '#b49a70'],
   handicraft: ['#5f4e38', '#b49a70'],
 };
 

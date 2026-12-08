@@ -50,7 +50,7 @@ export default function Login() {
         </div>
 
         <div className="flex justify-end">
-          <Link to="/forgot-password" className="text-sm font-medium text-charcoal-700 hover:underline dark:text-sage-200">{t('auth.forgotPassword')}</Link>
+          <Link to="/forgot-password" className="text-sm font-medium text-charcoal-700 hover:underline dark:text-stone">{t('auth.forgotPassword')}</Link>
         </div>
 
         <button type="submit" disabled={loading} className="btn-primary w-full"><LogIn size={16} /> {loading ? t('common.loading') : t('auth.login')}</button>
@@ -58,7 +58,7 @@ export default function Login() {
 
       <p className="mt-7 border-t border-stone pt-6 text-center text-sm text-charcoal-800/80 dark:border-white/10 dark:text-ivory/80">
         {t('auth.noAccount')}{' '}
-        <Link to="/register" className="font-semibold text-charcoal-700 hover:underline dark:text-sage-200">{t('auth.register')}</Link>
+        <Link to="/register" className="font-semibold text-charcoal-700 hover:underline dark:text-stone">{t('auth.register')}</Link>
       </p>
     </div>
   );

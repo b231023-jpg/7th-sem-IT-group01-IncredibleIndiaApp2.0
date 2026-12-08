@@ -34,18 +34,6 @@ export default {
           800: '#5f4e38',
           900: '#463a2a',
         },
-        sage: {
-          50: '#f3f6f2',
-          100: '#e5ebe4',
-          200: '#ccd8cb',
-          300: '#adbdac',
-          400: '#95a795',
-          500: '#849184',
-          600: '#6d7a6e',
-          700: '#58645a',
-          800: '#465149',
-          900: '#354038',
-        },
         // Status colours are semantic tokens, never raw Tailwind palettes.
         // The values keep the contrast ratios these states had before.
         danger: {

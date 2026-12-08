@@ -46,7 +46,7 @@ export default function LiveTravelPanel({ destination }) {
       <button type="button" onClick={getRoute} disabled={routeLoading} className="btn-secondary"><Navigation size={15}/>{routeLoading ? 'Calculating…' : 'Live route from me'}</button>
       <a className="btn-ghost" href={mapsUrl} target="_blank" rel="noreferrer"><ExternalLink size={15}/> Maps</a>
     </div>
-    {route && <div className="mt-3 flex items-center gap-3 rounded-control bg-sage-50 p-3 text-sm dark:bg-sage-500/10"><Car size={16}/><span><strong>{route.distanceKm} km</strong> · approx. <strong>{route.durationMinutes} min</strong> driving</span></div>}
+    {route && <div className="mt-3 flex items-center gap-3 rounded-control bg-ivory p-3 text-sm dark:bg-ivory0/10"><Car size={16}/><span><strong>{route.distanceKm} km</strong> · approx. <strong>{route.durationMinutes} min</strong> driving</span></div>}
     <p className="mt-3 text-[11px] opacity-50">Live weather: Open-Meteo · map places: OpenStreetMap/Overpass · routing: OSRM. Travel times are estimates, not guarantees.</p>
   </div>;
 }

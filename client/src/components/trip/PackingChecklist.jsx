@@ -84,7 +84,7 @@ export default function PackingChecklist({ tripId, initialItems = [] }) {
 
       {items.length > 0 && (
         <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-black/5 dark:bg-white/10" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={t('tripTools.packingTitle')}>
-          <div className="h-full bg-sage-500 transition-all" style={{ width: `${progress}%` }} />
+          <div className="h-full bg-ivory0 transition-all" style={{ width: `${progress}%` }} />
         </div>
       )}
 

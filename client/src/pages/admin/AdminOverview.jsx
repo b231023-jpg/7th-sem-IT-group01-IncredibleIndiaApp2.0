@@ -128,7 +128,7 @@ export default function AdminOverview() {
                       type="monotone"
                       dataKey="users"
                       name={t('admin.counts.users')}
-                      stroke="#849184"
+                      stroke="#b49a70"
                       strokeWidth={2.5}
                       dot={{ r: 3 }}
                     />
@@ -147,7 +147,7 @@ export default function AdminOverview() {
                     <XAxis type="number" tick={{ fontSize: 11 }} allowDecimals={false} />
                     <YAxis type="category" dataKey="name" width={90} tick={{ fontSize: 11 }} />
                     <Tooltip contentStyle={CHART_STYLE} />
-                    <Bar dataKey="count" name={t('admin.navReviews')} fill="#849184" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="count" name={t('admin.navReviews')} fill="#b49a70" radius={[0, 4, 4, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -178,7 +178,7 @@ export default function AdminOverview() {
                 {topDestinations.map((destination, index) => (
                   <div key={destination._id} className="flex items-center justify-between gap-4">
                     <span className="flex min-w-0 items-center gap-3 text-sm">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-control bg-ivory text-xs font-semibold text-charcoal-800 dark:bg-white/10 dark:text-sage-200">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-control bg-ivory text-xs font-semibold text-charcoal-800 dark:bg-white/10 dark:text-stone">
                         {index + 1}
                       </span>
                       <span className="truncate font-medium">{destination.name}</span>

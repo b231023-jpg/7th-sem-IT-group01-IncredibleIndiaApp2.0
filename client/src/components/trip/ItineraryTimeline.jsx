@@ -134,7 +134,7 @@ export default function ItineraryTimeline({ trip, editable = false, onReordered 
                 const activity = day[slot] || {};
                 return (
                   <div key={slot} className="rounded-control bg-white p-4 dark:bg-white/[0.06]">
-                    <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-charcoal-700 dark:text-sage-300">
+                    <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-charcoal-700 dark:text-stone">
                       <Clock size={12} aria-hidden="true" /> {t(`itinerary.${slot}`)}
                     </p>
                     <p className="mt-2 text-sm font-semibold">{activity.title}</p>
@@ -151,7 +151,7 @@ export default function ItineraryTimeline({ trip, editable = false, onReordered 
               })}
             </div>
             {day.localTip && (
-              <p className="mt-4 rounded-control bg-sage-50 p-3 text-xs leading-5 text-charcoal-800 dark:bg-sage-500/10 dark:text-sage-200">
+              <p className="mt-4 rounded-control bg-ivory p-3 text-xs leading-5 text-charcoal-800 dark:bg-ivory0/10 dark:text-stone">
                 {t('planner.localTip')}: {day.localTip}
               </p>
             )}

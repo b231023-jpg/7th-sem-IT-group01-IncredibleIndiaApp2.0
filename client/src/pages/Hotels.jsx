@@ -94,7 +94,7 @@ export default function Hotels() {
               </select>
             </div>
             <label className="flex cursor-pointer items-center gap-3 self-end rounded-control border border-stone p-3 text-sm dark:border-white/15">
-              <input type="checkbox" checked={ecoFriendly} onChange={(event) => updateParam('ecoFriendly', event.target.checked ? 'true' : '')} className="h-4 w-4 accent-sage-500" />
+              <input type="checkbox" checked={ecoFriendly} onChange={(event) => updateParam('ecoFriendly', event.target.checked ? 'true' : '')} className="h-4 w-4 accent-ivory0" />
               {t('catalogue.ecoFriendlyOnly')}
             </label>
           </div>

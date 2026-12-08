@@ -112,7 +112,7 @@ export default function AdminCommunity() {
                   <span className="rounded-control bg-charcoal-950 px-2 py-0.5 font-semibold uppercase tracking-wider text-ivory dark:bg-white dark:text-charcoal-950">{item.targetType}</span>
                   <span className={`rounded-control px-2 py-0.5 font-semibold uppercase tracking-wider ${item.status === 'active' ? 'bg-success-100 text-success-800 dark:bg-success-500/15 dark:text-success-200' : item.status === 'hidden' ? 'bg-warning-50 text-warning-900 dark:bg-warning-500/15 dark:text-warning-200' : 'bg-danger-50 text-danger-700 dark:bg-danger-500/15 dark:text-danger-300'}`}>{t(`admin.community.status.${item.status}`)}</span>
                   <span className="font-medium text-charcoal-800/80 dark:text-ivory/80">{t('admin.community.reports', { count: item.reportsCount })}</span>
-                  {item.author.isDemo && <span className="inline-flex items-center gap-1 text-charcoal-700 dark:text-sage-200"><Sparkles size={12} aria-hidden="true" />{t('community.post.demo')}</span>}
+                  {item.author.isDemo && <span className="inline-flex items-center gap-1 text-charcoal-700 dark:text-stone"><Sparkles size={12} aria-hidden="true" />{t('community.post.demo')}</span>}
                   {item.context && <span className="text-charcoal-800/80 dark:text-ivory/80">{item.context}</span>}
                 </div>
                 <p className="mt-2 font-semibold">{item.title}</p>

@@ -22,7 +22,7 @@ export default function CommunityGuidelines() {
         <div className="space-y-5">
           <section className="rounded-card border border-stone bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
             <ScrollTitle as="h2" className="flex items-center gap-2 font-display text-2xl font-semibold">
-              <ShieldCheck size={20} className="text-charcoal-700 dark:text-sage-200" aria-hidden="true" />
+              <ShieldCheck size={20} className="text-charcoal-700 dark:text-stone" aria-hidden="true" />
               {t('community.guidelines.rulesTitle')}
             </ScrollTitle>
             <ol className="mt-4 space-y-3 text-sm leading-6 text-charcoal-800/80 dark:text-ivory/85">
@@ -77,12 +77,6 @@ export default function CommunityGuidelines() {
         </div>
 
         <aside className="space-y-4">
-          <div className="rounded-card border border-stone bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
-            <ScrollTitle as="h2" className="font-display text-xl font-semibold">{t('community.guidelines.creditTitle')}</ScrollTitle>
-            <p className="mt-2 text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">
-              {t('community.guidelines.creditLine')}
-            </p>
-          </div>
           <div className="rounded-card border border-stone bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
             <p className="text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">{t('community.guidelines.demoNote')}</p>
             <Link to="/community" className="btn-secondary mt-4 w-full">{t('community.guidelines.backCta')}</Link>

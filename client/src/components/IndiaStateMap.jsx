@@ -49,7 +49,7 @@ export default function IndiaStateMap({ availableStates = [], selectedState = ''
                   onBlur={() => setActiveState('')}
                   className={`stroke-ivory stroke-[1.1] outline-none transition-colors duration-200 dark:stroke-charcoal-950 ${
                     hasDestinations ? 'cursor-pointer' : 'cursor-default'
-                  } ${isSelected ? 'fill-charcoal-950 dark:fill-gold-400' : highlighted === state.name && hasDestinations ? 'fill-gold-500' : hasDestinations ? 'fill-gold-300 hover:fill-gold-400 dark:fill-sage-500 dark:hover:fill-sage-400' : 'fill-black/[0.07] dark:fill-white/[0.08]'}`}
+                  } ${isSelected ? 'fill-charcoal-950 dark:fill-gold-400' : highlighted === state.name && hasDestinations ? 'fill-gold-500' : hasDestinations ? 'fill-gold-300 hover:fill-gold-400 dark:fill-gold-400 dark:hover:fill-gold-300' : 'fill-black/[0.07] dark:fill-white/[0.08]'}`}
                 >
                   <title>{state.name}</title>
                 </path>

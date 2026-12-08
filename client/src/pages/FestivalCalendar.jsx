@@ -200,7 +200,7 @@ export default function FestivalCalendar() {
                 >
                   <span className="text-sm font-semibold">{day}</span>
                   <span className="mt-2 flex flex-wrap gap-1" aria-hidden="true">
-                    {dayEvents.slice(0, 3).map((event) => <span key={event._id} className={`h-1.5 w-1.5 rounded-full ${event.dateStatus === 'confirmed' ? 'bg-sage-600' : 'bg-gold-500'}`} />)}
+                    {dayEvents.slice(0, 3).map((event) => <span key={event._id} className={`h-1.5 w-1.5 rounded-full ${event.dateStatus === 'confirmed' ? 'bg-warm-charcoal' : 'bg-gold-500'}`} />)}
                   </span>
                   <span className="mt-1 hidden truncate text-[11px] font-medium leading-4 lg:block">{dayEvents[0].name}</span>
                   {dayEvents.length > 1 && <span className="mt-0.5 hidden text-[10px] opacity-60 lg:block">+{dayEvents.length - 1}</span>}
@@ -239,7 +239,7 @@ export default function FestivalCalendar() {
                         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-charcoal-700 dark:text-gold-300">{event.state} · {event.city}</p>
                         <h3 className="mt-2 font-display text-2xl font-semibold">{event.name}</h3>
                       </div>
-                      <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${event.dateStatus === 'confirmed' ? 'bg-sage-100 text-charcoal-800 dark:bg-sage-500/15 dark:text-sage-200' : 'bg-gold-100 text-charcoal-800 dark:bg-gold-500/15 dark:text-gold-200'}`}>
+                      <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${event.dateStatus === 'confirmed' ? 'bg-ivory text-charcoal-800 dark:bg-ivory0/15 dark:text-stone' : 'bg-gold-100 text-charcoal-800 dark:bg-gold-500/15 dark:text-gold-200'}`}>
                         {event.dateStatus === 'confirmed' ? <CheckCircle2 size={13} aria-hidden="true" /> : <Clock3 size={13} aria-hidden="true" />}
                         {t(`events.${event.dateStatus}`)}
                       </span>

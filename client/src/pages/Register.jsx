@@ -94,7 +94,7 @@ export default function Register() {
 
       <p className="mt-7 border-t border-stone pt-6 text-center text-sm text-charcoal-800/80 dark:border-white/10 dark:text-ivory/80">
         {t('auth.hasAccount')}{' '}
-        <Link to="/login" className="font-semibold text-charcoal-700 hover:underline dark:text-sage-200">{t('auth.login')}</Link>
+        <Link to="/login" className="font-semibold text-charcoal-700 hover:underline dark:text-stone">{t('auth.login')}</Link>
       </p>
     </div>
   );

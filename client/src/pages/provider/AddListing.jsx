@@ -47,7 +47,7 @@ export default function AddListing() {
     <div>
       <CatalogueIntro eyebrow={t('provider.eyebrow')} title={t('provider.addTitle')} subtitle={t('provider.formSubtitle')} />
       <main className="mt-8 max-w-3xl">
-        <Link to="/provider" className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal-700 hover:underline dark:text-sage-200"><ArrowLeft size={15} className="rtl:rotate-180" /> {t('provider.navListings')}</Link>
+        <Link to="/provider" className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal-700 hover:underline dark:text-stone"><ArrowLeft size={15} className="rtl:rotate-180" /> {t('provider.navListings')}</Link>
         <div className="mb-6 flex items-start gap-3 rounded-card border border-gold-400/30 bg-gold-50 p-4 text-sm leading-6 dark:bg-gold-500/10"><Info size={18} className="mt-0.5 shrink-0 text-charcoal-700 dark:text-gold-300" /><p>{t('provider.reviewNote')}</p></div>
         <form onSubmit={handleSubmit} className="space-y-5 rounded-card border border-stone bg-white p-5 dark:border-white/10 dark:bg-white/[0.04] sm:p-7">
           <div><label htmlFor="listing-name" className="mb-1.5 block text-sm font-medium">{t('provider.businessName')}</label><input id="listing-name" required value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} className="input" placeholder={t('provider.businessNamePlaceholder')} /></div>

@@ -88,21 +88,21 @@ export default function Dashboard() {
           <section className="rounded-card border border-stone bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-display text-xl font-semibold">{t('dashboard.profileTitle')}</h2>
-              <Link to="/profile" aria-label={t('dashboard.editProfile')} className="text-charcoal-700 hover:text-charcoal-950 dark:text-sage-200"><Pencil size={16} /></Link>
+              <Link to="/profile" aria-label={t('dashboard.editProfile')} className="text-charcoal-700 hover:text-charcoal-950 dark:text-stone"><Pencil size={16} /></Link>
             </div>
             <dl className="mt-5 space-y-4 text-sm">
               <div className="flex items-center justify-between gap-3"><dt className="text-charcoal-800/80 dark:text-ivory/80">{t('dashboard.budgetPreference')}</dt><dd className="font-medium">{user?.budgetPreference ? t(`planner.budgetTiers.${user.budgetPreference}.label`) : '—'}</dd></div>
               <div className="flex items-center justify-between gap-3"><dt className="text-charcoal-800/80 dark:text-ivory/80">{t('dashboard.travelStyle')}</dt><dd className="font-medium">{user?.travelStyle ? t(`planner.travelStyles.${user.travelStyle}`) : '—'}</dd></div>
               <div><dt className="text-charcoal-800/80 dark:text-ivory/80">{t('dashboard.interests')}</dt><dd className="mt-2 flex flex-wrap gap-1.5">{(user?.interests || []).length ? user.interests.map((interest) => <span key={interest} className="rounded-control bg-ivory px-2.5 py-1 text-xs dark:bg-white/10">{t(`interests.${interest}`, { defaultValue: interest })}</span>) : <span className="text-charcoal-800/80 dark:text-ivory/80">—</span>}</dd></div>
             </dl>
-            <Link to="/profile" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal-700 hover:underline dark:text-sage-200">{t('dashboard.editProfile')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
+            <Link to="/profile" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal-700 hover:underline dark:text-stone">{t('dashboard.editProfile')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
           </section>
         </div>
 
         <section className="mt-12">
           <div className="mb-6 flex items-end justify-between gap-4">
             <div><p className="eyebrow">{t('dashboard.recommendationsEyebrow')}</p><h2 className="mt-2 font-display text-2xl font-semibold">{t('dashboard.recommendationsTitle')}</h2></div>
-            <Link to="/explore" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-charcoal-700 hover:underline dark:text-sage-200">{t('dashboard.exploreMore')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
+            <Link to="/explore" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-charcoal-700 hover:underline dark:text-stone">{t('dashboard.exploreMore')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
           </div>
           {!error && !recommended && <SkeletonGrid count={3} className="lg:grid-cols-3" />}
           {!error && recommended && (
@@ -126,7 +126,7 @@ export default function Dashboard() {
 function StatCard({ icon: Icon, label, value }) {
   return (
     <div className="rounded-card border border-stone bg-white p-4 dark:border-white/10 dark:bg-white/[0.04] sm:p-5">
-      <span className="flex h-9 w-9 items-center justify-center rounded-control bg-ivory text-charcoal-700 dark:bg-white/10 dark:text-sage-200"><Icon size={17} /></span>
+      <span className="flex h-9 w-9 items-center justify-center rounded-control bg-ivory text-charcoal-700 dark:bg-white/10 dark:text-stone"><Icon size={17} /></span>
       <p className="mt-4 font-display text-2xl font-semibold">{value}</p>
       <p className="mt-1 text-xs leading-5 text-charcoal-800/80 dark:text-ivory/80">{label}</p>
     </div>

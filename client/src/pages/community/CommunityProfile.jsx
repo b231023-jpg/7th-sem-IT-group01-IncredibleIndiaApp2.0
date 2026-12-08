@@ -115,7 +115,7 @@ export default function CommunityProfile() {
                 </span>
               )}
               {profile.badges?.includes('demo') && (
-                <span className="inline-flex items-center gap-1 rounded-control border border-sage-400/40 px-2 py-1 text-xs font-semibold text-charcoal-700 dark:text-sage-200">
+                <span className="inline-flex items-center gap-1 rounded-control border border-stone/40 px-2 py-1 text-xs font-semibold text-charcoal-700 dark:text-stone">
                   <Sparkles size={13} aria-hidden="true" />
                   {t('community.post.demo')}
                 </span>

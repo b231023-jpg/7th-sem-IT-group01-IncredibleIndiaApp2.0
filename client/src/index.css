@@ -10,7 +10,7 @@
     --color-ivory: #f5f2ea;
     --color-stone: #e8e4da;
     --color-gold: #b49a70;
-    --color-sage: #849184;
+    --color-ivory: #f5f2ea;
     --surface-page: #ffffff;
     --surface-raised: #ffffff;
     /* Status tokens. Keep in sync with tailwind.config.js. */
@@ -239,7 +239,7 @@ html.high-contrast .card,
 html.high-contrast .glass,
 html.high-contrast .chip,
 html.high-contrast .input {
-  border-color: #6d7a6e;
+  border-color: #292a27;
 }
 html.high-contrast .card {
   border-width: 2px;

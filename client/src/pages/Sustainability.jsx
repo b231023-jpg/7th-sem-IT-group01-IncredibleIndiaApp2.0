@@ -50,8 +50,8 @@ export default function Sustainability() {
       <CatalogueIntro eyebrow={t('sustainability.eyebrow')} title={t('sustainability.title')} subtitle={t('sustainability.subtitle')} />
       <main className="page-shell py-12 sm:py-16">
         {impact && (
-          <section className="rounded-card border border-sage-500/20 bg-sage-50 p-6 dark:bg-sage-500/10 sm:p-8">
-            <div className="flex items-center gap-2"><BarChart3 size={19} className="text-charcoal-700 dark:text-sage-200" aria-hidden="true" /><ScrollTitle as="h2" className="font-display text-xl font-semibold">{t('sustainability.impactTitle')}</ScrollTitle></div>
+          <section className="rounded-card border border-ivory0/20 bg-ivory p-6 dark:bg-ivory0/10 sm:p-8">
+            <div className="flex items-center gap-2"><BarChart3 size={19} className="text-charcoal-700 dark:text-stone" aria-hidden="true" /><ScrollTitle as="h2" className="font-display text-xl font-semibold">{t('sustainability.impactTitle')}</ScrollTitle></div>
             <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
               <Metric label={t('sustainability.destinations')} value={impact.destinations} />
               <Metric label={t('sustainability.hiddenGems')} value={impact.hiddenGems} />
@@ -80,7 +80,7 @@ export default function Sustainability() {
             const Icon = TIP_ICONS[index];
             return (
               <article key={index} className="rounded-card border border-stone bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
-                <Icon size={22} className="text-charcoal-700 dark:text-sage-300" aria-hidden="true" />
+                <Icon size={22} className="text-charcoal-700 dark:text-stone" aria-hidden="true" />
                 <h3 className="mt-4 font-display text-lg font-semibold">{t(`sustainability.tips.${index}.title`)}</h3>
                 <p className="mt-2 text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">{t(`sustainability.tips.${index}.body`)}</p>
               </article>
@@ -93,7 +93,7 @@ export default function Sustainability() {
         <section className="mt-14">
           <div className="mb-6 flex items-end justify-between gap-4">
             <ScrollTitle as="h2" className="font-display text-2xl font-semibold">{t('sustainability.destinationsTitle')}</ScrollTitle>
-            <Link to="/explore?filter=hidden-gems" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-charcoal-700 hover:underline dark:text-sage-200">{t('common.viewAll')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
+            <Link to="/explore?filter=hidden-gems" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-charcoal-700 hover:underline dark:text-stone">{t('common.viewAll')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
           </div>
           {!error && !ecoDestinations && <SkeletonGrid count={3} className="lg:grid-cols-3" />}
           {!error && ecoDestinations && <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{ecoDestinations.map((destination, index) => <DestinationCard key={destination._id} destination={destination} index={index} />)}</div>}
@@ -102,7 +102,7 @@ export default function Sustainability() {
         <section className="mt-14">
           <div className="mb-6 flex items-end justify-between gap-4">
             <ScrollTitle as="h2" className="font-display text-2xl font-semibold">{t('sustainability.hotelsTitle')}</ScrollTitle>
-            <Link to="/hotels?ecoFriendly=true" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-charcoal-700 hover:underline dark:text-sage-200">{t('common.viewAll')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
+            <Link to="/hotels?ecoFriendly=true" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-charcoal-700 hover:underline dark:text-stone">{t('common.viewAll')}<ArrowRight size={14} className="rtl:rotate-180" /></Link>
           </div>
           {!error && !ecoHotels && <SkeletonGrid count={3} className="lg:grid-cols-3" />}
           {!error && ecoHotels && <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{ecoHotels.map((hotel, index) => <HotelCard key={hotel._id} hotel={hotel} index={index} />)}</div>}

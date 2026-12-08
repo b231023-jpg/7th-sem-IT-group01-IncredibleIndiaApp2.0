@@ -1610,7 +1610,6 @@
       "contactMissingWhere": "to client/.env (or the deployment environment), then restart the client. Until it is set, takedown requests cannot be received here.",
       "contactCta": "Use the contact page instead",
       "creditTitle": "Open source",
-      "creditLine": "Built on the open-source YatraMitra AI project (MIT licence).",
       "demoNote": "Demo content, where present, is labelled “Demo”. It is created only on development databases and is never presented as a real traveller.",
       "backCta": "Back to the community"
     }

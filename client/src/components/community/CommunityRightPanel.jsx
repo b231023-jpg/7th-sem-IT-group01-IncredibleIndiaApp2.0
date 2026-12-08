@@ -33,7 +33,7 @@ export default function CommunityRightPanel({ board, onCreate }) {
 
       <div className="rounded-card border border-stone bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
         <h3 className="flex items-center gap-2 font-display text-lg font-semibold">
-          <ShieldCheck size={17} className="text-charcoal-700 dark:text-sage-200" aria-hidden="true" />
+          <ShieldCheck size={17} className="text-charcoal-700 dark:text-stone" aria-hidden="true" />
           {t('community.panel.rulesTitle')}
         </h3>
         <ul className="mt-3 space-y-2 text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">

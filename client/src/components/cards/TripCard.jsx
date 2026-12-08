@@ -30,7 +30,7 @@ export default function TripCard({ trip, onDelete, onShare }) {
         <span className="inline-flex items-center gap-1.5"><Users size={14} /> {t('trips.travelers', { count: trip.travelers })}</span>
         <span className="inline-flex items-center gap-1.5"><Wallet size={14} /> {formatINR(trip.estimatedTotalCostINR)}</span>
         {trip.shareEnabled && trip.shareVisibility === 'link' && (
-          <span className="inline-flex items-center gap-1.5 rounded-control bg-sage-100 px-2 py-0.5 text-xs font-semibold text-charcoal-800 dark:bg-sage-500/15 dark:text-sage-200">
+          <span className="inline-flex items-center gap-1.5 rounded-control bg-ivory px-2 py-0.5 text-xs font-semibold text-charcoal-800 dark:bg-ivory0/15 dark:text-stone">
             <Share2 size={12} aria-hidden="true" /> {t('trips.shared')}
           </span>
         )}

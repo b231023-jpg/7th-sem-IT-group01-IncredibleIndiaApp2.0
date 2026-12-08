@@ -198,7 +198,7 @@ export default function ProviderBookings() {
                       aria-label={t(day.status === 'available' ? 'provider.bookings.markUnavailable' : 'provider.bookings.markAvailable', { date: day.dateKey })}
                       className={`rounded-control border px-2 py-2 text-xs font-medium transition-colors ${
                         day.status === 'available'
-                          ? 'border-sage-500/40 bg-sage-50 text-charcoal-800 dark:bg-sage-500/15 dark:text-sage-100'
+                          ? 'border-ivory0/40 bg-ivory text-charcoal-800 dark:bg-ivory0/15 dark:text-ivory'
                           : 'border-danger-400/40 bg-danger-50 text-danger-800 dark:bg-danger-500/15 dark:text-danger-200'
                       }`}
                     >

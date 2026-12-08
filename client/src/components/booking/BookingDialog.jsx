@@ -113,7 +113,7 @@ export default function BookingDialog({ open, onClose, mode, item }) {
           </div>
         ) : created ? (
           <div className="space-y-5">
-            <div className="flex items-start gap-3 rounded-control border border-sage-500/30 bg-sage-50 p-4 dark:bg-sage-500/10">
+            <div className="flex items-start gap-3 rounded-control border border-ivory0/30 bg-ivory p-4 dark:bg-ivory0/10">
               <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-success-700 dark:text-success-300" aria-hidden="true" />
               <div>
                 <p className="text-sm font-semibold">

@@ -142,7 +142,7 @@ export default function AIChatWidget() {
               </span>
               <div>
                 <p className="text-sm font-semibold">Incredible India</p>
-                <p className="text-xs text-charcoal-700 dark:text-sage-300">
+                <p className="text-xs text-charcoal-700 dark:text-stone">
                   {lastProvider && lastProvider !== 'local-engine'
                     ? `✦ ${PROVIDER_LABELS[lastProvider] || 'AI'}-powered`
                     : '● Grounded in real destination data'}

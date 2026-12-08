@@ -307,7 +307,7 @@ export default function ShareTripDialog({ trip, open, onClose, onUpdated }) {
                   className={`rounded-control p-3 text-xs leading-5 ${
                     privateShare
                       ? 'bg-warning-50 text-warning-900 dark:bg-warning-500/10 dark:text-warning-200'
-                      : 'bg-sage-50 text-charcoal-800 dark:bg-sage-500/10 dark:text-sage-200'
+                      : 'bg-ivory text-charcoal-800 dark:bg-ivory0/10 dark:text-stone'
                   }`}
                 >
                   {privateShare ? t('share.privateNotice') : t('share.publicNotice')}

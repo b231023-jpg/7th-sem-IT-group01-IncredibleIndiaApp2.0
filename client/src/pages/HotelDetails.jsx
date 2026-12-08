@@ -114,7 +114,7 @@ export default function HotelDetails() {
               <section className="mt-9" aria-labelledby="amenities-title">
                 <ScrollTitle as="h2" id="amenities-title" className="font-display text-2xl font-semibold">{t('details.amenities')}</ScrollTitle>
                 <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {hotel.amenities.map((amenity) => <li key={amenity} className="card !p-4 flex items-center gap-3 text-sm"><ShieldCheck size={15} className="shrink-0 text-sage-500" aria-hidden="true" /> {amenity}</li>)}
+                  {hotel.amenities.map((amenity) => <li key={amenity} className="card !p-4 flex items-center gap-3 text-sm"><ShieldCheck size={15} className="shrink-0 text-ivory0" aria-hidden="true" /> {amenity}</li>)}
                 </ul>
               </section>
             )}
@@ -137,7 +137,7 @@ export default function HotelDetails() {
                 <BookingButton itemType="hotel" itemId={hotel._id} itemName={hotel.name} amountINR={hotel.pricePerNightINR} contactPhone={hotel.contactPhone || hotel.phone} paymentsConfigured={paymentsConfigured} />
                 {plannerDestination && <Link to={`/planner?destinationId=${plannerDestination}&destinationName=${encodeURIComponent(hotel.destinationName)}`} className="btn-secondary">{t('details.planTrip')}</Link>}
               </div>
-              {hotel.isEcoFriendly && <p className="mt-5 flex items-center gap-2 border-t border-stone pt-5 text-sm font-semibold text-charcoal-700 dark:border-white/10 dark:text-sage-300"><Leaf size={16} aria-hidden="true" /> {t('details.ecoFriendly')}</p>}
+              {hotel.isEcoFriendly && <p className="mt-5 flex items-center gap-2 border-t border-stone pt-5 text-sm font-semibold text-charcoal-700 dark:border-white/10 dark:text-stone"><Leaf size={16} aria-hidden="true" /> {t('details.ecoFriendly')}</p>}
             </section>
 
             {!hotel.realTimeAvailabilityIntegrated && (

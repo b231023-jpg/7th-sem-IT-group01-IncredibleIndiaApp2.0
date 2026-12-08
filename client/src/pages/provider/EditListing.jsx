@@ -77,7 +77,7 @@ export default function EditListing() {
     <div>
       <CatalogueIntro eyebrow={t('provider.eyebrow')} title={t('provider.editTitle')} subtitle={t('provider.editSubtitle')} />
       <main className="mt-8 max-w-3xl">
-        <Link to="/provider" className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal-700 hover:underline dark:text-sage-200"><ArrowLeft size={15} className="rtl:rotate-180" /> {t('provider.navListings')}</Link>
+        <Link to="/provider" className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal-700 hover:underline dark:text-stone"><ArrowLeft size={15} className="rtl:rotate-180" /> {t('provider.navListings')}</Link>
         {loadError && <ErrorState message={t('provider.editLoadError')} onRetry={load} />}
         {!loadError && !form && <div className="space-y-4" role="status" aria-label={t('common.loading')}><SkeletonLine className="h-10 w-1/3" /><SkeletonLine className="h-72" /></div>}
         {!loadError && form && (

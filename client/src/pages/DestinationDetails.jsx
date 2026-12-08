@@ -159,12 +159,12 @@ export default function DestinationDetails() {
             </section>
 
             {hiddenGemAlternative && (
-              <aside className="mt-8 rounded-card border border-sage-500/30 bg-sage-50 p-5 dark:bg-sage-500/10">
-                <p className="flex items-center gap-2 text-sm font-semibold text-charcoal-700 dark:text-sage-300"><Leaf size={16} aria-hidden="true" /> {t('details.quieterAlternative')}</p>
+              <aside className="mt-8 rounded-card border border-ivory0/30 bg-ivory p-5 dark:bg-ivory0/10">
+                <p className="flex items-center gap-2 text-sm font-semibold text-charcoal-700 dark:text-stone"><Leaf size={16} aria-hidden="true" /> {t('details.quieterAlternative')}</p>
                 <p className="mt-2 text-sm leading-6 text-charcoal-800/80 dark:text-ivory/80">
                   {t('details.quieterAlternativeBody', { destination: destination.name, alternative: hiddenGemAlternative.name })}
                 </p>
-                <Link to={`/destination/${hiddenGemAlternative.slug}`} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-charcoal-700 underline dark:text-sage-300">
+                <Link to={`/destination/${hiddenGemAlternative.slug}`} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-charcoal-700 underline dark:text-stone">
                   {t('details.exploreAlternative', { name: hiddenGemAlternative.name })}
                 </Link>
               </aside>
@@ -250,7 +250,7 @@ export default function DestinationDetails() {
                 <div className="mt-4 space-y-3 text-sm">
                   <p className="flex items-start gap-2"><Sun size={15} className="mt-0.5 shrink-0 text-charcoal-700" /><span><strong>{t('details.summer')}:</strong> {destination.weather?.summer}</span></p>
                   <p className="flex items-start gap-2"><CloudRain size={15} className="mt-0.5 shrink-0 text-charcoal-600" /><span><strong>{t('details.monsoon')}:</strong> {destination.weather?.monsoon}</span></p>
-                  <p className="flex items-start gap-2"><Snowflake size={15} className="mt-0.5 shrink-0 text-sage-500" /><span><strong>{t('details.winter')}:</strong> {destination.weather?.winter}</span></p>
+                  <p className="flex items-start gap-2"><Snowflake size={15} className="mt-0.5 shrink-0 text-ivory0" /><span><strong>{t('details.winter')}:</strong> {destination.weather?.winter}</span></p>
                 </div>
               </section>
             )}
@@ -259,13 +259,13 @@ export default function DestinationDetails() {
 
             {destination.sustainability && (
               <section className="card p-6">
-                <ScrollTitle as="h2" className="flex items-center gap-2 font-display text-2xl font-semibold"><Leaf size={18} className="text-sage-500" aria-hidden="true" /> {t('details.sustainabilityScore')}</ScrollTitle>
-                <div className="mt-3 flex items-baseline gap-1"><span className="font-display text-4xl font-semibold text-charcoal-700 dark:text-sage-300">{destination.sustainability.score}</span><span className="text-sm opacity-50">/100</span></div>
+                <ScrollTitle as="h2" className="flex items-center gap-2 font-display text-2xl font-semibold"><Leaf size={18} className="text-ivory0" aria-hidden="true" /> {t('details.sustainabilityScore')}</ScrollTitle>
+                <div className="mt-3 flex items-baseline gap-1"><span className="font-display text-4xl font-semibold text-charcoal-700 dark:text-stone">{destination.sustainability.score}</span><span className="text-sm opacity-50">/100</span></div>
                 <div className="mt-4 space-y-3">
                   {['environment', 'localEconomy', 'crowdManagement', 'waste', 'transport'].map((key) => (
                     <div key={key}>
                       <div className="flex justify-between text-xs capitalize opacity-65"><span>{key.replace(/([A-Z])/g, ' $1')}</span><span>{destination.sustainability[key]}</span></div>
-                      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-black/5 dark:bg-white/10"><div className="h-full rounded-full bg-sage-500" style={{ width: `${destination.sustainability[key]}%` }} /></div>
+                      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-black/5 dark:bg-white/10"><div className="h-full rounded-full bg-ivory0" style={{ width: `${destination.sustainability[key]}%` }} /></div>
                     </div>
                   ))}
                 </div>

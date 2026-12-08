@@ -255,7 +255,7 @@ function ItineraryPreview() {
           <p className="text-sm font-semibold">{SAMPLE_ITINERARY.destination}</p>
           <p className="text-xs text-charcoal-800/80 dark:text-ivory/80">{SAMPLE_ITINERARY.travelers}</p>
         </div>
-        <span className="chip !border-sage-500/30 !text-charcoal-700 dark:!text-sage-300">Sample plan</span>
+        <span className="chip !border-ivory0/30 !text-charcoal-700 dark:!text-stone">Sample plan</span>
       </div>
 
       <div className="flex gap-1.5 px-5 pt-4">
@@ -299,7 +299,7 @@ function ItineraryPreview() {
 
       <div className="flex items-center justify-between border-t border-stone px-5 py-3 dark:border-white/10">
         <span className="text-xs text-charcoal-800/80 dark:text-ivory/80">Estimated total cost</span>
-        <span className="font-display text-base font-semibold text-charcoal-700 dark:text-sage-300">{SAMPLE_ITINERARY.estCost}</span>
+        <span className="font-display text-base font-semibold text-charcoal-700 dark:text-stone">{SAMPLE_ITINERARY.estCost}</span>
       </div>
       <div className="flex items-start gap-2 bg-gold-50 px-5 py-3 text-xs text-charcoal-800/80 dark:bg-gold-500/10 dark:text-ivory/80">
         <ShieldCheck size={14} className="mt-0.5 shrink-0 text-charcoal-700 dark:text-gold-300" />
@@ -602,10 +602,10 @@ export default function Home() {
       </section>
 
       {/* ============ HIDDEN GEMS ============ */}
-      <section id="book" className="bg-sage-50/50 py-16 dark:bg-sage-500/5">
+      <section id="book" className="bg-ivory/50 py-16 dark:bg-ivory0/5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col gap-2">
-            <span className="chip w-fit !border-sage-500/30 !text-charcoal-700 dark:!text-sage-300">
+            <span className="chip w-fit !border-ivory0/30 !text-charcoal-700 dark:!text-stone">
               <Leaf size={13} /> {t('home.hiddenGemsTitle')}
             </span>
             <ScrollTitle as="h2" className="font-display text-2xl font-semibold sm:text-3xl">Looking for something quieter?</ScrollTitle>
@@ -711,7 +711,7 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
           <div>
-            <span className="chip !border-sage-500/30 !text-charcoal-700 dark:!text-sage-300">
+            <span className="chip !border-ivory0/30 !text-charcoal-700 dark:!text-stone">
               <Leaf size={13} /> Sustainable tourism
             </span>
             <ScrollTitle as="h2" className="mt-4 font-display text-2xl font-semibold sm:text-3xl">
@@ -728,7 +728,7 @@ export default function Home() {
           <div className="card p-6">
             <div className="flex items-center justify-between">
               <span className="font-display text-lg font-semibold">Bhedaghat &amp; Dhuandhar Falls</span>
-              <span className="flex items-center gap-1 text-charcoal-700 dark:text-sage-300">
+              <span className="flex items-center gap-1 text-charcoal-700 dark:text-stone">
                 <Leaf size={14} /> 84/100
               </span>
             </div>
@@ -750,7 +750,7 @@ export default function Home() {
                       initial={{ width: 0 }}
                       whileInView={{ width: `${val}%` }}
                       transition={{ duration: 0.8, ease: 'easeOut' }}
-                      className="h-full rounded-full bg-sage-500"
+                      className="h-full rounded-full bg-ivory0"
                     />
                   </div>
                 </div>
@@ -858,7 +858,7 @@ function BudgetPreviewCard() {
     ['Activities', 16, 'saffron'],
     ['Shopping / misc.', 10, 'jade'],
   ];
-  const barColor = { saffron: 'bg-gold-500', brand: 'bg-charcoal-700 dark:bg-charcoal-400', jade: 'bg-sage-500' };
+  const barColor = { saffron: 'bg-gold-500', brand: 'bg-charcoal-700 dark:bg-charcoal-400', jade: 'bg-ivory0' };
 
   return (
     <motion.div
