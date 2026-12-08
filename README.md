@@ -11,6 +11,6 @@
 | **Shivansh Ajmera** | `23ESKIT156` |
 | **Sandesh Gupta** | `23ESKIT150` |
 
-<<<<<<< HEAD
+
 ###  Mentor
 * **Mr. Manoj Raman**
